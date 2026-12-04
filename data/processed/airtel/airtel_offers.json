@@ -1,0 +1,477 @@
+{
+    "operator": "AIRTEL",
+    "country": "Madagascar",
+    "collected_at": "2026-12-03T10:25:08.933879+00:00",
+    "total_offers": 17,
+    "categories": [
+        "mixte",
+        "sms"
+    ],
+    "offers": [
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay Jiaby 500",
+            "price_ariary": 500,
+            "price_raw": "500 Ar",
+            "internet_mb": 25,
+            "calls_minutes": 5,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": 10
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "*100*00500#",
+            "activation_code_airtel_money": "*436*100*00500#",
+            "balance_code": "*999*00500#",
+            "benefits": [],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay Jiaby 1000",
+            "price_ariary": 1000,
+            "price_raw": "1000 Ar",
+            "internet_mb": 50,
+            "calls_minutes": 10,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": 20
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "*100*001000#",
+            "activation_code_airtel_money": "*436*100*001000#",
+            "balance_code": "*999*001000#",
+            "benefits": [],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay Jiaby 2000",
+            "price_ariary": 2000,
+            "price_raw": "2000 Ar",
+            "internet_mb": 100,
+            "calls_minutes": 20,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": 50
+            },
+            "validity": {
+                "value": 2,
+                "unit": "days"
+            },
+            "activation_code": "*100*002000#",
+            "activation_code_airtel_money": "*436*100*002000#",
+            "balance_code": "*999*002000#",
+            "benefits": [],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay Jiaby 10000",
+            "price_ariary": 10000,
+            "price_raw": "10000 Ar",
+            "internet_mb": 500,
+            "calls_minutes": 100,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": 200
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "*100*0010000#",
+            "activation_code_airtel_money": "*436*100*0010000#",
+            "balance_code": "*999*0010000#",
+            "benefits": [],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay 500",
+            "price_ariary": 500,
+            "price_raw": "500 Ar",
+            "internet_mb": 25,
+            "calls_minutes": null,
+            "call_credit_ariary": 500,
+            "sms": {
+                "same_network": 25,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "*100*500#",
+            "activation_code_airtel_money": "*436*100*500#",
+            "balance_code": "*999*500#",
+            "benefits": [
+                "Crédit d'appel : 500 Ar"
+            ],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay 1000",
+            "price_ariary": 1000,
+            "price_raw": "1000 Ar",
+            "internet_mb": 75,
+            "calls_minutes": null,
+            "call_credit_ariary": 1000,
+            "sms": {
+                "same_network": 75,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "*100*1000#",
+            "activation_code_airtel_money": "*436*100*1000#",
+            "balance_code": "*999*1000#",
+            "benefits": [
+                "Crédit d'appel : 1000 Ar"
+            ],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay 3500",
+            "price_ariary": 3500,
+            "price_raw": "3500 Ar",
+            "internet_mb": 100,
+            "calls_minutes": null,
+            "call_credit_ariary": 3500,
+            "sms": {
+                "same_network": 100,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": "*100*3500#",
+            "activation_code_airtel_money": "*436*100*3500#",
+            "balance_code": "*999*3500#",
+            "benefits": [
+                "Crédit d'appel : 3500 Ar"
+            ],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay 5000",
+            "price_ariary": 5000,
+            "price_raw": "5000 Ar",
+            "internet_mb": 300,
+            "calls_minutes": null,
+            "call_credit_ariary": 5000,
+            "sms": {
+                "same_network": 300,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": "*100*5000#",
+            "activation_code_airtel_money": "*436*100*5000#",
+            "balance_code": "*999*5000#",
+            "benefits": [
+                "Crédit d'appel : 5000 Ar"
+            ],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay 10000",
+            "price_ariary": 10000,
+            "price_raw": "10000 Ar",
+            "internet_mb": 350,
+            "calls_minutes": null,
+            "call_credit_ariary": 10000,
+            "sms": {
+                "same_network": 300,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "*100*10000#",
+            "activation_code_airtel_money": "*436*100*10000#",
+            "balance_code": "*999*10000#",
+            "benefits": [
+                "Crédit d'appel : 10000 Ar",
+                "Appels internationaux : 5 minutes"
+            ],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay 15000",
+            "price_ariary": 15000,
+            "price_raw": "15000 Ar",
+            "internet_mb": 500,
+            "calls_minutes": null,
+            "call_credit_ariary": 15000,
+            "sms": {
+                "same_network": 500,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "*100*15000#",
+            "activation_code_airtel_money": "*436*100*15000#",
+            "balance_code": "*999*15000#",
+            "benefits": [
+                "Crédit d'appel : 15000 Ar",
+                "Appels internationaux : 5 minutes"
+            ],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay 20000",
+            "price_ariary": 20000,
+            "price_raw": "20000 Ar",
+            "internet_mb": 750,
+            "calls_minutes": null,
+            "call_credit_ariary": 20000,
+            "sms": {
+                "same_network": 750,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "*100*20000#",
+            "activation_code_airtel_money": "*436*100*20000#",
+            "balance_code": "*999*20000#",
+            "benefits": [
+                "Crédit d'appel : 20000 Ar",
+                "Appels internationaux : 10 minutes"
+            ],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay 30000",
+            "price_ariary": 30000,
+            "price_raw": "30000 Ar",
+            "internet_mb": 1024,
+            "calls_minutes": null,
+            "call_credit_ariary": 30000,
+            "sms": {
+                "same_network": 1000,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "*100*30000#",
+            "activation_code_airtel_money": "*436*100*30000#",
+            "balance_code": "*999*30000#",
+            "benefits": [
+                "Crédit d'appel : 30000 Ar",
+                "Appels internationaux : 10 minutes"
+            ],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay 50000",
+            "price_ariary": 50000,
+            "price_raw": "50000 Ar",
+            "internet_mb": 2048,
+            "calls_minutes": null,
+            "call_credit_ariary": 50000,
+            "sms": {
+                "same_network": 2000,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "*100*50000#",
+            "activation_code_airtel_money": "*436*100*50000#",
+            "balance_code": "*999*50000#",
+            "benefits": [
+                "Crédit d'appel : 50000 Ar",
+                "Appels internationaux : 15 minutes"
+            ],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "sms",
+            "subcategory": "Forfait SMS",
+            "name": "SMS M'Lay 100",
+            "price_ariary": 100,
+            "price_raw": "100 Ar",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": 20,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "*100*111#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "sms",
+            "subcategory": "Forfait SMS",
+            "name": "SMS M'Lay 200",
+            "price_ariary": 200,
+            "price_raw": "200 Ar",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": 200,
+                "other_networks": 10,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "*100*222#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "sms",
+            "subcategory": "Forfait SMS",
+            "name": "SMS M'Lay 500",
+            "price_ariary": 500,
+            "price_raw": "500 Ar",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": 1400,
+                "other_networks": 70,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": "*100*555#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "sms",
+            "subcategory": "Forfait SMS",
+            "name": "SMS M'Lay 1000",
+            "price_ariary": 1000,
+            "price_raw": "1000 Ar",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": 100
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "*100*1111#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null
+        }
+    ]
+}

@@ -1,0 +1,292 @@
+[
+    {
+        "operator": "YAS",
+        "category": "internet",
+        "subcategory": "Forfait internet",
+        "name": "Ye’low 100",
+        "price_ariary": 100,
+        "price_raw": "100 Ar",
+        "benefits": [
+            "20 Mo et/ou 20 SMS vers mon réseau",
+            "Valide 1 jour",
+            "Tape #322*67# pour activer"
+        ],
+        "activation_code": "#322*67#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4020",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/"
+    },
+    {
+        "operator": "YAS",
+        "category": "internet",
+        "subcategory": "Forfait internet",
+        "name": "Ye’low 200",
+        "price_ariary": 200,
+        "price_raw": "200 Ar",
+        "benefits": [
+            "40 Mo et/ou 40 SMS vers mon réseau",
+            "Valide 24H",
+            "Tape #322*63# pour activer"
+        ],
+        "activation_code": "#322*63#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4022",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/"
+    },
+    {
+        "operator": "YAS",
+        "category": "internet",
+        "subcategory": "Forfait internet",
+        "name": "Ye’low SMS",
+        "price_ariary": 200,
+        "price_raw": "200 Ar",
+        "benefits": [
+            "100 SMS vers mon réseau",
+            "25 SMS vers tous les réseaux",
+            "Valide 24H",
+            "Tape #322*62# pour activer",
+            "Limité à 1 souscription/jour"
+        ],
+        "activation_code": "#322*62#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=2092",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/"
+    },
+    {
+        "operator": "YAS",
+        "category": "internet",
+        "subcategory": "Forfait internet",
+        "name": "Ye’low 1000",
+        "price_ariary": 1000,
+        "price_raw": "1000 Ar",
+        "benefits": [
+            "100 SMS et/ou 50 Mo jour + 50 Mo nuit",
+            "Valide 30 jours",
+            "Tape #322*66# pour activer"
+        ],
+        "activation_code": "#322*66#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4001",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/"
+    },
+    {
+        "operator": "YAS",
+        "category": "internet",
+        "subcategory": "Forfait internet",
+        "name": "Ye’low 500",
+        "price_ariary": 500,
+        "price_raw": "500 Ar",
+        "benefits": [
+            "130 Mo pour surfer sur le réseau N°1 à Madagascar",
+            "Valide 24H",
+            "Tape #322*65# pour activer"
+        ],
+        "activation_code": "#322*65#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3137",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/"
+    },
+    {
+        "operator": "YAS",
+        "category": "internet",
+        "subcategory": "Forfait internet",
+        "name": "Ye’low One",
+        "price_ariary": 1000,
+        "price_raw": "1000 Ar",
+        "benefits": [
+            "1 Go pour surfer sur le réseau N°1 à Madagascar.",
+            "Valide 24H",
+            "Tape #322*64# pour activer"
+        ],
+        "activation_code": "#322*64#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3216",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/"
+    },
+    {
+        "operator": "YAS",
+        "category": "internet",
+        "subcategory": "Forfait internet",
+        "name": "Ye’low 2000",
+        "price_ariary": 2000,
+        "price_raw": "2000 Ar",
+        "benefits": [
+            "450 Mo pour surfer sur le réseau N°1 à Madagascar",
+            "Valide 48H",
+            "Tape #322*68# pour activer"
+        ],
+        "activation_code": "#322*68#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3197",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/"
+    },
+    {
+        "operator": "YAS",
+        "category": "internet",
+        "subcategory": "Forfait internet",
+        "name": "Ye’low 2500",
+        "price_ariary": 2500,
+        "price_raw": "2500 Ar",
+        "benefits": [
+            "2,4 Go pour surfer sur le réseau N°1 à Madagascar",
+            "Valide 24H",
+            "Tape #322*69# pour activer"
+        ],
+        "activation_code": "#322*69#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3453",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/"
+    },
+    {
+        "operator": "YAS",
+        "category": "internet",
+        "subcategory": "Forfait internet",
+        "name": "Net Week 3000",
+        "price_ariary": 3000,
+        "price_raw": "3000 Ar",
+        "benefits": [
+            "700 Mo pour surfer sur le réseau N°1 à Madagascar",
+            "Valide 7 jours",
+            "Tape #322*70# pour activer"
+        ],
+        "activation_code": "#322*70#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3029",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/"
+    },
+    {
+        "operator": "YAS",
+        "category": "internet",
+        "subcategory": "Forfait internet",
+        "name": "Net Week 5000",
+        "price_ariary": 5000,
+        "price_raw": "5000 Ar",
+        "benefits": [
+            "1,2 Go pour surfer sur le réseau N°1 à Madagascar",
+            "Valide 7 jours",
+            "Tape #322*71# pour activer"
+        ],
+        "activation_code": "#322*71#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3025",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/"
+    },
+    {
+        "operator": "YAS",
+        "category": "internet",
+        "subcategory": "Forfait internet",
+        "name": "Net Week 10000",
+        "price_ariary": 10000,
+        "price_raw": "10 000 Ar",
+        "benefits": [
+            "3 Go pour surfer sur le réseau N°1 à Madagascar",
+            "Valide 7 jours",
+            "Tape #322*73# pour activer"
+        ],
+        "activation_code": "#322*73#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3031",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/"
+    },
+    {
+        "operator": "YAS",
+        "category": "internet",
+        "subcategory": "Forfait internet",
+        "name": "Net Month 15000",
+        "price_ariary": 15000,
+        "price_raw": "15 000 Ar",
+        "benefits": [
+            "2,5 Go pour surfer sur le réseau N°1 à Madagascar",
+            "Valide 30 jours",
+            "Tape #322*80# pour activer"
+        ],
+        "activation_code": "#322*80#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3033",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/"
+    },
+    {
+        "operator": "YAS",
+        "category": "internet",
+        "subcategory": "Forfait internet",
+        "name": "Net Month 25000",
+        "price_ariary": 25000,
+        "price_raw": "25 000 Ar",
+        "benefits": [
+            "4,5 Go pour surfer sur le réseau N°1 à Madagascar",
+            "Valide 30 jours",
+            "Tape #322*8# pour activer"
+        ],
+        "activation_code": "#322*8#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3034",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/"
+    },
+    {
+        "operator": "YAS",
+        "category": "internet",
+        "subcategory": "Forfait internet",
+        "name": "Net Month 30000",
+        "price_ariary": 30000,
+        "price_raw": "30 000 Ar",
+        "benefits": [
+            "30 Go pour surfer sur le réseau N°1 à Madagascar",
+            "Valide 30 jours",
+            "Tape #322*9# pour activer"
+        ],
+        "activation_code": "#322*9#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3473",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/"
+    },
+    {
+        "operator": "YAS",
+        "category": "internet",
+        "subcategory": "Forfait internet",
+        "name": "Net Month 75000",
+        "price_ariary": 75000,
+        "price_raw": "75 000 Ar",
+        "benefits": [
+            "75 Go pour surfer sur le réseau N°1 à Madagascar",
+            "Valide 30 jours",
+            "Tape #322*13# pour activer"
+        ],
+        "activation_code": "#322*13#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3036",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/"
+    },
+    {
+        "operator": "YAS",
+        "category": "internet",
+        "subcategory": "Forfait internet",
+        "name": "Net Month 125000",
+        "price_ariary": 125000,
+        "price_raw": "125 000 Ar",
+        "benefits": [
+            "29 Go pour surfer sur le réseau N°1 à Madagascar",
+            "Valide 30 jours",
+            "Tape #322*17# pour activer"
+        ],
+        "activation_code": "#322*17#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3098",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/"
+    },
+    {
+        "operator": "YAS",
+        "category": "internet",
+        "subcategory": "Forfait internet",
+        "name": "Net Month 175000",
+        "price_ariary": 175000,
+        "price_raw": "175 000 Ar",
+        "benefits": [
+            "58 Go pour surfer sur le réseau N°1 à Madagascar",
+            "Valide 30 jours",
+            "Tape #322*19# pour activer"
+        ],
+        "activation_code": "#322*19#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3099",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/"
+    },
+    {
+        "operator": "YAS",
+        "category": "internet",
+        "subcategory": "Forfait internet",
+        "name": "Net Month 200000",
+        "price_ariary": 200000,
+        "price_raw": "200 000 Ar",
+        "benefits": [
+            "250 Go pour surfer sur le réseau N°1 à Madagascar",
+            "Valide 30 jours",
+            "Tape #322*15# pour activer"
+        ],
+        "activation_code": "#322*15#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3041",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/"
+    }
+]

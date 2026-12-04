@@ -1,0 +1,2662 @@
+[
+    {
+        "PAYS": "Afghanistan",
+        "OPERATEUR": "ETISALAT",
+        "Appel entrant (MGA TTC/minute)": "6,100",
+        "Appel local (MGA TTC/minute)": "5,500",
+        "Appel vers Madagascar (MGA/minute)": "26,100",
+        "Appel vers autres destinations (MGA/minute)": "36,900",
+        "SMS sortant (MGA/unité)": "4,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Afghanistan",
+        "OPERATEUR": "AFGHAN WIRELESS",
+        "Appel entrant (MGA TTC/minute)": "6,100",
+        "Appel local (MGA TTC/minute)": "5,500",
+        "Appel vers Madagascar (MGA/minute)": "26,100",
+        "Appel vers autres destinations (MGA/minute)": "36,900",
+        "SMS sortant (MGA/unité)": "4,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Afghanistan",
+        "OPERATEUR": "TDCA",
+        "Appel entrant (MGA TTC/minute)": "6,100",
+        "Appel local (MGA TTC/minute)": "5,500",
+        "Appel vers Madagascar (MGA/minute)": "26,100",
+        "Appel vers autres destinations (MGA/minute)": "36,900",
+        "SMS sortant (MGA/unité)": "4,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Afghanistan",
+        "OPERATEUR": "MTN",
+        "Appel entrant (MGA TTC/minute)": "4,900",
+        "Appel local (MGA TTC/minute)": "4,500",
+        "Appel vers Madagascar (MGA/minute)": "22,000",
+        "Appel vers autres destinations (MGA/minute)": "30,300",
+        "SMS sortant (MGA/unité)": "3,600",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Afrique du Sud",
+        "OPERATEUR": "MTN",
+        "Appel entrant (MGA TTC/minute)": "6,000",
+        "Appel local (MGA TTC/minute)": "3,200",
+        "Appel vers Madagascar (MGA/minute)": "6,200",
+        "Appel vers autres destinations (MGA/minute)": "13,400",
+        "SMS sortant (MGA/unité)": "1,600",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Afrique du Sud",
+        "OPERATEUR": "VODACOM",
+        "Appel entrant (MGA TTC/minute)": "1 400",
+        "Appel local (MGA TTC/minute)": "2,800",
+        "Appel vers Madagascar (MGA/minute)": "5,500",
+        "Appel vers autres destinations (MGA/minute)": "13,300",
+        "SMS sortant (MGA/unité)": "800",
+        "DATA (MGA TTC/Mb)": "683.59"
+    },
+    {
+        "PAYS": "Afrique du Sud",
+        "OPERATEUR": "CELL C",
+        "Appel entrant (MGA TTC/minute)": "6,000",
+        "Appel local (MGA TTC/minute)": "4,300",
+        "Appel vers Madagascar (MGA/minute)": "13,700",
+        "Appel vers autres destinations (MGA/minute)": "13,700",
+        "SMS sortant (MGA/unité)": "600",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Afrique du Sud",
+        "OPERATEUR": "TELKOM",
+        "Appel entrant (MGA TTC/minute)": "6,000",
+        "Appel local (MGA TTC/minute)": "4,300",
+        "Appel vers Madagascar (MGA/minute)": "13,700",
+        "Appel vers autres destinations (MGA/minute)": "13,700",
+        "SMS sortant (MGA/unité)": "600",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Albanie",
+        "OPERATEUR": "VODAFONE",
+        "Appel entrant (MGA TTC/minute)": "4,100",
+        "Appel local (MGA TTC/minute)": "4,800",
+        "Appel vers Madagascar (MGA/minute)": "4,800",
+        "Appel vers autres destinations (MGA/minute)": "4,800",
+        "SMS sortant (MGA/unité)": "800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Albanie",
+        "OPERATEUR": "ONE Telecommunications",
+        "Appel entrant (MGA TTC/minute)": "2,700",
+        "Appel local (MGA TTC/minute)": "3,100",
+        "Appel vers Madagascar (MGA/minute)": "19,100",
+        "Appel vers autres destinations (MGA/minute)": "19,100",
+        "SMS sortant (MGA/unité)": "1,700",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Albanie",
+        "OPERATEUR": "ALBtelecom (Eagle Mobile)",
+        "Appel entrant (MGA TTC/minute)": "8,000",
+        "Appel local (MGA TTC/minute)": "2,400",
+        "Appel vers Madagascar (MGA/minute)": "13,700",
+        "Appel vers autres destinations (MGA/minute)": "13,700",
+        "SMS sortant (MGA/unité)": "1,200",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Albanie",
+        "OPERATEUR": "PLUS COMMUNICATIONS",
+        "Appel entrant (MGA TTC/minute)": "5,600",
+        "Appel local (MGA TTC/minute)": "2,900",
+        "Appel vers Madagascar (MGA/minute)": "17,000",
+        "Appel vers autres destinations (MGA/minute)": "17 00",
+        "SMS sortant (MGA/unité)": "1,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Algérie",
+        "OPERATEUR": "DJEZZY ORASCOM",
+        "Appel entrant (MGA TTC/minute)": "8,700",
+        "Appel local (MGA TTC/minute)": "3,100",
+        "Appel vers Madagascar (MGA/minute)": "13,300",
+        "Appel vers autres destinations (MGA/minute)": "20,400",
+        "SMS sortant (MGA/unité)": "3,100",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Algérie",
+        "OPERATEUR": "Ooredoo (WATANYIA)",
+        "Appel entrant (MGA TTC/minute)": "10,000",
+        "Appel local (MGA TTC/minute)": "3,200",
+        "Appel vers Madagascar (MGA/minute)": "23,300",
+        "Appel vers autres destinations (MGA/minute)": "37,000",
+        "SMS sortant (MGA/unité)": "4,300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Allemagne",
+        "OPERATEUR": "VODAFONE",
+        "Appel entrant (MGA TTC/minute)": "3,500",
+        "Appel local (MGA TTC/minute)": "4,800",
+        "Appel vers Madagascar (MGA/minute)": "4,800",
+        "Appel vers autres destinations (MGA/minute)": "4,800",
+        "SMS sortant (MGA/unité)": "800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Allemagne",
+        "OPERATEUR": "TELEFONICA",
+        "Appel entrant (MGA TTC/minute)": "1,400",
+        "Appel local (MGA TTC/minute)": "3,500",
+        "Appel vers Madagascar (MGA/minute)": "3,500",
+        "Appel vers autres destinations (MGA/minute)": "3,500",
+        "SMS sortant (MGA/unité)": "800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Angola",
+        "OPERATEUR": "AGOUT",
+        "Appel entrant (MGA TTC/minute)": "6,400",
+        "Appel local (MGA TTC/minute)": "4,000",
+        "Appel vers Madagascar (MGA/minute)": "26,400",
+        "Appel vers autres destinations (MGA/minute)": "44,000",
+        "SMS sortant (MGA/unité)": "1,800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Antilles Française",
+        "OPERATEUR": "DIGICEL",
+        "Appel entrant (MGA TTC/minute)": "7,000",
+        "Appel local (MGA TTC/minute)": "5,200",
+        "Appel vers Madagascar (MGA/minute)": "30,700",
+        "Appel vers autres destinations (MGA/minute)": "30,700",
+        "SMS sortant (MGA/unité)": "2,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Arabie Saoudite",
+        "OPERATEUR": "MTC ZAIN",
+        "Appel entrant (MGA TTC/minute)": "6,900",
+        "Appel local (MGA TTC/minute)": "450",
+        "Appel vers Madagascar (MGA/minute)": "4,800",
+        "Appel vers autres destinations (MGA/minute)": "5,200",
+        "SMS sortant (MGA/unité)": "450",
+        "DATA (MGA TTC/Mb)": "1.47"
+    },
+    {
+        "PAYS": "Arabie Saoudite",
+        "OPERATEUR": "STC",
+        "Appel entrant (MGA TTC/minute)": "9,500",
+        "Appel local (MGA TTC/minute)": "8,200",
+        "Appel vers Madagascar (MGA/minute)": "46,400",
+        "Appel vers autres destinations (MGA/minute)": "46,400",
+        "SMS sortant (MGA/unité)": "3,800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Arabie Saoudite",
+        "OPERATEUR": "ETILSALAT",
+        "Appel entrant (MGA TTC/minute)": "7,300",
+        "Appel local (MGA TTC/minute)": "6,300",
+        "Appel vers Madagascar (MGA/minute)": "35,900",
+        "Appel vers autres destinations (MGA/minute)": "35,900",
+        "SMS sortant (MGA/unité)": "2,900",
+        "DATA (MGA TTC/Mb)": "1,076.00"
+    },
+    {
+        "PAYS": "Argentine",
+        "OPERATEUR": "TELEFONICA MOVILES",
+        "Appel entrant (MGA TTC/minute)": "9,200",
+        "Appel local (MGA TTC/minute)": "7,500",
+        "Appel vers Madagascar (MGA/minute)": "22,900",
+        "Appel vers autres destinations (MGA/minute)": "22,900",
+        "SMS sortant (MGA/unité)": "3,800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Arménie",
+        "OPERATEUR": "TELECOM Armenia",
+        "Appel entrant (MGA TTC/minute)": "7,700",
+        "Appel local (MGA TTC/minute)": "6,700",
+        "Appel vers Madagascar (MGA/minute)": "36,000",
+        "Appel vers autres destinations (MGA/minute)": "45,400",
+        "SMS sortant (MGA/unité)": "2,300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Australie",
+        "OPERATEUR": "VODAFONE",
+        "Appel entrant (MGA TTC/minute)": "5,300",
+        "Appel local (MGA TTC/minute)": "5,100",
+        "Appel vers Madagascar (MGA/minute)": "35,400",
+        "Appel vers autres destinations (MGA/minute)": "35,400",
+        "SMS sortant (MGA/unité)": "2,200",
+        "DATA (MGA TTC/Mb)": "980.47"
+    },
+    {
+        "PAYS": "Australie",
+        "OPERATEUR": "TELSTRA",
+        "Appel entrant (MGA TTC/minute)": "11,700",
+        "Appel local (MGA TTC/minute)": "7,300",
+        "Appel vers Madagascar (MGA/minute)": "35,400",
+        "Appel vers autres destinations (MGA/minute)": "67,600",
+        "SMS sortant (MGA/unité)": "2,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Autriche",
+        "OPERATEUR": "A1",
+        "Appel entrant (MGA TTC/minute)": "2,100",
+        "Appel local (MGA TTC/minute)": "7,600",
+        "Appel vers Madagascar (MGA/minute)": "34,500",
+        "Appel vers autres destinations (MGA/minute)": "34,500",
+        "SMS sortant (MGA/unité)": "3,500",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Autriche",
+        "OPERATEUR": "H3G (DREI)",
+        "Appel entrant (MGA TTC/minute)": "5,800",
+        "Appel local (MGA TTC/minute)": "4,900",
+        "Appel vers Madagascar (MGA/minute)": "16,000",
+        "Appel vers autres destinations (MGA/minute)": "16,000",
+        "SMS sortant (MGA/unité)": "2,300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Autriche",
+        "OPERATEUR": "T-MOBILE",
+        "Appel entrant (MGA TTC/minute)": "5,900",
+        "Appel local (MGA TTC/minute)": "4,300",
+        "Appel vers Madagascar (MGA/minute)": "12,100",
+        "Appel vers autres destinations (MGA/minute)": "12,100",
+        "SMS sortant (MGA/unité)": "2,100",
+        "DATA (MGA TTC/Mb)": "47,800.00"
+    },
+    {
+        "PAYS": "Azerbaijan",
+        "OPERATEUR": "AZERFON",
+        "Appel entrant (MGA TTC/minute)": "2,000",
+        "Appel local (MGA TTC/minute)": "9,600",
+        "Appel vers Madagascar (MGA/minute)": "37,600",
+        "Appel vers autres destinations (MGA/minute)": "37,600",
+        "SMS sortant (MGA/unité)": "1,700",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Azerbaijan",
+        "OPERATEUR": "AZERCELL",
+        "Appel entrant (MGA TTC/minute)": "2,000",
+        "Appel local (MGA TTC/minute)": "9,600",
+        "Appel vers Madagascar (MGA/minute)": "37,600",
+        "Appel vers autres destinations (MGA/minute)": "37,600",
+        "SMS sortant (MGA/unité)": "1,700",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Azerbaijan",
+        "OPERATEUR": "BAKCELL",
+        "Appel entrant (MGA TTC/minute)": "3,900",
+        "Appel local (MGA TTC/minute)": "2,700",
+        "Appel vers Madagascar (MGA/minute)": "36,500",
+        "Appel vers autres destinations (MGA/minute)": "36,500",
+        "SMS sortant (MGA/unité)": "1,800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Bahrein",
+        "OPERATEUR": "BATELCO",
+        "Appel entrant (MGA TTC/minute)": "7,300",
+        "Appel local (MGA TTC/minute)": "10,700",
+        "Appel vers Madagascar (MGA/minute)": "42,500",
+        "Appel vers autres destinations (MGA/minute)": "42,500",
+        "SMS sortant (MGA/unité)": "4,300",
+        "DATA (MGA TTC/Mb)": "865.23"
+    },
+    {
+        "PAYS": "Belgique",
+        "OPERATEUR": "MOBISTAR",
+        "Appel entrant (MGA TTC/minute)": "7,400",
+        "Appel local (MGA TTC/minute)": "7,100",
+        "Appel vers Madagascar (MGA/minute)": "22,300",
+        "Appel vers autres destinations (MGA/minute)": "22,300",
+        "SMS sortant (MGA/unité)": "1,700",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Belgique",
+        "OPERATEUR": "BASE (TELENET Group)",
+        "Appel entrant (MGA TTC/minute)": "6,700",
+        "Appel local (MGA TTC/minute)": "4,000",
+        "Appel vers Madagascar (MGA/minute)": "19,600",
+        "Appel vers autres destinations (MGA/minute)": "19,600",
+        "SMS sortant (MGA/unité)": "1,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Belgique",
+        "OPERATEUR": "PROXIMUS",
+        "Appel entrant (MGA TTC/minute)": "6 900",
+        "Appel local (MGA TTC/minute)": "12 900",
+        "Appel vers Madagascar (MGA/minute)": "22 200",
+        "Appel vers autres destinations (MGA/minute)": "22 200",
+        "SMS sortant (MGA/unité)": "1 700",
+        "DATA (MGA TTC/Mb)": "759.77"
+    },
+    {
+        "PAYS": "Benin",
+        "OPERATEUR": "MTN(SPACETEL)",
+        "Appel entrant (MGA TTC/minute)": "6,800",
+        "Appel local (MGA TTC/minute)": "3,300",
+        "Appel vers Madagascar (MGA/minute)": "21,700",
+        "Appel vers autres destinations (MGA/minute)": "30,200",
+        "SMS sortant (MGA/unité)": "1,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Benin",
+        "OPERATEUR": "ETISALAT",
+        "Appel entrant (MGA TTC/minute)": "11,500",
+        "Appel local (MGA TTC/minute)": "3,000",
+        "Appel vers Madagascar (MGA/minute)": "8,900",
+        "Appel vers autres destinations (MGA/minute)": "27,100",
+        "SMS sortant (MGA/unité)": "1,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Biélorussie",
+        "OPERATEUR": "MTS",
+        "Appel entrant (MGA TTC/minute)": "5,600",
+        "Appel local (MGA TTC/minute)": "1,600",
+        "Appel vers Madagascar (MGA/minute)": "22,800",
+        "Appel vers autres destinations (MGA/minute)": "23,800",
+        "SMS sortant (MGA/unité)": "1,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Bosnie Herzégovine",
+        "OPERATEUR": "ERONET",
+        "Appel entrant (MGA TTC/minute)": "3,200",
+        "Appel local (MGA TTC/minute)": "3,500",
+        "Appel vers Madagascar (MGA/minute)": "22,700",
+        "Appel vers autres destinations (MGA/minute)": "22,700",
+        "SMS sortant (MGA/unité)": "2,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Botswana",
+        "OPERATEUR": "MTN (Mascom)",
+        "Appel entrant (MGA TTC/minute)": "5,100",
+        "Appel local (MGA TTC/minute)": "3,100",
+        "Appel vers Madagascar (MGA/minute)": "18,200",
+        "Appel vers autres destinations (MGA/minute)": "24,200",
+        "SMS sortant (MGA/unité)": "2,200",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Botswana",
+        "OPERATEUR": "BeMOBILE",
+        "Appel entrant (MGA TTC/minute)": "4,300",
+        "Appel local (MGA TTC/minute)": "2,800",
+        "Appel vers Madagascar (MGA/minute)": "16,300",
+        "Appel vers autres destinations (MGA/minute)": "21,700",
+        "SMS sortant (MGA/unité)": "2,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Brésil",
+        "OPERATEUR": "CLARO",
+        "Appel entrant (MGA TTC/minute)": "400",
+        "Appel local (MGA TTC/minute)": "2,700",
+        "Appel vers Madagascar (MGA/minute)": "2,700",
+        "Appel vers autres destinations (MGA/minute)": "2,700",
+        "SMS sortant (MGA/unité)": "200",
+        "DATA (MGA TTC/Mb)": "621.09"
+    },
+    {
+        "PAYS": "Brésil",
+        "OPERATEUR": "TELEMIG CELLULAR",
+        "Appel entrant (MGA TTC/minute)": "2,600",
+        "Appel local (MGA TTC/minute)": "7,700",
+        "Appel vers Madagascar (MGA/minute)": "29,200",
+        "Appel vers autres destinations (MGA/minute)": "29,200",
+        "SMS sortant (MGA/unité)": "3,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Brésil",
+        "OPERATEUR": "OI",
+        "Appel entrant (MGA TTC/minute)": "2,600",
+        "Appel local (MGA TTC/minute)": "7,700",
+        "Appel vers Madagascar (MGA/minute)": "29,200",
+        "Appel vers autres destinations (MGA/minute)": "29,200",
+        "SMS sortant (MGA/unité)": "3,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Brésil",
+        "OPERATEUR": "NEXTEL",
+        "Appel entrant (MGA TTC/minute)": "2,600",
+        "Appel local (MGA TTC/minute)": "7,700",
+        "Appel vers Madagascar (MGA/minute)": "29,200",
+        "Appel vers autres destinations (MGA/minute)": "29,200",
+        "SMS sortant (MGA/unité)": "3,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Brésil",
+        "OPERATEUR": "VIVO",
+        "Appel entrant (MGA TTC/minute)": "2,100",
+        "Appel local (MGA TTC/minute)": "6,300",
+        "Appel vers Madagascar (MGA/minute)": "24,000",
+        "Appel vers autres destinations (MGA/minute)": "24,000",
+        "SMS sortant (MGA/unité)": "2,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Bulgarie",
+        "OPERATEUR": "YETTEL (TELENOR)",
+        "Appel entrant (MGA TTC/minute)": "6,100",
+        "Appel local (MGA TTC/minute)": "2,700",
+        "Appel vers Madagascar (MGA/minute)": "24,000",
+        "Appel vers autres destinations (MGA/minute)": "24,000",
+        "SMS sortant (MGA/unité)": "1,600",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Bulgarie",
+        "OPERATEUR": "VIVACOM",
+        "Appel entrant (MGA TTC/minute)": "6,100",
+        "Appel local (MGA TTC/minute)": "2,700",
+        "Appel vers Madagascar (MGA/minute)": "24,000",
+        "Appel vers autres destinations (MGA/minute)": "24,000",
+        "SMS sortant (MGA/unité)": "1,600",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Burkina Faso",
+        "OPERATEUR": "ONATEL",
+        "Appel entrant (MGA TTC/minute)": "6,100",
+        "Appel local (MGA TTC/minute)": "3,600",
+        "Appel vers Madagascar (MGA/minute)": "27,300",
+        "Appel vers autres destinations (MGA/minute)": "27,300",
+        "SMS sortant (MGA/unité)": "1,300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Burkina Faso",
+        "OPERATEUR": "ORANGE",
+        "Appel entrant (MGA TTC/minute)": "6,100",
+        "Appel local (MGA TTC/minute)": "3,600",
+        "Appel vers Madagascar (MGA/minute)": "27,300",
+        "Appel vers autres destinations (MGA/minute)": "27,300",
+        "SMS sortant (MGA/unité)": "1,300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Burundi",
+        "OPERATEUR": "ECONET LEO",
+        "Appel entrant (MGA TTC/minute)": "12,400",
+        "Appel local (MGA TTC/minute)": "2,600",
+        "Appel vers Madagascar (MGA/minute)": "14,100",
+        "Appel vers autres destinations (MGA/minute)": "24,600",
+        "SMS sortant (MGA/unité)": "1,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Cambodge",
+        "OPERATEUR": "METFONE",
+        "Appel entrant (MGA TTC/minute)": "2,100",
+        "Appel local (MGA TTC/minute)": "3,200",
+        "Appel vers Madagascar (MGA/minute)": "16,000",
+        "Appel vers autres destinations (MGA/minute)": "32,000",
+        "SMS sortant (MGA/unité)": "1,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Cameroun",
+        "OPERATEUR": "MTN",
+        "Appel entrant (MGA TTC/minute)": "7,100",
+        "Appel local (MGA TTC/minute)": "5,200",
+        "Appel vers Madagascar (MGA/minute)": "25,800",
+        "Appel vers autres destinations (MGA/minute)": "42,200",
+        "SMS sortant (MGA/unité)": "3,200",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Cameroun",
+        "OPERATEUR": "ORANGE",
+        "Appel entrant (MGA TTC/minute)": "7,300",
+        "Appel local (MGA TTC/minute)": "3,700",
+        "Appel vers Madagascar (MGA/minute)": "27,800",
+        "Appel vers autres destinations (MGA/minute)": "27,800",
+        "SMS sortant (MGA/unité)": "2,500",
+        "DATA (MGA TTC/Mb)": "93,400.00"
+    },
+    {
+        "PAYS": "Canada",
+        "OPERATEUR": "VIDEOTRON",
+        "Appel entrant (MGA TTC/minute)": "9,200",
+        "Appel local (MGA TTC/minute)": "8,700",
+        "Appel vers Madagascar (MGA/minute)": "10,600",
+        "Appel vers autres destinations (MGA/minute)": "34,100",
+        "SMS sortant (MGA/unité)": "2,500",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Canada",
+        "OPERATEUR": "TELUS",
+        "Appel entrant (MGA TTC/minute)": "14,100",
+        "Appel local (MGA TTC/minute)": "14,100",
+        "Appel vers Madagascar (MGA/minute)": "22,400",
+        "Appel vers autres destinations (MGA/minute)": "39,100",
+        "SMS sortant (MGA/unité)": "2,100",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Canada",
+        "OPERATEUR": "ROGERS",
+        "Appel entrant (MGA TTC/minute)": "25,300",
+        "Appel local (MGA TTC/minute)": "18,400",
+        "Appel vers Madagascar (MGA/minute)": "26,100",
+        "Appel vers autres destinations (MGA/minute)": "46,200",
+        "SMS sortant (MGA/unité)": "12,100",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Canada",
+        "OPERATEUR": "BELL",
+        "Appel entrant (MGA TTC/minute)": "9 400",
+        "Appel local (MGA TTC/minute)": "7 300",
+        "Appel vers Madagascar (MGA/minute)": "15 800",
+        "Appel vers autres destinations (MGA/minute)": "15 800",
+        "SMS sortant (MGA/unité)": "1 500",
+        "DATA (MGA TTC/Mb)": "455.08"
+    },
+    {
+        "PAYS": "Cape Verde",
+        "OPERATEUR": "UNITEL T+",
+        "Appel entrant (MGA TTC/minute)": "1,600",
+        "Appel local (MGA TTC/minute)": "2,700",
+        "Appel vers Madagascar (MGA/minute)": "33,100",
+        "Appel vers autres destinations (MGA/minute)": "33,100",
+        "SMS sortant (MGA/unité)": "4,500",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Republique Centrafricaine",
+        "OPERATEUR": "TELECEL",
+        "Appel entrant (MGA TTC/minute)": "4,000",
+        "Appel local (MGA TTC/minute)": "2,900",
+        "Appel vers Madagascar (MGA/minute)": "6,700",
+        "Appel vers autres destinations (MGA/minute)": "6,700",
+        "SMS sortant (MGA/unité)": "2,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Chine",
+        "OPERATEUR": "CHINA UNICOM",
+        "Appel entrant (MGA TTC/minute)": "5,700",
+        "Appel local (MGA TTC/minute)": "1,400",
+        "Appel vers Madagascar (MGA/minute)": "1,400",
+        "Appel vers autres destinations (MGA/minute)": "1,400",
+        "SMS sortant (MGA/unité)": "100",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Chine",
+        "OPERATEUR": "CHINA MOBILE",
+        "Appel entrant (MGA TTC/minute)": "1,500",
+        "Appel local (MGA TTC/minute)": "4,100",
+        "Appel vers Madagascar (MGA/minute)": "4,100",
+        "Appel vers autres destinations (MGA/minute)": "4,100",
+        "SMS sortant (MGA/unité)": "800",
+        "DATA (MGA TTC/Mb)": "30.27"
+    },
+    {
+        "PAYS": "Chypre",
+        "OPERATEUR": "EPIC",
+        "Appel entrant (MGA TTC/minute)": "2,100",
+        "Appel local (MGA TTC/minute)": "1,050",
+        "Appel vers Madagascar (MGA/minute)": "4,550",
+        "Appel vers autres destinations (MGA/minute)": "5,050",
+        "SMS sortant (MGA/unité)": "110",
+        "DATA (MGA TTC/Mb)": "10.00"
+    },
+    {
+        "PAYS": "Chypre",
+        "OPERATEUR": "CYTA",
+        "Appel entrant (MGA TTC/minute)": "1,600",
+        "Appel local (MGA TTC/minute)": "3,200",
+        "Appel vers Madagascar (MGA/minute)": "14,800",
+        "Appel vers autres destinations (MGA/minute)": "22,500",
+        "SMS sortant (MGA/unité)": "800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Chypre",
+        "OPERATEUR": "PRIMETEL",
+        "Appel entrant (MGA TTC/minute)": "1,600",
+        "Appel local (MGA TTC/minute)": "3,200",
+        "Appel vers Madagascar (MGA/minute)": "14,800",
+        "Appel vers autres destinations (MGA/minute)": "22,500",
+        "SMS sortant (MGA/unité)": "800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Comores",
+        "OPERATEUR": "Yas",
+        "Appel entrant (MGA TTC/minute)": "3,700",
+        "Appel local (MGA TTC/minute)": "1,000",
+        "Appel vers Madagascar (MGA/minute)": "1,000",
+        "Appel vers autres destinations (MGA/minute)": "1,000",
+        "SMS sortant (MGA/unité)": "200",
+        "DATA (MGA TTC/Mb)": "0.10"
+    },
+    {
+        "PAYS": "Comoros",
+        "OPERATEUR": "Comores TELECOM",
+        "Appel entrant (MGA TTC/minute)": "4,600",
+        "Appel local (MGA TTC/minute)": "2 600",
+        "Appel vers Madagascar (MGA/minute)": "12 500",
+        "Appel vers autres destinations (MGA/minute)": "38 200",
+        "SMS sortant (MGA/unité)": "1 300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Congo",
+        "OPERATEUR": "MTN",
+        "Appel entrant (MGA TTC/minute)": "4,500",
+        "Appel local (MGA TTC/minute)": "8,400",
+        "Appel vers Madagascar (MGA/minute)": "20,900",
+        "Appel vers autres destinations (MGA/minute)": "20,900",
+        "SMS sortant (MGA/unité)": "2,100",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Congo RDC",
+        "OPERATEUR": "ORANGE",
+        "Appel entrant (MGA TTC/minute)": "12,100",
+        "Appel local (MGA TTC/minute)": "8,700",
+        "Appel vers Madagascar (MGA/minute)": "24,600",
+        "Appel vers autres destinations (MGA/minute)": "24,600",
+        "SMS sortant (MGA/unité)": "2,100",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Congo RDC",
+        "OPERATEUR": "AIRTEL",
+        "Appel entrant (MGA TTC/minute)": "3,000",
+        "Appel local (MGA TTC/minute)": "7,100",
+        "Appel vers Madagascar (MGA/minute)": "19,300",
+        "Appel vers autres destinations (MGA/minute)": "19,300",
+        "SMS sortant (MGA/unité)": "1,800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Congo RDC",
+        "OPERATEUR": "AFRICELL",
+        "Appel entrant (MGA TTC/minute)": "2,800",
+        "Appel local (MGA TTC/minute)": "6,500",
+        "Appel vers Madagascar (MGA/minute)": "17,600",
+        "Appel vers autres destinations (MGA/minute)": "17,600",
+        "SMS sortant (MGA/unité)": "1,600",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Congo RDC",
+        "OPERATEUR": "VODACOM",
+        "Appel entrant (MGA TTC/minute)": "5,900",
+        "Appel local (MGA TTC/minute)": "6,900",
+        "Appel vers Madagascar (MGA/minute)": "18,200",
+        "Appel vers autres destinations (MGA/minute)": "18,200",
+        "SMS sortant (MGA/unité)": "1,600",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Corée du Sud",
+        "OPERATEUR": "KTC",
+        "Appel entrant (MGA TTC/minute)": "13,400",
+        "Appel local (MGA TTC/minute)": "6,300",
+        "Appel vers Madagascar (MGA/minute)": "19,000",
+        "Appel vers autres destinations (MGA/minute)": "49,700",
+        "SMS sortant (MGA/unité)": "2,300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Costa Rica",
+        "OPERATEUR": "CLARO",
+        "Appel entrant (MGA TTC/minute)": "1,000",
+        "Appel local (MGA TTC/minute)": "4,600",
+        "Appel vers Madagascar (MGA/minute)": "10,000",
+        "Appel vers autres destinations (MGA/minute)": "10,000",
+        "SMS sortant (MGA/unité)": "2,300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Côte d'Ivoire",
+        "OPERATEUR": "ORANGE",
+        "Appel entrant (MGA TTC/minute)": "16,500",
+        "Appel local (MGA TTC/minute)": "4,400",
+        "Appel vers Madagascar (MGA/minute)": "17,200",
+        "Appel vers autres destinations (MGA/minute)": "30,500",
+        "SMS sortant (MGA/unité)": "1,300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Côte d'Ivoire",
+        "OPERATEUR": "MOOV",
+        "Appel entrant (MGA TTC/minute)": "7,300",
+        "Appel local (MGA TTC/minute)": "3,600",
+        "Appel vers Madagascar (MGA/minute)": "16 000",
+        "Appel vers autres destinations (MGA/minute)": "16 700",
+        "SMS sortant (MGA/unité)": "2 400",
+        "DATA (MGA TTC/Mb)": "1,182.62"
+    },
+    {
+        "PAYS": "Côte d'Ivoire",
+        "OPERATEUR": "MTN",
+        "Appel entrant (MGA TTC/minute)": "8,900",
+        "Appel local (MGA TTC/minute)": "3,200",
+        "Appel vers Madagascar (MGA/minute)": "9,200",
+        "Appel vers autres destinations (MGA/minute)": "12,700",
+        "SMS sortant (MGA/unité)": "1,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Croatie",
+        "OPERATEUR": "A1 Hrvatska d.o.o(VIPNET)",
+        "Appel entrant (MGA TTC/minute)": "11,300",
+        "Appel local (MGA TTC/minute)": "6,700",
+        "Appel vers Madagascar (MGA/minute)": "23,100",
+        "Appel vers autres destinations (MGA/minute)": "23,100",
+        "SMS sortant (MGA/unité)": "2,700",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Cuba",
+        "OPERATEUR": "ETECSA",
+        "Appel entrant (MGA TTC/minute)": "12,300",
+        "Appel local (MGA TTC/minute)": "7,900",
+        "Appel vers Madagascar (MGA/minute)": "23,200",
+        "Appel vers autres destinations (MGA/minute)": "23,200",
+        "SMS sortant (MGA/unité)": "4,700",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Danemark",
+        "OPERATEUR": "TDC",
+        "Appel entrant (MGA TTC/minute)": "7,700",
+        "Appel local (MGA TTC/minute)": "4,200",
+        "Appel vers Madagascar (MGA/minute)": "20,900",
+        "Appel vers autres destinations (MGA/minute)": "20,900",
+        "SMS sortant (MGA/unité)": "2,100",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Danemark",
+        "OPERATEUR": "H3G",
+        "Appel entrant (MGA TTC/minute)": "1,400",
+        "Appel local (MGA TTC/minute)": "2,800",
+        "Appel vers Madagascar (MGA/minute)": "15,600",
+        "Appel vers autres destinations (MGA/minute)": "15,600",
+        "SMS sortant (MGA/unité)": "2,000",
+        "DATA (MGA TTC/Mb)": "357.42"
+    },
+    {
+        "PAYS": "Djibouti",
+        "OPERATEUR": "DJIBOUTI TELECOM",
+        "Appel entrant (MGA TTC/minute)": "6,600",
+        "Appel local (MGA TTC/minute)": "6,600",
+        "Appel vers Madagascar (MGA/minute)": "25,500",
+        "Appel vers autres destinations (MGA/minute)": "30,300",
+        "SMS sortant (MGA/unité)": "3,300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Egypt",
+        "OPERATEUR": "ORANGE",
+        "Appel entrant (MGA TTC/minute)": "6,100",
+        "Appel local (MGA TTC/minute)": "5,300",
+        "Appel vers Madagascar (MGA/minute)": "47,400",
+        "Appel vers autres destinations (MGA/minute)": "47,400",
+        "SMS sortant (MGA/unité)": "5,300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Egypt",
+        "OPERATEUR": "VODAFONE",
+        "Appel entrant (MGA TTC/minute)": "6,100",
+        "Appel local (MGA TTC/minute)": "5,300",
+        "Appel vers Madagascar (MGA/minute)": "47,400",
+        "Appel vers autres destinations (MGA/minute)": "47,400",
+        "SMS sortant (MGA/unité)": "5,300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Egypt",
+        "OPERATEUR": "ETISALAT",
+        "Appel entrant (MGA TTC/minute)": "11,200",
+        "Appel local (MGA TTC/minute)": "3,900",
+        "Appel vers Madagascar (MGA/minute)": "17,200",
+        "Appel vers autres destinations (MGA/minute)": "17,200",
+        "SMS sortant (MGA/unité)": "1,600",
+        "DATA (MGA TTC/Mb)": "775.00"
+    },
+    {
+        "PAYS": "Emirats des Arabes Unis",
+        "OPERATEUR": "DU",
+        "Appel entrant (MGA TTC/minute)": "9 200",
+        "Appel local (MGA TTC/minute)": "4,900",
+        "Appel vers Madagascar (MGA/minute)": "28 000",
+        "Appel vers autres destinations (MGA/minute)": "28 000",
+        "SMS sortant (MGA/unité)": "3,000",
+        "DATA (MGA TTC/Mb)": "630.86"
+    },
+    {
+        "PAYS": "Emirats des Arabes Unis",
+        "OPERATEUR": "ETISALAT",
+        "Appel entrant (MGA TTC/minute)": "27,500",
+        "Appel local (MGA TTC/minute)": "18,900",
+        "Appel vers Madagascar (MGA/minute)": "50,600",
+        "Appel vers autres destinations (MGA/minute)": "98,000",
+        "SMS sortant (MGA/unité)": "4,100",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Espagne",
+        "OPERATEUR": "VODAFONE",
+        "Appel entrant (MGA TTC/minute)": "4,500",
+        "Appel local (MGA TTC/minute)": "4,800",
+        "Appel vers Madagascar (MGA/minute)": "4,800",
+        "Appel vers autres destinations (MGA/minute)": "4,800",
+        "SMS sortant (MGA/unité)": "800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Espagne",
+        "OPERATEUR": "TME",
+        "Appel entrant (MGA TTC/minute)": "4,200",
+        "Appel local (MGA TTC/minute)": "7,200",
+        "Appel vers Madagascar (MGA/minute)": "7,200",
+        "Appel vers autres destinations (MGA/minute)": "7,200",
+        "SMS sortant (MGA/unité)": "900",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Espagne",
+        "OPERATEUR": "ORANGE",
+        "Appel entrant (MGA TTC/minute)": "15,000",
+        "Appel local (MGA TTC/minute)": "12,000",
+        "Appel vers Madagascar (MGA/minute)": "28,100",
+        "Appel vers autres destinations (MGA/minute)": "28,100",
+        "SMS sortant (MGA/unité)": "1,900",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Espagne",
+        "OPERATEUR": "XFERA",
+        "Appel entrant (MGA TTC/minute)": "3,800",
+        "Appel local (MGA TTC/minute)": "2 400",
+        "Appel vers Madagascar (MGA/minute)": "11 700",
+        "Appel vers autres destinations (MGA/minute)": "11 700",
+        "SMS sortant (MGA/unité)": "1 600",
+        "DATA (MGA TTC/Mb)": "608.40"
+    },
+    {
+        "PAYS": "Estonie",
+        "OPERATEUR": "TELE2",
+        "Appel entrant (MGA TTC/minute)": "2,850",
+        "Appel local (MGA TTC/minute)": "1,050",
+        "Appel vers Madagascar (MGA/minute)": "4,550",
+        "Appel vers autres destinations (MGA/minute)": "5,050",
+        "SMS sortant (MGA/unité)": "110",
+        "DATA (MGA TTC/Mb)": "10.00"
+    },
+    {
+        "PAYS": "Ethiopie",
+        "OPERATEUR": "ETHIO TELECOM",
+        "Appel entrant (MGA TTC/minute)": "11 000",
+        "Appel local (MGA TTC/minute)": "5 900",
+        "Appel vers Madagascar (MGA/minute)": "18 900",
+        "Appel vers autres destinations (MGA/minute)": "27 500",
+        "SMS sortant (MGA/unité)": "3,000",
+        "DATA (MGA TTC/Mb)": "638.67"
+    },
+    {
+        "PAYS": "Ethiopie",
+        "OPERATEUR": "SAFARICOM",
+        "Appel entrant (MGA TTC/minute)": "1,900",
+        "Appel local (MGA TTC/minute)": "6,700",
+        "Appel vers Madagascar (MGA/minute)": "24,000",
+        "Appel vers autres destinations (MGA/minute)": "76,600",
+        "SMS sortant (MGA/unité)": "3,200",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Finland",
+        "OPERATEUR": "AMT",
+        "Appel entrant (MGA TTC/minute)": "7,200",
+        "Appel local (MGA TTC/minute)": "500",
+        "Appel vers Madagascar (MGA/minute)": "16,100",
+        "Appel vers autres destinations (MGA/minute)": "16,100",
+        "SMS sortant (MGA/unité)": "200",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "France",
+        "OPERATEUR": "FREE MOBILE ILIAD",
+        "Appel entrant (MGA TTC/minute)": "1,350",
+        "Appel local (MGA TTC/minute)": "1,050",
+        "Appel vers Madagascar (MGA/minute)": "4,550",
+        "Appel vers autres destinations (MGA/minute)": "5,050",
+        "SMS sortant (MGA/unité)": "110",
+        "DATA (MGA TTC/Mb)": "10.00"
+    },
+    {
+        "PAYS": "France",
+        "OPERATEUR": "SFR",
+        "Appel entrant (MGA TTC/minute)": "1,350",
+        "Appel local (MGA TTC/minute)": "550",
+        "Appel vers Madagascar (MGA/minute)": "5,650",
+        "Appel vers autres destinations (MGA/minute)": "6,050",
+        "SMS sortant (MGA/unité)": "110",
+        "DATA (MGA TTC/Mb)": "15.00"
+    },
+    {
+        "PAYS": "France",
+        "OPERATEUR": "ORANGE",
+        "Appel entrant (MGA TTC/minute)": "10,400",
+        "Appel local (MGA TTC/minute)": "9,400",
+        "Appel vers Madagascar (MGA/minute)": "39,900",
+        "Appel vers autres destinations (MGA/minute)": "39 900",
+        "SMS sortant (MGA/unité)": "2 300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "France",
+        "OPERATEUR": "BOUYGUES",
+        "Appel entrant (MGA TTC/minute)": "8,600",
+        "Appel local (MGA TTC/minute)": "8,500",
+        "Appel vers Madagascar (MGA/minute)": "29,800",
+        "Appel vers autres destinations (MGA/minute)": "38,700",
+        "SMS sortant (MGA/unité)": "2,300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Gambia",
+        "OPERATEUR": "COMIUM",
+        "Appel entrant (MGA TTC/minute)": "3,800",
+        "Appel local (MGA TTC/minute)": "7,900",
+        "Appel vers Madagascar (MGA/minute)": "17,700",
+        "Appel vers autres destinations (MGA/minute)": "17,700",
+        "SMS sortant (MGA/unité)": "4,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Gambia",
+        "OPERATEUR": "AFRICELL",
+        "Appel entrant (MGA TTC/minute)": "3,500",
+        "Appel local (MGA TTC/minute)": "8,300",
+        "Appel vers Madagascar (MGA/minute)": "18,600",
+        "Appel vers autres destinations (MGA/minute)": "18,600",
+        "SMS sortant (MGA/unité)": "4,600",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Ghana",
+        "OPERATEUR": "VODAFONE",
+        "Appel entrant (MGA TTC/minute)": "25,500",
+        "Appel local (MGA TTC/minute)": "3,800",
+        "Appel vers Madagascar (MGA/minute)": "7,400",
+        "Appel vers autres destinations (MGA/minute)": "7,400",
+        "SMS sortant (MGA/unité)": "1,100",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Ghana",
+        "OPERATEUR": "AIRTEL TIGO",
+        "Appel entrant (MGA TTC/minute)": "25,500",
+        "Appel local (MGA TTC/minute)": "3,800",
+        "Appel vers Madagascar (MGA/minute)": "7,400",
+        "Appel vers autres destinations (MGA/minute)": "7,400",
+        "SMS sortant (MGA/unité)": "1,100",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Ghana",
+        "OPERATEUR": "MTN",
+        "Appel entrant (MGA TTC/minute)": "9,200",
+        "Appel local (MGA TTC/minute)": "3,300",
+        "Appel vers Madagascar (MGA/minute)": "5,800",
+        "Appel vers autres destinations (MGA/minute)": "18,100",
+        "SMS sortant (MGA/unité)": "1,900",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Grèce",
+        "OPERATEUR": "COSMOTE",
+        "Appel entrant (MGA TTC/minute)": "8,900",
+        "Appel local (MGA TTC/minute)": "3,800",
+        "Appel vers Madagascar (MGA/minute)": "25,100",
+        "Appel vers autres destinations (MGA/minute)": "25,100",
+        "SMS sortant (MGA/unité)": "9,700",
+        "DATA (MGA TTC/Mb)": "75 300"
+    },
+    {
+        "PAYS": "Grèce",
+        "OPERATEUR": "VODAFONE",
+        "Appel entrant (MGA TTC/minute)": "1,500",
+        "Appel local (MGA TTC/minute)": "4,800",
+        "Appel vers Madagascar (MGA/minute)": "4,800",
+        "Appel vers autres destinations (MGA/minute)": "4,800",
+        "SMS sortant (MGA/unité)": "800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Grèce",
+        "OPERATEUR": "WIND HELLAS",
+        "Appel entrant (MGA TTC/minute)": "5,600",
+        "Appel local (MGA TTC/minute)": "3,200",
+        "Appel vers Madagascar (MGA/minute)": "19,600",
+        "Appel vers autres destinations (MGA/minute)": "19,600",
+        "SMS sortant (MGA/unité)": "2,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Guernsey",
+        "OPERATEUR": "Ile de Man",
+        "Appel entrant (MGA TTC/minute)": "23,400",
+        "Appel local (MGA TTC/minute)": "1,800",
+        "Appel vers Madagascar (MGA/minute)": "16,300",
+        "Appel vers autres destinations (MGA/minute)": "29,500",
+        "SMS sortant (MGA/unité)": "1,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Guinea",
+        "OPERATEUR": "MTN",
+        "Appel entrant (MGA TTC/minute)": "6,000",
+        "Appel local (MGA TTC/minute)": "7,100",
+        "Appel vers Madagascar (MGA/minute)": "20,700",
+        "Appel vers autres destinations (MGA/minute)": "20,700",
+        "SMS sortant (MGA/unité)": "1,800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Guinea Conakry",
+        "OPERATEUR": "CELLCOM",
+        "Appel entrant (MGA TTC/minute)": "6,300",
+        "Appel local (MGA TTC/minute)": "3,200",
+        "Appel vers Madagascar (MGA/minute)": "11,700",
+        "Appel vers autres destinations (MGA/minute)": "51,300",
+        "SMS sortant (MGA/unité)": "1,600",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Guinée",
+        "OPERATEUR": "ORANGE",
+        "Appel entrant (MGA TTC/minute)": "9,800",
+        "Appel local (MGA TTC/minute)": "5,900",
+        "Appel vers Madagascar (MGA/minute)": "13,700",
+        "Appel vers autres destinations (MGA/minute)": "39,600",
+        "SMS sortant (MGA/unité)": "2,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Guinée-Bissau",
+        "OPERATEUR": "MTN",
+        "Appel entrant (MGA TTC/minute)": "7,200",
+        "Appel local (MGA TTC/minute)": "5,000",
+        "Appel vers Madagascar (MGA/minute)": "9,900",
+        "Appel vers autres destinations (MGA/minute)": "22,200",
+        "SMS sortant (MGA/unité)": "1,800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "GUINNEE EQUATORIALE",
+        "OPERATEUR": "MUNI GREENCOM",
+        "Appel entrant (MGA TTC/minute)": "2,900",
+        "Appel local (MGA TTC/minute)": "2,500",
+        "Appel vers Madagascar (MGA/minute)": "21,300",
+        "Appel vers autres destinations (MGA/minute)": "26,500",
+        "SMS sortant (MGA/unité)": "2,000",
+        "DATA (MGA TTC/Mb)": "10 200"
+    },
+    {
+        "PAYS": "Hong Kong",
+        "OPERATEUR": "HUTCHISON",
+        "Appel entrant (MGA TTC/minute)": "3,500",
+        "Appel local (MGA TTC/minute)": "2 100",
+        "Appel vers Madagascar (MGA/minute)": "16 600",
+        "Appel vers autres destinations (MGA/minute)": "16 600",
+        "SMS sortant (MGA/unité)": "2 700",
+        "DATA (MGA TTC/Mb)": "892.58"
+    },
+    {
+        "PAYS": "Hongrie",
+        "OPERATEUR": "VODAFONE",
+        "Appel entrant (MGA TTC/minute)": "500",
+        "Appel local (MGA TTC/minute)": "200",
+        "Appel vers Madagascar (MGA/minute)": "12,700",
+        "Appel vers autres destinations (MGA/minute)": "12,700",
+        "SMS sortant (MGA/unité)": "1,300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Hongrie",
+        "OPERATEUR": "YETTEL (TELENOR)",
+        "Appel entrant (MGA TTC/minute)": "6,700",
+        "Appel local (MGA TTC/minute)": "3,700",
+        "Appel vers Madagascar (MGA/minute)": "72,900",
+        "Appel vers autres destinations (MGA/minute)": "72,900",
+        "SMS sortant (MGA/unité)": "2,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Inde",
+        "OPERATEUR": "BSNL",
+        "Appel entrant (MGA TTC/minute)": "8,000",
+        "Appel local (MGA TTC/minute)": "5,100",
+        "Appel vers Madagascar (MGA/minute)": "20,500",
+        "Appel vers autres destinations (MGA/minute)": "20,500",
+        "SMS sortant (MGA/unité)": "2,100",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Inde",
+        "OPERATEUR": "BHARTI Airtel",
+        "Appel entrant (MGA TTC/minute)": "7,600",
+        "Appel local (MGA TTC/minute)": "4,900",
+        "Appel vers Madagascar (MGA/minute)": "19,700",
+        "Appel vers autres destinations (MGA/minute)": "19,700",
+        "SMS sortant (MGA/unité)": "2,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Inde",
+        "OPERATEUR": "TATA DOCOM",
+        "Appel entrant (MGA TTC/minute)": "7,600",
+        "Appel local (MGA TTC/minute)": "4,900",
+        "Appel vers Madagascar (MGA/minute)": "19,700",
+        "Appel vers autres destinations (MGA/minute)": "19,700",
+        "SMS sortant (MGA/unité)": "2,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Inde",
+        "OPERATEUR": "VODAFONE",
+        "Appel entrant (MGA TTC/minute)": "9 300",
+        "Appel local (MGA TTC/minute)": "5,200",
+        "Appel vers Madagascar (MGA/minute)": "10 400",
+        "Appel vers autres destinations (MGA/minute)": "10 400",
+        "SMS sortant (MGA/unité)": "2 100",
+        "DATA (MGA TTC/Mb)": "524.41"
+    },
+    {
+        "PAYS": "Indonésie",
+        "OPERATEUR": "HUTCHISON",
+        "Appel entrant (MGA TTC/minute)": "2,000",
+        "Appel local (MGA TTC/minute)": "3,400",
+        "Appel vers Madagascar (MGA/minute)": "16,200",
+        "Appel vers autres destinations (MGA/minute)": "27,800",
+        "SMS sortant (MGA/unité)": "700",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Indonésie",
+        "OPERATEUR": "XL AXIATA",
+        "Appel entrant (MGA TTC/minute)": "2,100",
+        "Appel local (MGA TTC/minute)": "3,600",
+        "Appel vers Madagascar (MGA/minute)": "15,600",
+        "Appel vers autres destinations (MGA/minute)": "26,900",
+        "SMS sortant (MGA/unité)": "700",
+        "DATA (MGA TTC/Mb)": "39 300"
+    },
+    {
+        "PAYS": "Indonésie",
+        "OPERATEUR": "TELKOMSEL",
+        "Appel entrant (MGA TTC/minute)": "5,600",
+        "Appel local (MGA TTC/minute)": "5,000",
+        "Appel vers Madagascar (MGA/minute)": "27,200",
+        "Appel vers autres destinations (MGA/minute)": "59,200",
+        "SMS sortant (MGA/unité)": "2,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Iran",
+        "OPERATEUR": "MCI",
+        "Appel entrant (MGA TTC/minute)": "1,800",
+        "Appel local (MGA TTC/minute)": "500",
+        "Appel vers Madagascar (MGA/minute)": "1,700",
+        "Appel vers autres destinations (MGA/minute)": "4,200",
+        "SMS sortant (MGA/unité)": "400",
+        "DATA (MGA TTC/Mb)": "50.00"
+    },
+    {
+        "PAYS": "Iran",
+        "OPERATEUR": "MTN",
+        "Appel entrant (MGA TTC/minute)": "3,500",
+        "Appel local (MGA TTC/minute)": "3,700",
+        "Appel vers Madagascar (MGA/minute)": "22,900",
+        "Appel vers autres destinations (MGA/minute)": "26,000",
+        "SMS sortant (MGA/unité)": "1,700",
+        "DATA (MGA TTC/Mb)": "50,200.00"
+    },
+    {
+        "PAYS": "Iraq",
+        "OPERATEUR": "KOREK TELEKOM",
+        "Appel entrant (MGA TTC/minute)": "3,100",
+        "Appel local (MGA TTC/minute)": "3,600",
+        "Appel vers Madagascar (MGA/minute)": "48,400",
+        "Appel vers autres destinations (MGA/minute)": "48,400",
+        "SMS sortant (MGA/unité)": "1,800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Irlande",
+        "OPERATEUR": "VODAFONE",
+        "Appel entrant (MGA TTC/minute)": "200",
+        "Appel local (MGA TTC/minute)": "2,900",
+        "Appel vers Madagascar (MGA/minute)": "24,000",
+        "Appel vers autres destinations (MGA/minute)": "24,000",
+        "SMS sortant (MGA/unité)": "1,800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Irlande",
+        "OPERATEUR": "METEOR",
+        "Appel entrant (MGA TTC/minute)": "200",
+        "Appel local (MGA TTC/minute)": "3,200",
+        "Appel vers Madagascar (MGA/minute)": "7,200",
+        "Appel vers autres destinations (MGA/minute)": "7,200",
+        "SMS sortant (MGA/unité)": "200",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Islande",
+        "OPERATEUR": "VODAFONE",
+        "Appel entrant (MGA TTC/minute)": "18,800",
+        "Appel local (MGA TTC/minute)": "4,800",
+        "Appel vers Madagascar (MGA/minute)": "4,800",
+        "Appel vers autres destinations (MGA/minute)": "4,800",
+        "SMS sortant (MGA/unité)": "800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Islande",
+        "OPERATEUR": "NOVA",
+        "Appel entrant (MGA TTC/minute)": "700",
+        "Appel local (MGA TTC/minute)": "2,300",
+        "Appel vers Madagascar (MGA/minute)": "17,800",
+        "Appel vers autres destinations (MGA/minute)": "26,600",
+        "SMS sortant (MGA/unité)": "1,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Israel",
+        "OPERATEUR": "ORANGE",
+        "Appel entrant (MGA TTC/minute)": "11,700",
+        "Appel local (MGA TTC/minute)": "9,800",
+        "Appel vers Madagascar (MGA/minute)": "37,900",
+        "Appel vers autres destinations (MGA/minute)": "37,900",
+        "SMS sortant (MGA/unité)": "6,900",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Israel",
+        "OPERATEUR": "PELEPHONE",
+        "Appel entrant (MGA TTC/minute)": "9,000",
+        "Appel local (MGA TTC/minute)": "7,100",
+        "Appel vers Madagascar (MGA/minute)": "36,300",
+        "Appel vers autres destinations (MGA/minute)": "36,300",
+        "SMS sortant (MGA/unité)": "4,600",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Israel",
+        "OPERATEUR": "CELLCOM",
+        "Appel entrant (MGA TTC/minute)": "11,700",
+        "Appel local (MGA TTC/minute)": "9,800",
+        "Appel vers Madagascar (MGA/minute)": "37,900",
+        "Appel vers autres destinations (MGA/minute)": "37,900",
+        "SMS sortant (MGA/unité)": "6,900",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Italie",
+        "OPERATEUR": "VODAFONE",
+        "Appel entrant (MGA TTC/minute)": "3,000",
+        "Appel local (MGA TTC/minute)": "4,800",
+        "Appel vers Madagascar (MGA/minute)": "4,800",
+        "Appel vers autres destinations (MGA/minute)": "4,800",
+        "SMS sortant (MGA/unité)": "800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Italie",
+        "OPERATEUR": "H3G",
+        "Appel entrant (MGA TTC/minute)": "27,800",
+        "Appel local (MGA TTC/minute)": "20,900",
+        "Appel vers Madagascar (MGA/minute)": "41,800",
+        "Appel vers autres destinations (MGA/minute)": "41,800",
+        "SMS sortant (MGA/unité)": "20,900",
+        "DATA (MGA TTC/Mb)": "532.23"
+    },
+    {
+        "PAYS": "Italie",
+        "OPERATEUR": "WIND TRE",
+        "Appel entrant (MGA TTC/minute)": "15,000",
+        "Appel local (MGA TTC/minute)": "11,100",
+        "Appel vers Madagascar (MGA/minute)": "30,200",
+        "Appel vers autres destinations (MGA/minute)": "30,200",
+        "SMS sortant (MGA/unité)": "2,300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Italie",
+        "OPERATEUR": "ILIAD",
+        "Appel entrant (MGA TTC/minute)": "1,800",
+        "Appel local (MGA TTC/minute)": "1,050",
+        "Appel vers Madagascar (MGA/minute)": "4,550",
+        "Appel vers autres destinations (MGA/minute)": "5,050",
+        "SMS sortant (MGA/unité)": "110",
+        "DATA (MGA TTC/Mb)": "10.00"
+    },
+    {
+        "PAYS": "Italie",
+        "OPERATEUR": "TIM",
+        "Appel entrant (MGA TTC/minute)": "1,400",
+        "Appel local (MGA TTC/minute)": "6,300",
+        "Appel vers Madagascar (MGA/minute)": "6,300",
+        "Appel vers autres destinations (MGA/minute)": "6,300",
+        "SMS sortant (MGA/unité)": "700",
+        "DATA (MGA TTC/Mb)": "61.52"
+    },
+    {
+        "PAYS": "Jamaïque",
+        "OPERATEUR": "DIGICEL",
+        "Appel entrant (MGA TTC/minute)": "11,100",
+        "Appel local (MGA TTC/minute)": "6,500",
+        "Appel vers Madagascar (MGA/minute)": "25,400",
+        "Appel vers autres destinations (MGA/minute)": "25,400",
+        "SMS sortant (MGA/unité)": "3,100",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Japon",
+        "OPERATEUR": "NTT",
+        "Appel entrant (MGA TTC/minute)": "500",
+        "Appel local (MGA TTC/minute)": "4,350",
+        "Appel vers Madagascar (MGA/minute)": "4,350",
+        "Appel vers autres destinations (MGA/minute)": "4,650",
+        "SMS sortant (MGA/unité)": "450",
+        "DATA (MGA TTC/Mb)": "45.00"
+    },
+    {
+        "PAYS": "Jersey",
+        "OPERATEUR": "JERSEY Telecom",
+        "Appel entrant (MGA TTC/minute)": "15,700",
+        "Appel local (MGA TTC/minute)": "3,400",
+        "Appel vers Madagascar (MGA/minute)": "22,500",
+        "Appel vers autres destinations (MGA/minute)": "45,100",
+        "SMS sortant (MGA/unité)": "1,600",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Jersey",
+        "OPERATEUR": "AIRTEL",
+        "Appel entrant (MGA TTC/minute)": "26,900",
+        "Appel local (MGA TTC/minute)": "3,100",
+        "Appel vers Madagascar (MGA/minute)": "13,700",
+        "Appel vers autres destinations (MGA/minute)": "31,800",
+        "SMS sortant (MGA/unité)": "1,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Jordanie",
+        "OPERATEUR": "ORANGE",
+        "Appel entrant (MGA TTC/minute)": "15,800",
+        "Appel local (MGA TTC/minute)": "12,500",
+        "Appel vers Madagascar (MGA/minute)": "32,400",
+        "Appel vers autres destinations (MGA/minute)": "32,400",
+        "SMS sortant (MGA/unité)": "4,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Kazakhstan",
+        "OPERATEUR": "KAR-TEL",
+        "Appel entrant (MGA TTC/minute)": "11,100",
+        "Appel local (MGA TTC/minute)": "6,900",
+        "Appel vers Madagascar (MGA/minute)": "39,600",
+        "Appel vers autres destinations (MGA/minute)": "39,600",
+        "SMS sortant (MGA/unité)": "1,100",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Kazakhstan",
+        "OPERATEUR": "KCELL",
+        "Appel entrant (MGA TTC/minute)": "7,800",
+        "Appel local (MGA TTC/minute)": "6,900",
+        "Appel vers Madagascar (MGA/minute)": "30,200",
+        "Appel vers autres destinations (MGA/minute)": "30,200",
+        "SMS sortant (MGA/unité)": "1,300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Kenya",
+        "OPERATEUR": "AIRTEL",
+        "Appel entrant (MGA TTC/minute)": "11,800",
+        "Appel local (MGA TTC/minute)": "4,700",
+        "Appel vers Madagascar (MGA/minute)": "22,600",
+        "Appel vers autres destinations (MGA/minute)": "34,500",
+        "SMS sortant (MGA/unité)": "2,300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Kenya",
+        "OPERATEUR": "TELKOM",
+        "Appel entrant (MGA TTC/minute)": "4,200",
+        "Appel local (MGA TTC/minute)": "2,800",
+        "Appel vers Madagascar (MGA/minute)": "13,400",
+        "Appel vers autres destinations (MGA/minute)": "16,000",
+        "SMS sortant (MGA/unité)": "1,500",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Kenya",
+        "OPERATEUR": "SAFARICOM",
+        "Appel entrant (MGA TTC/minute)": "6 500",
+        "Appel local (MGA TTC/minute)": "3,400",
+        "Appel vers Madagascar (MGA/minute)": "14,200",
+        "Appel vers autres destinations (MGA/minute)": "18 400",
+        "SMS sortant (MGA/unité)": "1 500",
+        "DATA (MGA TTC/Mb)": "552.73"
+    },
+    {
+        "PAYS": "Koweit",
+        "OPERATEUR": "VIVA",
+        "Appel entrant (MGA TTC/minute)": "11,700",
+        "Appel local (MGA TTC/minute)": "8,900",
+        "Appel vers Madagascar (MGA/minute)": "71,000",
+        "Appel vers autres destinations (MGA/minute)": "71,000",
+        "SMS sortant (MGA/unité)": "3,400",
+        "DATA (MGA TTC/Mb)": "113,600.00"
+    },
+    {
+        "PAYS": "La Réunion",
+        "OPERATEUR": "ORANGE",
+        "Appel entrant (MGA TTC/minute)": "3,000",
+        "Appel local (MGA TTC/minute)": "4,000",
+        "Appel vers Madagascar (MGA/minute)": "16,900",
+        "Appel vers autres destinations (MGA/minute)": "17,400",
+        "SMS sortant (MGA/unité)": "1,500",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "La Réunion",
+        "OPERATEUR": "TELCO OI",
+        "Appel entrant (MGA TTC/minute)": "11,700",
+        "Appel local (MGA TTC/minute)": "4,500",
+        "Appel vers Madagascar (MGA/minute)": "17,800",
+        "Appel vers autres destinations (MGA/minute)": "26,700",
+        "SMS sortant (MGA/unité)": "2,200",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "La Réunion",
+        "OPERATEUR": "SRR",
+        "Appel entrant (MGA TTC/minute)": "4,450",
+        "Appel local (MGA TTC/minute)": "550",
+        "Appel vers Madagascar (MGA/minute)": "5,650",
+        "Appel vers autres destinations (MGA/minute)": "6,050",
+        "SMS sortant (MGA/unité)": "110",
+        "DATA (MGA TTC/Mb)": "15.00"
+    },
+    {
+        "PAYS": "Latvia",
+        "OPERATEUR": "TELE2",
+        "Appel entrant (MGA TTC/minute)": "2,600",
+        "Appel local (MGA TTC/minute)": "1,050",
+        "Appel vers Madagascar (MGA/minute)": "4,550",
+        "Appel vers autres destinations (MGA/minute)": "5,050",
+        "SMS sortant (MGA/unité)": "110",
+        "DATA (MGA TTC/Mb)": "10.00"
+    },
+    {
+        "PAYS": "Liban",
+        "OPERATEUR": "MIC",
+        "Appel entrant (MGA TTC/minute)": "7,300",
+        "Appel local (MGA TTC/minute)": "5,900",
+        "Appel vers Madagascar (MGA/minute)": "8 900",
+        "Appel vers autres destinations (MGA/minute)": "8 900",
+        "SMS sortant (MGA/unité)": "1 700",
+        "DATA (MGA TTC/Mb)": "1,012.70"
+    },
+    {
+        "PAYS": "Lesotho",
+        "OPERATEUR": "ECONET",
+        "Appel entrant (MGA TTC/minute)": "3,300",
+        "Appel local (MGA TTC/minute)": "2,800",
+        "Appel vers Madagascar (MGA/minute)": "17,200",
+        "Appel vers autres destinations (MGA/minute)": "17,200",
+        "SMS sortant (MGA/unité)": "1,600",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Lesotho",
+        "OPERATEUR": "VODACOM",
+        "Appel entrant (MGA TTC/minute)": "3,300",
+        "Appel local (MGA TTC/minute)": "2,800",
+        "Appel vers Madagascar (MGA/minute)": "17,200",
+        "Appel vers autres destinations (MGA/minute)": "17,200",
+        "SMS sortant (MGA/unité)": "1,600",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Lettonie",
+        "OPERATEUR": "TELE2",
+        "Appel entrant (MGA TTC/minute)": "6,700",
+        "Appel local (MGA TTC/minute)": "2,700",
+        "Appel vers Madagascar (MGA/minute)": "17,700",
+        "Appel vers autres destinations (MGA/minute)": "27,300",
+        "SMS sortant (MGA/unité)": "1,800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Lettonie",
+        "OPERATEUR": "LMT",
+        "Appel entrant (MGA TTC/minute)": "3,900",
+        "Appel local (MGA TTC/minute)": "2,500",
+        "Appel vers Madagascar (MGA/minute)": "16,500",
+        "Appel vers autres destinations (MGA/minute)": "25,300",
+        "SMS sortant (MGA/unité)": "1,600",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Liberia",
+        "OPERATEUR": "MTN",
+        "Appel entrant (MGA TTC/minute)": "8,800",
+        "Appel local (MGA TTC/minute)": "5,200",
+        "Appel vers Madagascar (MGA/minute)": "19,500",
+        "Appel vers autres destinations (MGA/minute)": "63,800",
+        "SMS sortant (MGA/unité)": "1,800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Liechtenstein",
+        "OPERATEUR": "SALT",
+        "Appel entrant (MGA TTC/minute)": "4,350",
+        "Appel local (MGA TTC/minute)": "1,050",
+        "Appel vers Madagascar (MGA/minute)": "4,550",
+        "Appel vers autres destinations (MGA/minute)": "5,050",
+        "SMS sortant (MGA/unité)": "110",
+        "DATA (MGA TTC/Mb)": "10.00"
+    },
+    {
+        "PAYS": "Lithuanie",
+        "OPERATEUR": "TELE2",
+        "Appel entrant (MGA TTC/minute)": "10,400",
+        "Appel local (MGA TTC/minute)": "6,000",
+        "Appel vers Madagascar (MGA/minute)": "33,600",
+        "Appel vers autres destinations (MGA/minute)": "33,600",
+        "SMS sortant (MGA/unité)": "1,700",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Luxembourg",
+        "OPERATEUR": "POST",
+        "Appel entrant (MGA TTC/minute)": "5,600",
+        "Appel local (MGA TTC/minute)": "4,700",
+        "Appel vers Madagascar (MGA/minute)": "16,100",
+        "Appel vers autres destinations (MGA/minute)": "16,100",
+        "SMS sortant (MGA/unité)": "2,700",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Luxembourg",
+        "OPERATEUR": "TANGO",
+        "Appel entrant (MGA TTC/minute)": "7,100",
+        "Appel local (MGA TTC/minute)": "6,300",
+        "Appel vers Madagascar (MGA/minute)": "23,900",
+        "Appel vers autres destinations (MGA/minute)": "23,900",
+        "SMS sortant (MGA/unité)": "1,800",
+        "DATA (MGA TTC/Mb)": "83 700"
+    },
+    {
+        "PAYS": "Macao",
+        "OPERATEUR": "CTM",
+        "Appel entrant (MGA TTC/minute)": "8,300",
+        "Appel local (MGA TTC/minute)": "3,100",
+        "Appel vers Madagascar (MGA/minute)": "19,200",
+        "Appel vers autres destinations (MGA/minute)": "29,800",
+        "SMS sortant (MGA/unité)": "3,500",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Malaisie",
+        "OPERATEUR": "CELCOM",
+        "Appel entrant (MGA TTC/minute)": "9,400",
+        "Appel local (MGA TTC/minute)": "7,500",
+        "Appel vers Madagascar (MGA/minute)": "26,200",
+        "Appel vers autres destinations (MGA/minute)": "35,500",
+        "SMS sortant (MGA/unité)": "4,100",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Malaisie",
+        "OPERATEUR": "MAXIS",
+        "Appel entrant (MGA TTC/minute)": "1,900",
+        "Appel local (MGA TTC/minute)": "1,900",
+        "Appel vers Madagascar (MGA/minute)": "22,200",
+        "Appel vers autres destinations (MGA/minute)": "40,000",
+        "SMS sortant (MGA/unité)": "2,200",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Malaisie",
+        "OPERATEUR": "DIGI",
+        "Appel entrant (MGA TTC/minute)": "2,000",
+        "Appel local (MGA TTC/minute)": "1,900",
+        "Appel vers Madagascar (MGA/minute)": "22,200",
+        "Appel vers autres destinations (MGA/minute)": "40,000",
+        "SMS sortant (MGA/unité)": "2,200",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Malaisie",
+        "OPERATEUR": "U MOBILE",
+        "Appel entrant (MGA TTC/minute)": "2,000",
+        "Appel local (MGA TTC/minute)": "1,900",
+        "Appel vers Madagascar (MGA/minute)": "22,200",
+        "Appel vers autres destinations (MGA/minute)": "40,000",
+        "SMS sortant (MGA/unité)": "2,200",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Malawi",
+        "OPERATEUR": "TNM",
+        "Appel entrant (MGA TTC/minute)": "3,300",
+        "Appel local (MGA TTC/minute)": "10,300",
+        "Appel vers Madagascar (MGA/minute)": "30,800",
+        "Appel vers autres destinations (MGA/minute)": "30,800",
+        "SMS sortant (MGA/unité)": "1,600",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Maldives",
+        "OPERATEUR": "Ooredoo",
+        "Appel entrant (MGA TTC/minute)": "10,000",
+        "Appel local (MGA TTC/minute)": "2,500",
+        "Appel vers Madagascar (MGA/minute)": "42,400",
+        "Appel vers autres destinations (MGA/minute)": "42,400",
+        "SMS sortant (MGA/unité)": "3,700",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Mali",
+        "OPERATEUR": "ORANGE",
+        "Appel entrant (MGA TTC/minute)": "3,400",
+        "Appel local (MGA TTC/minute)": "2,900",
+        "Appel vers Madagascar (MGA/minute)": "13,800",
+        "Appel vers autres destinations (MGA/minute)": "13,800",
+        "SMS sortant (MGA/unité)": "1,900",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Malte",
+        "OPERATEUR": "EPIC",
+        "Appel entrant (MGA TTC/minute)": "4,350",
+        "Appel local (MGA TTC/minute)": "1,050",
+        "Appel vers Madagascar (MGA/minute)": "4,550",
+        "Appel vers autres destinations (MGA/minute)": "5,050",
+        "SMS sortant (MGA/unité)": "110",
+        "DATA (MGA TTC/Mb)": "10.00"
+    },
+    {
+        "PAYS": "Malte",
+        "OPERATEUR": "GO MOBILE",
+        "Appel entrant (MGA TTC/minute)": "15,300",
+        "Appel local (MGA TTC/minute)": "5,600",
+        "Appel vers Madagascar (MGA/minute)": "27,900",
+        "Appel vers autres destinations (MGA/minute)": "66,800",
+        "SMS sortant (MGA/unité)": "2,200",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Malte",
+        "OPERATEUR": "MELITA",
+        "Appel entrant (MGA TTC/minute)": "11,900",
+        "Appel local (MGA TTC/minute)": "4,000",
+        "Appel vers Madagascar (MGA/minute)": "12,400",
+        "Appel vers autres destinations (MGA/minute)": "12,400",
+        "SMS sortant (MGA/unité)": "1,600",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Maroc",
+        "OPERATEUR": "WANA",
+        "Appel entrant (MGA TTC/minute)": "18,900",
+        "Appel local (MGA TTC/minute)": "12,200",
+        "Appel vers Madagascar (MGA/minute)": "55,900",
+        "Appel vers autres destinations (MGA/minute)": "60,800",
+        "SMS sortant (MGA/unité)": "3,900",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Maroc",
+        "OPERATEUR": "ORANGE MAROC",
+        "Appel entrant (MGA TTC/minute)": "13,800",
+        "Appel local (MGA TTC/minute)": "11,700",
+        "Appel vers Madagascar (MGA/minute)": "39,700",
+        "Appel vers autres destinations (MGA/minute)": "49,100",
+        "SMS sortant (MGA/unité)": "3,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Maroc",
+        "OPERATEUR": "IAM (Maroc Telecom)",
+        "Appel entrant (MGA TTC/minute)": "7 300",
+        "Appel local (MGA TTC/minute)": "4,100",
+        "Appel vers Madagascar (MGA/minute)": "4,100",
+        "Appel vers autres destinations (MGA/minute)": "4,100",
+        "SMS sortant (MGA/unité)": "900",
+        "DATA (MGA TTC/Mb)": "27.34"
+    },
+    {
+        "PAYS": "Maurice",
+        "OPERATEUR": "EMTEL",
+        "Appel entrant (MGA TTC/minute)": "1,100",
+        "Appel local (MGA TTC/minute)": "1,050",
+        "Appel vers Madagascar (MGA/minute)": "7,050",
+        "Appel vers autres destinations (MGA/minute)": "5,050",
+        "SMS sortant (MGA/unité)": "850",
+        "DATA (MGA TTC/Mb)": "10.50"
+    },
+    {
+        "PAYS": "Maurice",
+        "OPERATEUR": "MY.T ORANGE",
+        "Appel entrant (MGA TTC/minute)": "6,600",
+        "Appel local (MGA TTC/minute)": "2,300",
+        "Appel vers Madagascar (MGA/minute)": "9,200",
+        "Appel vers autres destinations (MGA/minute)": "13,300",
+        "SMS sortant (MGA/unité)": "2,300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Maurice",
+        "OPERATEUR": "MTML",
+        "Appel entrant (MGA TTC/minute)": "1,800",
+        "Appel local (MGA TTC/minute)": "2,300",
+        "Appel vers Madagascar (MGA/minute)": "13,300",
+        "Appel vers autres destinations (MGA/minute)": "13,300",
+        "SMS sortant (MGA/unité)": "800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Mauritanie",
+        "OPERATEUR": "MATTEL",
+        "Appel entrant (MGA TTC/minute)": "11,800",
+        "Appel local (MGA TTC/minute)": "7,800",
+        "Appel vers Madagascar (MGA/minute)": "31,200",
+        "Appel vers autres destinations (MGA/minute)": "77,800",
+        "SMS sortant (MGA/unité)": "3 500",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Mayotte",
+        "OPERATEUR": "SRR",
+        "Appel entrant (MGA TTC/minute)": "4,450",
+        "Appel local (MGA TTC/minute)": "550",
+        "Appel vers Madagascar (MGA/minute)": "5,650",
+        "Appel vers autres destinations (MGA/minute)": "6,050",
+        "SMS sortant (MGA/unité)": "110",
+        "DATA (MGA TTC/Mb)": "15.00"
+    },
+    {
+        "PAYS": "Mexique",
+        "OPERATEUR": "TELCEL",
+        "Appel entrant (MGA TTC/minute)": "5,500",
+        "Appel local (MGA TTC/minute)": "5,300",
+        "Appel vers Madagascar (MGA/minute)": "13,600",
+        "Appel vers autres destinations (MGA/minute)": "17,400",
+        "SMS sortant (MGA/unité)": "1,900",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Mexique",
+        "OPERATEUR": "AT&T",
+        "Appel entrant (MGA TTC/minute)": "300",
+        "Appel local (MGA TTC/minute)": "4,500",
+        "Appel vers Madagascar (MGA/minute)": "4,500",
+        "Appel vers autres destinations (MGA/minute)": "4,500",
+        "SMS sortant (MGA/unité)": "100",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Mexique",
+        "OPERATEUR": "TELEFONICA PEGASO PCS",
+        "Appel entrant (MGA TTC/minute)": "8,100",
+        "Appel local (MGA TTC/minute)": "7,900",
+        "Appel vers Madagascar (MGA/minute)": "23,200",
+        "Appel vers autres destinations (MGA/minute)": "23,200",
+        "SMS sortant (MGA/unité)": "4,700",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Monaco",
+        "OPERATEUR": "MONACO TELECOM",
+        "Appel entrant (MGA TTC/minute)": "13,400",
+        "Appel local (MGA TTC/minute)": "3,300",
+        "Appel vers Madagascar (MGA/minute)": "35,100",
+        "Appel vers autres destinations (MGA/minute)": "57,400",
+        "SMS sortant (MGA/unité)": "2,200",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Monténégro",
+        "OPERATEUR": "One (MTEL)",
+        "Appel entrant (MGA TTC/minute)": "11,500",
+        "Appel local (MGA TTC/minute)": "4,200",
+        "Appel vers Madagascar (MGA/minute)": "39,700",
+        "Appel vers autres destinations (MGA/minute)": "39,700",
+        "SMS sortant (MGA/unité)": "1,700",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Mozambique",
+        "OPERATEUR": "VODACOM",
+        "Appel entrant (MGA TTC/minute)": "3,200",
+        "Appel local (MGA TTC/minute)": "3,900",
+        "Appel vers Madagascar (MGA/minute)": "40,600",
+        "Appel vers autres destinations (MGA/minute)": "40,600",
+        "SMS sortant (MGA/unité)": "1,900",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Mozambique",
+        "OPERATEUR": "MCEL",
+        "Appel entrant (MGA TTC/minute)": "5,800",
+        "Appel local (MGA TTC/minute)": "4,700",
+        "Appel vers Madagascar (MGA/minute)": "13,100",
+        "Appel vers autres destinations (MGA/minute)": "26,200",
+        "SMS sortant (MGA/unité)": "1,300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Namibie",
+        "OPERATEUR": "MTC",
+        "Appel entrant (MGA TTC/minute)": "1,100",
+        "Appel local (MGA TTC/minute)": "2,200",
+        "Appel vers Madagascar (MGA/minute)": "10,600",
+        "Appel vers autres destinations (MGA/minute)": "10,600",
+        "SMS sortant (MGA/unité)": "500",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Niger",
+        "OPERATEUR": "ZAMANI ORANGE",
+        "Appel entrant (MGA TTC/minute)": "11,500",
+        "Appel local (MGA TTC/minute)": "5,100",
+        "Appel vers Madagascar (MGA/minute)": "29,100",
+        "Appel vers autres destinations (MGA/minute)": "29,100",
+        "SMS sortant (MGA/unité)": "2,200",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Niger",
+        "OPERATEUR": "MOOV",
+        "Appel entrant (MGA TTC/minute)": "6,100",
+        "Appel local (MGA TTC/minute)": "5,300",
+        "Appel vers Madagascar (MGA/minute)": "31,700",
+        "Appel vers autres destinations (MGA/minute)": "31,700",
+        "SMS sortant (MGA/unité)": "2,200",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Nigeria",
+        "OPERATEUR": "GLOBACOM",
+        "Appel entrant (MGA TTC/minute)": "8,500",
+        "Appel local (MGA TTC/minute)": "3,200",
+        "Appel vers Madagascar (MGA/minute)": "27,600",
+        "Appel vers autres destinations (MGA/minute)": "27,600",
+        "SMS sortant (MGA/unité)": "2,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Nigeria",
+        "OPERATEUR": "MTN",
+        "Appel entrant (MGA TTC/minute)": "3,400",
+        "Appel local (MGA TTC/minute)": "2,900",
+        "Appel vers Madagascar (MGA/minute)": "13,800",
+        "Appel vers autres destinations (MGA/minute)": "13,800",
+        "SMS sortant (MGA/unité)": "1,900",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Nouvelle Zélande",
+        "OPERATEUR": "VODAFONE",
+        "Appel entrant (MGA TTC/minute)": "1,400",
+        "Appel local (MGA TTC/minute)": "4,800",
+        "Appel vers Madagascar (MGA/minute)": "4,800",
+        "Appel vers autres destinations (MGA/minute)": "4,800",
+        "SMS sortant (MGA/unité)": "800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Nouvelle-Calédonie",
+        "OPERATEUR": "OPT",
+        "Appel entrant (MGA TTC/minute)": "1,700",
+        "Appel local (MGA TTC/minute)": "3,400",
+        "Appel vers Madagascar (MGA/minute)": "26,100",
+        "Appel vers autres destinations (MGA/minute)": "26,100",
+        "SMS sortant (MGA/unité)": "2,300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Oman",
+        "OPERATEUR": "VODAFONE",
+        "Appel entrant (MGA TTC/minute)": "3,300",
+        "Appel local (MGA TTC/minute)": "4,800",
+        "Appel vers Madagascar (MGA/minute)": "4,800",
+        "Appel vers autres destinations (MGA/minute)": "4,800",
+        "SMS sortant (MGA/unité)": "800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Oman",
+        "OPERATEUR": "OMANTEL",
+        "Appel entrant (MGA TTC/minute)": "15,500",
+        "Appel local (MGA TTC/minute)": "6,400",
+        "Appel vers Madagascar (MGA/minute)": "22,200",
+        "Appel vers autres destinations (MGA/minute)": "22,200",
+        "SMS sortant (MGA/unité)": "2,500",
+        "DATA (MGA TTC/Mb)": "642.58"
+    },
+    {
+        "PAYS": "Pakistan",
+        "OPERATEUR": "PTML (UFONE)",
+        "Appel entrant (MGA TTC/minute)": "2,800",
+        "Appel local (MGA TTC/minute)": "5,300",
+        "Appel vers Madagascar (MGA/minute)": "9,700",
+        "Appel vers autres destinations (MGA/minute)": "31,500",
+        "SMS sortant (MGA/unité)": "2,500",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Pays-Bas",
+        "OPERATEUR": "VODAFONE",
+        "Appel entrant (MGA TTC/minute)": "3,000",
+        "Appel local (MGA TTC/minute)": "4,800",
+        "Appel vers Madagascar (MGA/minute)": "4,800",
+        "Appel vers autres destinations (MGA/minute)": "4,800",
+        "SMS sortant (MGA/unité)": "800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Pays-Bas",
+        "OPERATEUR": "KPN",
+        "Appel entrant (MGA TTC/minute)": "2,100",
+        "Appel local (MGA TTC/minute)": "6,300",
+        "Appel vers Madagascar (MGA/minute)": "6,300",
+        "Appel vers autres destinations (MGA/minute)": "6,300",
+        "SMS sortant (MGA/unité)": "700",
+        "DATA (MGA TTC/Mb)": "19,500.00"
+    },
+    {
+        "PAYS": "Pérou",
+        "OPERATEUR": "TELEFONICA MOVISTAR",
+        "Appel entrant (MGA TTC/minute)": "7,200",
+        "Appel local (MGA TTC/minute)": "7,100",
+        "Appel vers Madagascar (MGA/minute)": "21,800",
+        "Appel vers autres destinations (MGA/minute)": "21,800",
+        "SMS sortant (MGA/unité)": "2,500",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Philippines",
+        "OPERATEUR": "SMART",
+        "Appel entrant (MGA TTC/minute)": "2,900",
+        "Appel local (MGA TTC/minute)": "2,000",
+        "Appel vers Madagascar (MGA/minute)": "31,300",
+        "Appel vers autres destinations (MGA/minute)": "31,300",
+        "SMS sortant (MGA/unité)": "2,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Philippines",
+        "OPERATEUR": "GLOBE TELECOM",
+        "Appel entrant (MGA TTC/minute)": "3,000",
+        "Appel local (MGA TTC/minute)": "2,200",
+        "Appel vers Madagascar (MGA/minute)": "30,700",
+        "Appel vers autres destinations (MGA/minute)": "30,700",
+        "SMS sortant (MGA/unité)": "1,800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Pologne",
+        "OPERATEUR": "P4",
+        "Appel entrant (MGA TTC/minute)": "1,000",
+        "Appel local (MGA TTC/minute)": "1,050",
+        "Appel vers Madagascar (MGA/minute)": "4,550",
+        "Appel vers autres destinations (MGA/minute)": "5,050",
+        "SMS sortant (MGA/unité)": "110",
+        "DATA (MGA TTC/Mb)": "10.00"
+    },
+    {
+        "PAYS": "Pologne",
+        "OPERATEUR": "POLKMOTEL (PLUS)",
+        "Appel entrant (MGA TTC/minute)": "8,900",
+        "Appel local (MGA TTC/minute)": "4,100",
+        "Appel vers Madagascar (MGA/minute)": "24,700",
+        "Appel vers autres destinations (MGA/minute)": "36,400",
+        "SMS sortant (MGA/unité)": "2,100",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Porto Rico",
+        "OPERATEUR": "CLARO",
+        "Appel entrant (MGA TTC/minute)": "6,000",
+        "Appel local (MGA TTC/minute)": "5,200",
+        "Appel vers Madagascar (MGA/minute)": "17,700",
+        "Appel vers autres destinations (MGA/minute)": "55,900",
+        "SMS sortant (MGA/unité)": "3,500",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Portugal",
+        "OPERATEUR": "MEO",
+        "Appel entrant (MGA TTC/minute)": "3,700",
+        "Appel local (MGA TTC/minute)": "550",
+        "Appel vers Madagascar (MGA/minute)": "5,650",
+        "Appel vers autres destinations (MGA/minute)": "6,050",
+        "SMS sortant (MGA/unité)": "110",
+        "DATA (MGA TTC/Mb)": "15.00"
+    },
+    {
+        "PAYS": "Portugal",
+        "OPERATEUR": "VODAFONE",
+        "Appel entrant (MGA TTC/minute)": "9,700",
+        "Appel local (MGA TTC/minute)": "5,000",
+        "Appel vers Madagascar (MGA/minute)": "18,000",
+        "Appel vers autres destinations (MGA/minute)": "18,000",
+        "SMS sortant (MGA/unité)": "2,500",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Portugal",
+        "OPERATEUR": "MEO(TMN)",
+        "Appel entrant (MGA TTC/minute)": "9,500",
+        "Appel local (MGA TTC/minute)": "5,000",
+        "Appel vers Madagascar (MGA/minute)": "22,500",
+        "Appel vers autres destinations (MGA/minute)": "22,500",
+        "SMS sortant (MGA/unité)": "2,500",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Qatar",
+        "OPERATEUR": "Ooredoo",
+        "Appel entrant (MGA TTC/minute)": "18,900",
+        "Appel local (MGA TTC/minute)": "8,600",
+        "Appel vers Madagascar (MGA/minute)": "21,200",
+        "Appel vers autres destinations (MGA/minute)": "21,200",
+        "SMS sortant (MGA/unité)": "3,500",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Qatar",
+        "OPERATEUR": "VODAFONE",
+        "Appel entrant (MGA TTC/minute)": "16,300",
+        "Appel local (MGA TTC/minute)": "7,500",
+        "Appel vers Madagascar (MGA/minute)": "18,300",
+        "Appel vers autres destinations (MGA/minute)": "18,300",
+        "SMS sortant (MGA/unité)": "2,600",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "République Tchèque",
+        "OPERATEUR": "T MOBILE",
+        "Appel entrant (MGA TTC/minute)": "5,100",
+        "Appel local (MGA TTC/minute)": "4,600",
+        "Appel vers Madagascar (MGA/minute)": "34,000",
+        "Appel vers autres destinations (MGA/minute)": "34,000",
+        "SMS sortant (MGA/unité)": "1,500",
+        "DATA (MGA TTC/Mb)": "304.69"
+    },
+    {
+        "PAYS": "République Tchèque",
+        "OPERATEUR": "VODAFONE",
+        "Appel entrant (MGA TTC/minute)": "1,600",
+        "Appel local (MGA TTC/minute)": "4,800",
+        "Appel vers Madagascar (MGA/minute)": "4,800",
+        "Appel vers autres destinations (MGA/minute)": "4,800",
+        "SMS sortant (MGA/unité)": "800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Roumanie",
+        "OPERATEUR": "VODAFONE",
+        "Appel entrant (MGA TTC/minute)": "1,100",
+        "Appel local (MGA TTC/minute)": "4,800",
+        "Appel vers Madagascar (MGA/minute)": "4,800",
+        "Appel vers autres destinations (MGA/minute)": "4,800",
+        "SMS sortant (MGA/unité)": "800",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Royaume-Uni",
+        "OPERATEUR": "VODAFONE",
+        "Appel entrant (MGA TTC/minute)": "1,400",
+        "Appel local (MGA TTC/minute)": "4,700",
+        "Appel vers Madagascar (MGA/minute)": "18,500",
+        "Appel vers autres destinations (MGA/minute)": "18,500",
+        "SMS sortant (MGA/unité)": "2,400",
+        "DATA (MGA TTC/Mb)": "902.34"
+    },
+    {
+        "PAYS": "Royaume-Uni",
+        "OPERATEUR": "MANX",
+        "Appel entrant (MGA TTC/minute)": "6,630",
+        "Appel local (MGA TTC/minute)": "5,200",
+        "Appel vers Madagascar (MGA/minute)": "15,600",
+        "Appel vers autres destinations (MGA/minute)": "15,600",
+        "SMS sortant (MGA/unité)": "1,100",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Royaume-Uni",
+        "OPERATEUR": "TELEFONICA",
+        "Appel entrant (MGA TTC/minute)": "2,600",
+        "Appel local (MGA TTC/minute)": "4,100",
+        "Appel vers Madagascar (MGA/minute)": "4,100",
+        "Appel vers autres destinations (MGA/minute)": "4,100",
+        "SMS sortant (MGA/unité)": "900",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Russie",
+        "OPERATEUR": "MEGAFONE",
+        "Appel entrant (MGA TTC/minute)": "19,900",
+        "Appel local (MGA TTC/minute)": "25,300",
+        "Appel vers Madagascar (MGA/minute)": "41,100",
+        "Appel vers autres destinations (MGA/minute)": "41,100",
+        "SMS sortant (MGA/unité)": "2,900",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Russie",
+        "OPERATEUR": "MTS",
+        "Appel entrant (MGA TTC/minute)": "14,300",
+        "Appel local (MGA TTC/minute)": "8,600",
+        "Appel vers Madagascar (MGA/minute)": "42,800",
+        "Appel vers autres destinations (MGA/minute)": "50,600",
+        "SMS sortant (MGA/unité)": "3,500",
+        "DATA (MGA TTC/Mb)": "564.45"
+    },
+    {
+        "PAYS": "Russie",
+        "OPERATEUR": "TELE2",
+        "Appel entrant (MGA TTC/minute)": "2,800",
+        "Appel local (MGA TTC/minute)": "4,300",
+        "Appel vers Madagascar (MGA/minute)": "4,300",
+        "Appel vers autres destinations (MGA/minute)": "4,300",
+        "SMS sortant (MGA/unité)": "1,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Russie",
+        "OPERATEUR": "BEELINE VEON",
+        "Appel entrant (MGA TTC/minute)": "12,400",
+        "Appel local (MGA TTC/minute)": "24,700",
+        "Appel vers Madagascar (MGA/minute)": "40,100",
+        "Appel vers autres destinations (MGA/minute)": "49,600",
+        "SMS sortant (MGA/unité)": "3,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Rwanda",
+        "OPERATEUR": "MTN",
+        "Appel entrant (MGA TTC/minute)": "12,700",
+        "Appel local (MGA TTC/minute)": "2,000",
+        "Appel vers Madagascar (MGA/minute)": "7,300",
+        "Appel vers autres destinations (MGA/minute)": "9,800",
+        "SMS sortant (MGA/unité)": "1,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Rwanda",
+        "OPERATEUR": "BHARTI AIRTEL",
+        "Appel entrant (MGA TTC/minute)": "8,800",
+        "Appel local (MGA TTC/minute)": "1,800",
+        "Appel vers Madagascar (MGA/minute)": "8,200",
+        "Appel vers autres destinations (MGA/minute)": "31,000",
+        "SMS sortant (MGA/unité)": "900",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Sénégal",
+        "OPERATEUR": "TIGO SENTEL",
+        "Appel entrant (MGA TTC/minute)": "14 300",
+        "Appel local (MGA TTC/minute)": "7 100",
+        "Appel vers Madagascar (MGA/minute)": "17 800",
+        "Appel vers autres destinations (MGA/minute)": "19 200",
+        "SMS sortant (MGA/unité)": "2 100",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Sénégal",
+        "OPERATEUR": "Yas",
+        "Appel entrant (MGA TTC/minute)": "3,500",
+        "Appel local (MGA TTC/minute)": "1,000",
+        "Appel vers Madagascar (MGA/minute)": "5,900",
+        "Appel vers autres destinations (MGA/minute)": "7,800",
+        "SMS sortant (MGA/unité)": "200",
+        "DATA (MGA TTC/Mb)": "0.10"
+    },
+    {
+        "PAYS": "Serbie",
+        "OPERATEUR": "VIP MOBILE (A1)",
+        "Appel entrant (MGA TTC/minute)": "9,800",
+        "Appel local (MGA TTC/minute)": "4,300",
+        "Appel vers Madagascar (MGA/minute)": "31,300",
+        "Appel vers autres destinations (MGA/minute)": "31,300",
+        "SMS sortant (MGA/unité)": "2,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Seychelles",
+        "OPERATEUR": "CABLE & WIRELESS",
+        "Appel entrant (MGA TTC/minute)": "9 200",
+        "Appel local (MGA TTC/minute)": "2 800",
+        "Appel vers Madagascar (MGA/minute)": "9 500",
+        "Appel vers autres destinations (MGA/minute)": "9 500",
+        "SMS sortant (MGA/unité)": "1 900",
+        "DATA (MGA TTC/Mb)": "607.42"
+    },
+    {
+        "PAYS": "Sierra Leone",
+        "OPERATEUR": "ORANGE SONATEL(AIRTEL)",
+        "Appel entrant (MGA TTC/minute)": "3,600",
+        "Appel local (MGA TTC/minute)": "3,100",
+        "Appel vers Madagascar (MGA/minute)": "7,500",
+        "Appel vers autres destinations (MGA/minute)": "42,800",
+        "SMS sortant (MGA/unité)": "1,500",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Sierra Leone",
+        "OPERATEUR": "AFRICELL",
+        "Appel entrant (MGA TTC/minute)": "3,100",
+        "Appel local (MGA TTC/minute)": "3,200",
+        "Appel vers Madagascar (MGA/minute)": "7,800",
+        "Appel vers autres destinations (MGA/minute)": "44,400",
+        "SMS sortant (MGA/unité)": "1,600",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Singapour",
+        "OPERATEUR": "STARHUB",
+        "Appel entrant (MGA TTC/minute)": "4,700",
+        "Appel local (MGA TTC/minute)": "3,300",
+        "Appel vers Madagascar (MGA/minute)": "10 800",
+        "Appel vers autres destinations (MGA/minute)": "10 800",
+        "SMS sortant (MGA/unité)": "1 900",
+        "DATA (MGA TTC/Mb)": "536.13"
+    },
+    {
+        "PAYS": "Singapour",
+        "OPERATEUR": "M1 (MOBILEONE)",
+        "Appel entrant (MGA TTC/minute)": "6,500",
+        "Appel local (MGA TTC/minute)": "5,700",
+        "Appel vers Madagascar (MGA/minute)": "13,500",
+        "Appel vers autres destinations (MGA/minute)": "32,600",
+        "SMS sortant (MGA/unité)": "3,600",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Soudan",
+        "OPERATEUR": "MTN",
+        "Appel entrant (MGA TTC/minute)": "8,300",
+        "Appel local (MGA TTC/minute)": "3,300",
+        "Appel vers Madagascar (MGA/minute)": "18,000",
+        "Appel vers autres destinations (MGA/minute)": "18,000",
+        "SMS sortant (MGA/unité)": "2,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "South Sudan",
+        "OPERATEUR": "MTN",
+        "Appel entrant (MGA TTC/minute)": "14,500",
+        "Appel local (MGA TTC/minute)": "3,900",
+        "Appel vers Madagascar (MGA/minute)": "15,600",
+        "Appel vers autres destinations (MGA/minute)": "23,400",
+        "SMS sortant (MGA/unité)": "2,500",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Sri Lanka",
+        "OPERATEUR": "DIALOG AXIATA",
+        "Appel entrant (MGA TTC/minute)": "4,000",
+        "Appel local (MGA TTC/minute)": "3,100",
+        "Appel vers Madagascar (MGA/minute)": "31,900",
+        "Appel vers autres destinations (MGA/minute)": "31,900",
+        "SMS sortant (MGA/unité)": "2,200",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Sri Lanka",
+        "OPERATEUR": "HUTCHISON",
+        "Appel entrant (MGA TTC/minute)": "4,000",
+        "Appel local (MGA TTC/minute)": "3,100",
+        "Appel vers Madagascar (MGA/minute)": "21,600",
+        "Appel vers autres destinations (MGA/minute)": "21,600",
+        "SMS sortant (MGA/unité)": "2,200",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Sri Lanka",
+        "OPERATEUR": "MOBITEL",
+        "Appel entrant (MGA TTC/minute)": "4,000",
+        "Appel local (MGA TTC/minute)": "3,100",
+        "Appel vers Madagascar (MGA/minute)": "21,600",
+        "Appel vers autres destinations (MGA/minute)": "21,600",
+        "SMS sortant (MGA/unité)": "2,200",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Suède",
+        "OPERATEUR": "TELE2",
+        "Appel entrant (MGA TTC/minute)": "2,650",
+        "Appel local (MGA TTC/minute)": "1,050",
+        "Appel vers Madagascar (MGA/minute)": "4,550",
+        "Appel vers autres destinations (MGA/minute)": "5,050",
+        "SMS sortant (MGA/unité)": "110",
+        "DATA (MGA TTC/Mb)": "10.00"
+    },
+    {
+        "PAYS": "Suisse",
+        "OPERATEUR": "SALT",
+        "Appel entrant (MGA TTC/minute)": "6,550",
+        "Appel local (MGA TTC/minute)": "1,050",
+        "Appel vers Madagascar (MGA/minute)": "4,550",
+        "Appel vers autres destinations (MGA/minute)": "5,050",
+        "SMS sortant (MGA/unité)": "110",
+        "DATA (MGA TTC/Mb)": "10.00"
+    },
+    {
+        "PAYS": "Suisse",
+        "OPERATEUR": "SUNRISE",
+        "Appel entrant (MGA TTC/minute)": "13,900",
+        "Appel local (MGA TTC/minute)": "14,100",
+        "Appel vers Madagascar (MGA/minute)": "35,700",
+        "Appel vers autres destinations (MGA/minute)": "35,700",
+        "SMS sortant (MGA/unité)": "3,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Suisse",
+        "OPERATEUR": "SWISSCOM",
+        "Appel entrant (MGA TTC/minute)": "1 400",
+        "Appel local (MGA TTC/minute)": "6 300",
+        "Appel vers Madagascar (MGA/minute)": "25,500",
+        "Appel vers autres destinations (MGA/minute)": "25 500",
+        "SMS sortant (MGA/unité)": "2 300",
+        "DATA (MGA TTC/Mb)": "76.17"
+    },
+    {
+        "PAYS": "Swaziland",
+        "OPERATEUR": "MTN",
+        "Appel entrant (MGA TTC/minute)": "9,100",
+        "Appel local (MGA TTC/minute)": "4,100",
+        "Appel vers Madagascar (MGA/minute)": "9,600",
+        "Appel vers autres destinations (MGA/minute)": "20,000",
+        "SMS sortant (MGA/unité)": "2,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Syrie",
+        "OPERATEUR": "MTN",
+        "Appel entrant (MGA TTC/minute)": "12,700",
+        "Appel local (MGA TTC/minute)": "18,100",
+        "Appel vers Madagascar (MGA/minute)": "35,800",
+        "Appel vers autres destinations (MGA/minute)": "35,800",
+        "SMS sortant (MGA/unité)": "6,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Tanzanie",
+        "OPERATEUR": "AIRTEL",
+        "Appel entrant (MGA TTC/minute)": "13,300",
+        "Appel local (MGA TTC/minute)": "7,900",
+        "Appel vers Madagascar (MGA/minute)": "29,900",
+        "Appel vers autres destinations (MGA/minute)": "35,100",
+        "SMS sortant (MGA/unité)": "4,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Tanzanie",
+        "OPERATEUR": "Yas",
+        "Appel entrant (MGA TTC/minute)": "2,400",
+        "Appel local (MGA TTC/minute)": "1,400",
+        "Appel vers Madagascar (MGA/minute)": "4,200",
+        "Appel vers autres destinations (MGA/minute)": "6,600",
+        "SMS sortant (MGA/unité)": "500",
+        "DATA (MGA TTC/Mb)": "0.10"
+    },
+    {
+        "PAYS": "Tanzanie",
+        "OPERATEUR": "VODACOM",
+        "Appel entrant (MGA TTC/minute)": "8,300",
+        "Appel local (MGA TTC/minute)": "6,600",
+        "Appel vers Madagascar (MGA/minute)": "21,900",
+        "Appel vers autres destinations (MGA/minute)": "26,300",
+        "SMS sortant (MGA/unité)": "3,500",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Tanzanie",
+        "OPERATEUR": "ZANTEL",
+        "Appel entrant (MGA TTC/minute)": "5,800",
+        "Appel local (MGA TTC/minute)": "4,000",
+        "Appel vers Madagascar (MGA/minute)": "27,800",
+        "Appel vers autres destinations (MGA/minute)": "27,800",
+        "SMS sortant (MGA/unité)": "2,500",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Tchad",
+        "OPERATEUR": "TIGO",
+        "Appel entrant (MGA TTC/minute)": "10,200",
+        "Appel local (MGA TTC/minute)": "5,200",
+        "Appel vers Madagascar (MGA/minute)": "17,200",
+        "Appel vers autres destinations (MGA/minute)": "43,000",
+        "SMS sortant (MGA/unité)": "3,500",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Thaïlande",
+        "OPERATEUR": "TRUE MOVE",
+        "Appel entrant (MGA TTC/minute)": "5,300",
+        "Appel local (MGA TTC/minute)": "3,900",
+        "Appel vers Madagascar (MGA/minute)": "12,100",
+        "Appel vers autres destinations (MGA/minute)": "12,100",
+        "SMS sortant (MGA/unité)": "2,200",
+        "DATA (MGA TTC/Mb)": "821.29"
+    },
+    {
+        "PAYS": "Togo",
+        "OPERATEUR": "MOOV",
+        "Appel entrant (MGA TTC/minute)": "7,100",
+        "Appel local (MGA TTC/minute)": "4,100",
+        "Appel vers Madagascar (MGA/minute)": "7,600",
+        "Appel vers autres destinations (MGA/minute)": "40,800",
+        "SMS sortant (MGA/unité)": "2,200",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Togo",
+        "OPERATEUR": "Yas",
+        "Appel entrant (MGA TTC/minute)": "6,300",
+        "Appel local (MGA TTC/minute)": "3,700",
+        "Appel vers Madagascar (MGA/minute)": "6,900",
+        "Appel vers autres destinations (MGA/minute)": "37,100",
+        "SMS sortant (MGA/unité)": "2,000",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Tunisie",
+        "OPERATEUR": "ORANGE",
+        "Appel entrant (MGA TTC/minute)": "25,300",
+        "Appel local (MGA TTC/minute)": "20,700",
+        "Appel vers Madagascar (MGA/minute)": "35,000",
+        "Appel vers autres destinations (MGA/minute)": "35,000",
+        "SMS sortant (MGA/unité)": "9,700",
+        "DATA (MGA TTC/Mb)": "89 100"
+    },
+    {
+        "PAYS": "Tunisie",
+        "OPERATEUR": "TUNTELL",
+        "Appel entrant (MGA TTC/minute)": "11,600",
+        "Appel local (MGA TTC/minute)": "11,900",
+        "Appel vers Madagascar (MGA/minute)": "23,100",
+        "Appel vers autres destinations (MGA/minute)": "23,100",
+        "SMS sortant (MGA/unité)": "3,300",
+        "DATA (MGA TTC/Mb)": "66 000"
+    },
+    {
+        "PAYS": "Turquie",
+        "OPERATEUR": "TURKCELL",
+        "Appel entrant (MGA TTC/minute)": "2,700",
+        "Appel local (MGA TTC/minute)": "3,050",
+        "Appel vers Madagascar (MGA/minute)": "3,050",
+        "Appel vers autres destinations (MGA/minute)": "5,050",
+        "SMS sortant (MGA/unité)": "550",
+        "DATA (MGA TTC/Mb)": "85.00"
+    },
+    {
+        "PAYS": "Turquie",
+        "OPERATEUR": "VODAFONE",
+        "Appel entrant (MGA TTC/minute)": "14,300",
+        "Appel local (MGA TTC/minute)": "5,500",
+        "Appel vers Madagascar (MGA/minute)": "31,100",
+        "Appel vers autres destinations (MGA/minute)": "31,100",
+        "SMS sortant (MGA/unité)": "2,300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Uganda",
+        "OPERATEUR": "MTN",
+        "Appel entrant (MGA TTC/minute)": "1,900",
+        "Appel local (MGA TTC/minute)": "3,800",
+        "Appel vers Madagascar (MGA/minute)": "34,100",
+        "Appel vers autres destinations (MGA/minute)": "53,000",
+        "SMS sortant (MGA/unité)": "1,300",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Ukraine",
+        "OPERATEUR": "KYIVSTAR",
+        "Appel entrant (MGA TTC/minute)": "10,400",
+        "Appel local (MGA TTC/minute)": "6,700",
+        "Appel vers Madagascar (MGA/minute)": "43,100",
+        "Appel vers autres destinations (MGA/minute)": "68,900",
+        "SMS sortant (MGA/unité)": "2,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Ukraine",
+        "OPERATEUR": "LIFECELL (LIFE)",
+        "Appel entrant (MGA TTC/minute)": "6,600",
+        "Appel local (MGA TTC/minute)": "5,100",
+        "Appel vers Madagascar (MGA/minute)": "34,400",
+        "Appel vers autres destinations (MGA/minute)": "54,700",
+        "SMS sortant (MGA/unité)": "1,700",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "USA",
+        "OPERATEUR": "T-Mobile",
+        "Appel entrant (MGA TTC/minute)": "45",
+        "Appel local (MGA TTC/minute)": "450",
+        "Appel vers Madagascar (MGA/minute)": "4,800",
+        "Appel vers autres destinations (MGA/minute)": "6,100",
+        "SMS sortant (MGA/unité)": "100",
+        "DATA (MGA TTC/Mb)": "10.00"
+    },
+    {
+        "PAYS": "USA",
+        "OPERATEUR": "AT&T",
+        "Appel entrant (MGA TTC/minute)": "1 400",
+        "Appel local (MGA TTC/minute)": "1 400",
+        "Appel vers Madagascar (MGA/minute)": "1 400",
+        "Appel vers autres destinations (MGA/minute)": "1 400",
+        "SMS sortant (MGA/unité)": "400",
+        "DATA (MGA TTC/Mb)": "9.77"
+    },
+    {
+        "PAYS": "Uzbekistan",
+        "OPERATEUR": "UNTIEL",
+        "Appel entrant (MGA TTC/minute)": "3,900",
+        "Appel local (MGA TTC/minute)": "5,600",
+        "Appel vers Madagascar (MGA/minute)": "36,400",
+        "Appel vers autres destinations (MGA/minute)": "46,400",
+        "SMS sortant (MGA/unité)": "2,400",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Vietnam",
+        "OPERATEUR": "MOBIFONE",
+        "Appel entrant (MGA TTC/minute)": "4,400",
+        "Appel local (MGA TTC/minute)": "4,000",
+        "Appel vers Madagascar (MGA/minute)": "26,400",
+        "Appel vers autres destinations (MGA/minute)": "44,400",
+        "SMS sortant (MGA/unité)": "2,200",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Zambie",
+        "OPERATEUR": "MTN",
+        "Appel entrant (MGA TTC/minute)": "11,900",
+        "Appel local (MGA TTC/minute)": "7,900",
+        "Appel vers Madagascar (MGA/minute)": "27,900",
+        "Appel vers autres destinations (MGA/minute)": "34,400",
+        "SMS sortant (MGA/unité)": "2,100",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Zambie",
+        "OPERATEUR": "ZAMTEL",
+        "Appel entrant (MGA TTC/minute)": "2,500",
+        "Appel local (MGA TTC/minute)": "3,400",
+        "Appel vers Madagascar (MGA/minute)": "9,800",
+        "Appel vers autres destinations (MGA/minute)": "11,600",
+        "SMS sortant (MGA/unité)": "1,600",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Zimbabwe",
+        "OPERATEUR": "TELECEL",
+        "Appel entrant (MGA TTC/minute)": "11,500",
+        "Appel local (MGA TTC/minute)": "7,800",
+        "Appel vers Madagascar (MGA/minute)": "43,200",
+        "Appel vers autres destinations (MGA/minute)": "43,200",
+        "SMS sortant (MGA/unité)": "1,900",
+        "DATA (MGA TTC/Mb)": null
+    },
+    {
+        "PAYS": "Zimbabwe",
+        "OPERATEUR": "NetOne",
+        "Appel entrant (MGA TTC/minute)": "11,700",
+        "Appel local (MGA TTC/minute)": "5,500",
+        "Appel vers Madagascar (MGA/minute)": "43,700",
+        "Appel vers autres destinations (MGA/minute)": "43,700",
+        "SMS sortant (MGA/unité)": "3,700",
+        "DATA (MGA TTC/Mb)": null
+    }
+]

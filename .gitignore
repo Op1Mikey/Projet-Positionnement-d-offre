@@ -1,0 +1,27 @@
+# Environnement virtuel Python
+venv/
+env/
+.venv/
+
+# Fichier Python temporaires
+__pycqche__/
+*.py[cod]
+*$py.class
+
+# Variables d'environnements et secrets
+.env
+.env.*
+!.env.example
+
+# Fichier temporaires et journaux
+*.log
+.pytest_cache/
+.mypy_cache/
+
+# Configuration des éditeurs
+.idea/
+.vscode/
+
+# Fichier système
+.DS_Store
+Thumbs.db

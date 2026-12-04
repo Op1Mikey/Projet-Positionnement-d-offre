@@ -1,0 +1,878 @@
+{
+    "operator": "ORANGE",
+    "country": "Madagascar",
+    "collected_at": "2026-12-03T11:32:46.269177+00:00",
+    "total_offers": 27,
+    "categories": [
+        "appels",
+        "internet",
+        "mixte",
+        "sms"
+    ],
+    "offers": [
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Akama Fun",
+            "price_ariary": 6000,
+            "price_raw": "6 000",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "7a599c92-4ca1-492c-9d0a-017f2db4d118",
+                "sku": "Akama_et_Be_Connect_7f4fa996-0eba-4a63-b6c7-90aa3af30066",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 250Go",
+            "price_ariary": 399000,
+            "price_raw": "399 000",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "d7f0fc9c-679c-42cc-907c-d5be5f31521c",
+                "sku": "Akama_et_Be_Connect_2cf434e2-5bea-4ba3-ba45-c124284ec1ae",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 150Go",
+            "price_ariary": 299000,
+            "price_raw": "299 000",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "d5f3325b-00b7-4493-ace0-a00b40842857",
+                "sku": "Akama_et_Be_Connect_a79f8ce3-867c-47b3-8931-ddee9aaad7bf",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 100Go",
+            "price_ariary": 200000,
+            "price_raw": "200 000",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "a82e4191-05e5-4861-9192-fa262bbb691a",
+                "sku": "Akama_et_Be_Connect_ab9ee94d-0f88-4376-9e66-389c3aac8550",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 50Go",
+            "price_ariary": 145000,
+            "price_raw": "145 000",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "ff3252e0-a662-446f-b536-85d7043d7d93",
+                "sku": "Akama_et_Be_Connect_b577efcf-fa60-431f-9523-cee1a69576c9",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 25Go",
+            "price_ariary": 110000,
+            "price_raw": "110 000",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "f8441196-82e4-4006-9a05-98e83e5ccc82",
+                "sku": "Akama_et_Be_Connect_c6e6a582-9342-4f69-9af9-e369793ec62d",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 15Go",
+            "price_ariary": 75000,
+            "price_raw": "75 000",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "dbc9ab49-6c31-4b16-baa8-b64d2ecfd408",
+                "sku": "Akama_et_Be_Connect_c1460d74-b653-4371-90c1-d5a548d19b00",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 5Go",
+            "price_ariary": 30000,
+            "price_raw": "30 000",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "3c859622-d424-488e-b5a2-b2e36e580d93",
+                "sku": "Akama_et_Be_Connect_4148da61-d207-4bc6-bcc9-4c0d4bff633f",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 5Go Hebdo",
+            "price_ariary": 13500,
+            "price_raw": "13 500",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "03443427-b2ca-483b-b1fd-429b054c554a",
+                "sku": "Akama_et_Be_Connect_95684345-fd8b-4a1f-b7e0-d5e8cab00859",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 3Go",
+            "price_ariary": 10000,
+            "price_raw": "10 000",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "d1de879c-3480-4e14-b9ce-4cec35874c60",
+                "sku": "Akama_et_Be_Connect_b8ca665f-99b9-4899-8a7a-36efe4ad0ec8",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 1,2Go",
+            "price_ariary": 5000,
+            "price_raw": "5 000",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "cb1140d0-45af-40df-8f4a-7035a0ce6801",
+                "sku": "Akama_et_Be_Connect_bcdd4a7f-3fb0-47a2-a2fa-2bb771ce3d0c",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 800Mo",
+            "price_ariary": 3500,
+            "price_raw": "3 500",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "905731c5-56d2-4460-8975-d04e4732b7ab",
+                "sku": "Akama_et_Be_Connect_363430d2-4652-410d-b3e8-f69f5ff29c9d",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 450Mo",
+            "price_ariary": 2000,
+            "price_raw": "2 000",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "79c50b5e-124e-4292-b4a2-018b0f96cf88",
+                "sku": "Akama_et_Be_Connect_c767d1ec-e8ab-4e1e-ba21-5ae069dbfb8a",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Akama Al 2Go",
+            "price_ariary": 2500,
+            "price_raw": "2 500",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "04874818-f572-4eb1-8d02-84eb2f637e4a",
+                "sku": "Akama_et_Be_Connect_aa47f649-9739-4405-98b2-810d0bea04c1",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Akama Full",
+            "price_ariary": 2000,
+            "price_raw": "2 000",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "7d7e0d03-79aa-418b-b581-9f0d848fa8de",
+                "sku": "Akama_et_Be_Connect_f2150c92-102c-4748-a8f5-776e351ae77e",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Akama Al 1Go",
+            "price_ariary": 1000,
+            "price_raw": "1 000",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "c71e4ea7-ec45-4740-8b35-8ed208f17d47",
+                "sku": "Akama_et_Be_Connect_eea488ee-dea7-4083-ab3e-99c914a20c27",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Akama Plus",
+            "price_ariary": 1000,
+            "price_raw": "1 000",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "46863b83-80d2-473f-bb48-24c51ce08ed6",
+                "sku": "Akama_et_Be_Connect_73266051-8c31-4ad0-b552-3f91b1fe8323",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Akama Up",
+            "price_ariary": 500,
+            "price_raw": "500",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "da06635c-1412-4e21-9005-7c41ff9c39cc",
+                "sku": "Akama_et_Be_Connect_50a23d04-be9d-4a69-b632-b5a364167afb",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Akama Go+",
+            "price_ariary": 250,
+            "price_raw": "250",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "ebcb5068-0c71-4f9b-a785-12a4e0a84f9a",
+                "sku": "Akama_et_Be_Connect_0831d922-3e3a-4362-8155-ceda42c84ad1",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Akama Go",
+            "price_ariary": 100,
+            "price_raw": "100",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "fde8b435-1a8e-4228-83f0-c9d464365f41",
+                "sku": "Akama_et_Be_Connect_87a412bb-a0d8-4917-8169-3f89b913b0d2",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "sms",
+            "subcategory": "sms",
+            "name": "SMS +",
+            "price_ariary": 500,
+            "price_raw": "500",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "8af57f02-7aff-4276-b65d-e556ebaf3b23",
+                "sku": "sms_plus",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "mixte",
+            "subcategory": "mix_kompoze",
+            "name": "Mix Kopoze 15 Go 420min 1000 SMS",
+            "price_ariary": 30000,
+            "price_raw": "30 000",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "7bd04491-ee87-481b-99e6-17f40922f347",
+                "sku": "mix_comp",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "mixte",
+            "subcategory": "mix_kompoze",
+            "name": "Mix Kopoze 2,5 Go 60min 250 SMS",
+            "price_ariary": 5000,
+            "price_raw": "5 000",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "601e18a7-a878-45d1-a0f8-f3f462043de0",
+                "sku": "mix_compose",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "mixte",
+            "subcategory": "mix_kompoze",
+            "name": "Mix Kopoze 400 Mo 10min 50 SMS",
+            "price_ariary": 1000,
+            "price_raw": "1 000",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "5614b1c2-1961-426f-a3d8-52cc64685f50",
+                "sku": "kopoze",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "appels",
+            "subcategory": "allo",
+            "name": "Allo 600 min",
+            "price_ariary": 30000,
+            "price_raw": "30 000",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "117d272d-c5f8-4cbb-9129-e1e33b36b60c",
+                "sku": "Allo_fe2793cb-81aa-46c6-a873-70ee3f393d8d",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "appels",
+            "subcategory": "allo",
+            "name": "Allo 90 min",
+            "price_ariary": 5000,
+            "price_raw": "5 000",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "60f9ec4b-fc03-4dff-85ad-95e5ad27bd49",
+                "sku": "",
+                "is_active": true,
+                "in_stock": false
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "appels",
+            "subcategory": "allo",
+            "name": "Allo 15 min",
+            "price_ariary": 1000,
+            "price_raw": "1 000",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": null,
+                "unit": null
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "ff002f48-32df-4965-8774-d672d070fee2",
+                "sku": "Allo_116b041e-ae91-46a4-9611-9ed4cc7e2845",
+                "is_active": true,
+                "in_stock": false
+            }
+        }
+    ]
+}

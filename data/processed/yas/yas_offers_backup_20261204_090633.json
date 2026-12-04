@@ -1,0 +1,853 @@
+{
+    "operator": "YAS",
+    "country": "Madagascar",
+    "collected_at": "2026-12-03T10:39:37.159314+00:00",
+    "total_offers": 27,
+    "categories": [
+        "appels",
+        "internet",
+        "mixte",
+        "sms"
+    ],
+    "offers": [
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Ye’low 100",
+            "price_ariary": 100,
+            "price_raw": "100 Ar",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 1,
+                "unit": "days"
+            },
+            "activation_code": "#322*67#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "20 Mo et/ou 20 SMS vers mon réseau",
+                "Valide 1 jour",
+                "Tape #322*67# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4020"
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Ye’low 200",
+            "price_ariary": 200,
+            "price_raw": "200 Ar",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "#322*63#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "40 Mo et/ou 40 SMS vers mon réseau",
+                "Valide 24H",
+                "Tape #322*63# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4022"
+        },
+        {
+            "operator": "YAS",
+            "category": "sms",
+            "subcategory": "Forfait internet",
+            "name": "Ye’low SMS",
+            "price_ariary": 200,
+            "price_raw": "200 Ar",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": 100,
+                "other_networks": null,
+                "all_networks": 25
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "#322*62#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "100 SMS vers mon réseau",
+                "25 SMS vers tous les réseaux",
+                "Valide 24H",
+                "Tape #322*62# pour activer",
+                "Limité à 1 souscription/jour"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=2092"
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Ye’low 1000",
+            "price_ariary": 1000,
+            "price_raw": "1000 Ar",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*66#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "100 SMS et/ou 50 Mo jour + 50 Mo nuit",
+                "Valide 30 jours",
+                "Tape #322*66# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4001"
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Ye’low 500",
+            "price_ariary": 500,
+            "price_raw": "500 Ar",
+            "internet_mb": 130.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "#322*65#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "130 Mo pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 24H",
+                "Tape #322*65# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3137"
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Ye’low One",
+            "price_ariary": 1000,
+            "price_raw": "1000 Ar",
+            "internet_mb": 1024.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "#322*64#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "1 Go pour surfer sur le réseau N°1 à Madagascar.",
+                "Valide 24H",
+                "Tape #322*64# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3216"
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Ye’low 2000",
+            "price_ariary": 2000,
+            "price_raw": "2000 Ar",
+            "internet_mb": 450.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 48,
+                "unit": "hours"
+            },
+            "activation_code": "#322*68#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "450 Mo pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 48H",
+                "Tape #322*68# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3197"
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Ye’low 2500",
+            "price_ariary": 2500,
+            "price_raw": "2500 Ar",
+            "internet_mb": 2457.6,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "#322*69#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "2,4 Go pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 24H",
+                "Tape #322*69# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3453"
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Net Week 3000",
+            "price_ariary": 3000,
+            "price_raw": "3000 Ar",
+            "internet_mb": 700.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": "#322*70#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "700 Mo pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 7 jours",
+                "Tape #322*70# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3029"
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Net Week 5000",
+            "price_ariary": 5000,
+            "price_raw": "5000 Ar",
+            "internet_mb": 1228.8,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": "#322*71#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "1,2 Go pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 7 jours",
+                "Tape #322*71# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3025"
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Net Week 10000",
+            "price_ariary": 10000,
+            "price_raw": "10 000 Ar",
+            "internet_mb": 3072.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": "#322*73#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "3 Go pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 7 jours",
+                "Tape #322*73# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3031"
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Net Month 15000",
+            "price_ariary": 15000,
+            "price_raw": "15 000 Ar",
+            "internet_mb": 2560.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*80#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "2,5 Go pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 30 jours",
+                "Tape #322*80# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3033"
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Net Month 25000",
+            "price_ariary": 25000,
+            "price_raw": "25 000 Ar",
+            "internet_mb": 4608.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*8#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "4,5 Go pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 30 jours",
+                "Tape #322*8# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3034"
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Net Month 30000",
+            "price_ariary": 30000,
+            "price_raw": "30 000 Ar",
+            "internet_mb": 30720.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*9#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "30 Go pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 30 jours",
+                "Tape #322*9# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3473"
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Net Month 75000",
+            "price_ariary": 75000,
+            "price_raw": "75 000 Ar",
+            "internet_mb": 76800.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*13#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "75 Go pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 30 jours",
+                "Tape #322*13# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3036"
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Net Month 125000",
+            "price_ariary": 125000,
+            "price_raw": "125 000 Ar",
+            "internet_mb": 29696.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*17#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "29 Go pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 30 jours",
+                "Tape #322*17# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3098"
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Net Month 175000",
+            "price_ariary": 175000,
+            "price_raw": "175 000 Ar",
+            "internet_mb": 59392.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*19#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "58 Go pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 30 jours",
+                "Tape #322*19# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3099"
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Net Month 200000",
+            "price_ariary": 200000,
+            "price_raw": "200 000 Ar",
+            "internet_mb": 256000.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*15#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "250 Go pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 30 jours",
+                "Tape #322*15# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3041"
+        },
+        {
+            "operator": "YAS",
+            "category": "mixte",
+            "subcategory": "M'Ora",
+            "name": "M'Ora 500",
+            "price_ariary": 500,
+            "price_raw": "500 Ar",
+            "internet_mb": 25.0,
+            "calls_minutes": null,
+            "call_credit_ariary": 500,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": 25
+            },
+            "validity": {
+                "value": 1,
+                "unit": "days"
+            },
+            "activation_code": "#322*20#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "500 Ar de crédit d'appels inclus",
+                "25 Mo",
+                "25 SMS",
+                "Valide 1 jour",
+                "Tape #322*20# pour activer",
+                "Avec renouvellement automatique"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4123"
+        },
+        {
+            "operator": "YAS",
+            "category": "mixte",
+            "subcategory": "M'Ora",
+            "name": "M'Ora One",
+            "price_ariary": 1000,
+            "price_raw": "1000 Ar",
+            "internet_mb": 40.0,
+            "calls_minutes": null,
+            "call_credit_ariary": 1000,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": 40
+            },
+            "validity": {
+                "value": 1,
+                "unit": "days"
+            },
+            "activation_code": "#322*21#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "1000 Ar de crédit d'appels inclus",
+                "40 Mo",
+                "40 SMS",
+                "Valide 1 jour",
+                "Tape #322*21# pour activer",
+                "Avec renouvellement automatique"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4124"
+        },
+        {
+            "operator": "YAS",
+            "category": "mixte",
+            "subcategory": "M'Ora",
+            "name": "M'Ora +2000",
+            "price_ariary": 2000,
+            "price_raw": "2000 Ar",
+            "internet_mb": 100.0,
+            "calls_minutes": null,
+            "call_credit_ariary": 2000,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": 50
+            },
+            "validity": {
+                "value": 2,
+                "unit": "days"
+            },
+            "activation_code": "#322*32#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "2000 Ar de crédit d'appels inclus",
+                "100 Mo d'Internet sur le réseau N°1 à Madagascar",
+                "50 SMS",
+                "Valide 2 jours",
+                "Tape #322*32# pour activer",
+                "Avec renouvellement automatique"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4126"
+        },
+        {
+            "operator": "YAS",
+            "category": "mixte",
+            "subcategory": "M'Ora",
+            "name": "M'Ora +5000",
+            "price_ariary": 5000,
+            "price_raw": "5000 Ar",
+            "internet_mb": 200.0,
+            "calls_minutes": null,
+            "call_credit_ariary": 5000,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": 100
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": "#322*35#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "5000 Ar de crédit d'appels inclus",
+                "200 Mo d'Internet sur le réseau N°1 à Madagascar",
+                "100 SMS",
+                "Valide 7 jours",
+                "Tape #322*35# pour activer",
+                "Avec renouvellement automatique"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4128"
+        },
+        {
+            "operator": "YAS",
+            "category": "appels",
+            "subcategory": "M'Ora",
+            "name": "International",
+            "price_ariary": 5000,
+            "price_raw": "5000 Ar",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "#322*52#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "15 minutes vers l'international*",
+                "Valide 24H",
+                "Tape #322*52# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=1002"
+        },
+        {
+            "operator": "YAS",
+            "category": "mixte",
+            "subcategory": "First",
+            "name": "First Premium",
+            "price_ariary": 10000,
+            "price_raw": "10 000 Ar",
+            "internet_mb": 350.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": 100,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*91#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "10 000 Ar de crédits d'appels inclus",
+                "350 Mo",
+                "100 SMS vers mon réseau",
+                "Valide 30 jours",
+                "Tape #322*91# pour activer",
+                "Avec renouvellement automatique"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4130"
+        },
+        {
+            "operator": "YAS",
+            "category": "mixte",
+            "subcategory": "First",
+            "name": "First Premium +",
+            "price_ariary": 15000,
+            "price_raw": "15 000 Ar",
+            "internet_mb": 500.0,
+            "calls_minutes": null,
+            "call_credit_ariary": 0,
+            "sms": {
+                "same_network": 150,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*92#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "15 000 Ar de crédit d'appels inclus",
+                "5 minutes vers l'international*",
+                "500 Mo d'Internet sur le réseau N°1 à Madagascar",
+                "150 SMS vers mon réseau",
+                "Valide 30 jours",
+                "Tape #322*92# pour activer",
+                "Avec renouvellement automatique"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4131"
+        },
+        {
+            "operator": "YAS",
+            "category": "mixte",
+            "subcategory": "First",
+            "name": "First Prestige",
+            "price_ariary": 30000,
+            "price_raw": "30 000 Ar",
+            "internet_mb": 20480.0,
+            "calls_minutes": null,
+            "call_credit_ariary": 0,
+            "sms": {
+                "same_network": 400,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*93#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "30 000 Ar de crédit d'appels inclus",
+                "10 minutes vers l'international*",
+                "20 Go d'Internet sur le réseau N°1 à Madagascar",
+                "400 SMS vers mon réseau",
+                "Valide 30 jours",
+                "Tape #322*93# pour activer",
+                "Avec renouvellement automatique"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3146"
+        },
+        {
+            "operator": "YAS",
+            "category": "mixte",
+            "subcategory": "First",
+            "name": "First Royal",
+            "price_ariary": 50000,
+            "price_raw": "50 000 Ar",
+            "internet_mb": 40960.0,
+            "calls_minutes": null,
+            "call_credit_ariary": 0,
+            "sms": {
+                "same_network": 700,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*95#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "50 000 Ar de crédit d'appels inclus",
+                "15 minutes vers l'international*",
+                "40 Go d'Internet sur le réseau N°1 à Madagascar",
+                "700 SMS vers mon réseau",
+                "Valide 30 jours",
+                "Tape #322*95# pour activer",
+                "Avec renouvellement automatique"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4133"
+        }
+    ]
+}

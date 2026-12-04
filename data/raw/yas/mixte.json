@@ -1,0 +1,173 @@
+[
+    {
+        "operator": "YAS",
+        "category": "mixte",
+        "subcategory": "M'Ora",
+        "name": "M'Ora 500",
+        "price_ariary": 500,
+        "price_raw": "500 Ar",
+        "benefits": [
+            "500 Ar de crédit d'appels inclus",
+            "25 Mo",
+            "25 SMS",
+            "Valide 1 jour",
+            "Tape #322*20# pour activer",
+            "Avec renouvellement automatique"
+        ],
+        "activation_code": "#322*20#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4123",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/"
+    },
+    {
+        "operator": "YAS",
+        "category": "mixte",
+        "subcategory": "M'Ora",
+        "name": "M'Ora One",
+        "price_ariary": 1000,
+        "price_raw": "1000 Ar",
+        "benefits": [
+            "1000 Ar de crédit d'appels inclus",
+            "40 Mo",
+            "40 SMS",
+            "Valide 1 jour",
+            "Tape #322*21# pour activer",
+            "Avec renouvellement automatique"
+        ],
+        "activation_code": "#322*21#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4124",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/"
+    },
+    {
+        "operator": "YAS",
+        "category": "mixte",
+        "subcategory": "M'Ora",
+        "name": "M'Ora +2000",
+        "price_ariary": 2000,
+        "price_raw": "2000 Ar",
+        "benefits": [
+            "2000 Ar de crédit d'appels inclus",
+            "100 Mo d'Internet sur le réseau N°1 à Madagascar",
+            "50 SMS",
+            "Valide 2 jours",
+            "Tape #322*32# pour activer",
+            "Avec renouvellement automatique"
+        ],
+        "activation_code": "#322*32#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4126",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/"
+    },
+    {
+        "operator": "YAS",
+        "category": "mixte",
+        "subcategory": "M'Ora",
+        "name": "M'Ora +5000",
+        "price_ariary": 5000,
+        "price_raw": "5000 Ar",
+        "benefits": [
+            "5000 Ar de crédit d'appels inclus",
+            "200 Mo d'Internet sur le réseau N°1 à Madagascar",
+            "100 SMS",
+            "Valide 7 jours",
+            "Tape #322*35# pour activer",
+            "Avec renouvellement automatique"
+        ],
+        "activation_code": "#322*35#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4128",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/"
+    },
+    {
+        "operator": "YAS",
+        "category": "mixte",
+        "subcategory": "M'Ora",
+        "name": "International",
+        "price_ariary": 5000,
+        "price_raw": "5000 Ar",
+        "benefits": [
+            "15 minutes vers l'international*",
+            "Valide 24H",
+            "Tape #322*52# pour activer"
+        ],
+        "activation_code": "#322*52#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=1002",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/"
+    },
+    {
+        "operator": "YAS",
+        "category": "mixte",
+        "subcategory": "First",
+        "name": "First Premium",
+        "price_ariary": 10000,
+        "price_raw": "10 000 Ar",
+        "benefits": [
+            "10 000 Ar de crédits d'appels inclus",
+            "350 Mo",
+            "100 SMS vers mon réseau",
+            "Valide 30 jours",
+            "Tape #322*91# pour activer",
+            "Avec renouvellement automatique"
+        ],
+        "activation_code": "#322*91#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4130",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/"
+    },
+    {
+        "operator": "YAS",
+        "category": "mixte",
+        "subcategory": "First",
+        "name": "First Premium +",
+        "price_ariary": 15000,
+        "price_raw": "15 000 Ar",
+        "benefits": [
+            "15 000 Ar de crédit d'appels inclus",
+            "5 minutes vers l'international*",
+            "500 Mo d'Internet sur le réseau N°1 à Madagascar",
+            "150 SMS vers mon réseau",
+            "Valide 30 jours",
+            "Tape #322*92# pour activer",
+            "Avec renouvellement automatique"
+        ],
+        "activation_code": "#322*92#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4131",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/"
+    },
+    {
+        "operator": "YAS",
+        "category": "mixte",
+        "subcategory": "First",
+        "name": "First Prestige",
+        "price_ariary": 30000,
+        "price_raw": "30 000 Ar",
+        "benefits": [
+            "30 000 Ar de crédit d'appels inclus",
+            "10 minutes vers l'international*",
+            "20 Go d'Internet sur le réseau N°1 à Madagascar",
+            "400 SMS vers mon réseau",
+            "Valide 30 jours",
+            "Tape #322*93# pour activer",
+            "Avec renouvellement automatique"
+        ],
+        "activation_code": "#322*93#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3146",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/"
+    },
+    {
+        "operator": "YAS",
+        "category": "mixte",
+        "subcategory": "First",
+        "name": "First Royal",
+        "price_ariary": 50000,
+        "price_raw": "50 000 Ar",
+        "benefits": [
+            "50 000 Ar de crédit d'appels inclus",
+            "15 minutes vers l'international*",
+            "40 Go d'Internet sur le réseau N°1 à Madagascar",
+            "700 SMS vers mon réseau",
+            "Valide 30 jours",
+            "Tape #322*95# pour activer",
+            "Avec renouvellement automatique"
+        ],
+        "activation_code": "#322*95#",
+        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4133",
+        "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/"
+    }
+]

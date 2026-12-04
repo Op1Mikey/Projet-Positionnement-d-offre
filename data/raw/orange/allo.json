@@ -1,0 +1,242 @@
+{
+    "status": 0,
+    "data": {
+        "language": "fr",
+        "product": {
+            "info": {
+                "type": "configurable_virtual_product",
+                "category": "product",
+                "id": "6bfecd3a-bd28-11f1-818c-42010a9e0102",
+                "brand": "",
+                "variant": "all",
+                "variant_selection_by": "attributes",
+                "created_on": "2026-10-05T07:28:25",
+                "updated_on": "",
+                "variant_sort_by": "custom",
+                "name": "Allo : forfaits dédiés aux appels vers tous les opérateurs.",
+                "show_amount_with_tax": true,
+                "in_stock": false
+            },
+            "tags": [],
+            "shop_parameters": {
+                "show_basket": true,
+                "is_new": false,
+                "show_quickbuy": false,
+                "payment_online": false,
+                "payment_cash_on_delivery": false,
+                "allow_ratings": false,
+                "allow_comments": false,
+                "allow_complaints": false,
+                "allow_questions": false
+            },
+            "seo": {
+                "description": "",
+                "title": "",
+                "canonical_url": "",
+                "path": ""
+            },
+            "description": {
+                "summary": "",
+                "main_features": "",
+                "video_url": "",
+                "essentials_alignment": ""
+            },
+            "essentials": [],
+            "tabs": [],
+            "specifications": [],
+            "variants": [
+                {
+                    "created_on": "2026-10-01T12:23:11",
+                    "updated_on": "2026-10-05T07:28:25",
+                    "sku": "Allo_fe2793cb-81aa-46c6-a873-70ee3f393d8d",
+                    "name": "Allo 600 min",
+                    "id": "117d272d-c5f8-4cbb-9129-e1e33b36b60c",
+                    "main_features": "",
+                    "is_default": false,
+                    "is_active": true,
+                    "sticker": {
+                        "sticker": "",
+                        "color": "",
+                        "display_name": ""
+                    },
+                    "action_button": {
+                        "button_desktop": "",
+                        "button_mobile": "",
+                        "desktop_url": "",
+                        "mobile_url": ""
+                    },
+                    "in_stock": false,
+                    "stock": 0,
+                    "extra_impression_attributes": {
+                        "pi_in_stock": "no",
+                        "pi_stock": 0
+                    },
+                    "subsidies": [],
+                    "price": {
+                        "show": true,
+                        "base": {
+                            "price": 30000,
+                            "price_formatted": "30 000"
+                        },
+                        "applicable": {
+                            "price": 30000,
+                            "price_formatted": "30 000"
+                        }
+                    },
+                    "additional_fee": [],
+                    "promotion": {},
+                    "comewith": [],
+                    "attributes": [],
+                    "images": []
+                },
+                {
+                    "created_on": "2026-10-01T12:23:11",
+                    "updated_on": "2026-10-05T07:28:25",
+                    "sku": "",
+                    "name": "Allo 90 min",
+                    "id": "60f9ec4b-fc03-4dff-85ad-95e5ad27bd49",
+                    "main_features": "",
+                    "is_default": false,
+                    "is_active": true,
+                    "sticker": {
+                        "sticker": "",
+                        "color": "",
+                        "display_name": ""
+                    },
+                    "action_button": {
+                        "button_desktop": "",
+                        "button_mobile": "",
+                        "desktop_url": "",
+                        "mobile_url": ""
+                    },
+                    "in_stock": false,
+                    "stock": 0,
+                    "extra_impression_attributes": {
+                        "pi_in_stock": "no",
+                        "pi_stock": 0
+                    },
+                    "subsidies": [],
+                    "price": {
+                        "show": true,
+                        "base": {
+                            "price": 5000,
+                            "price_formatted": "5 000"
+                        },
+                        "applicable": {
+                            "price": 5000,
+                            "price_formatted": "5 000"
+                        }
+                    },
+                    "additional_fee": [],
+                    "promotion": {},
+                    "comewith": [],
+                    "attributes": [],
+                    "images": []
+                },
+                {
+                    "created_on": "2026-10-01T12:23:11",
+                    "updated_on": "2026-10-05T07:28:25",
+                    "sku": "Allo_116b041e-ae91-46a4-9611-9ed4cc7e2845",
+                    "name": "Allo 15 min",
+                    "id": "ff002f48-32df-4965-8774-d672d070fee2",
+                    "main_features": "",
+                    "is_default": false,
+                    "is_active": true,
+                    "sticker": {
+                        "sticker": "",
+                        "color": "",
+                        "display_name": ""
+                    },
+                    "action_button": {
+                        "button_desktop": "",
+                        "button_mobile": "",
+                        "desktop_url": "",
+                        "mobile_url": ""
+                    },
+                    "in_stock": false,
+                    "stock": 0,
+                    "extra_impression_attributes": {
+                        "pi_in_stock": "no",
+                        "pi_stock": 0
+                    },
+                    "subsidies": [],
+                    "price": {
+                        "show": true,
+                        "base": {
+                            "price": 1000,
+                            "price_formatted": "1 000"
+                        },
+                        "applicable": {
+                            "price": 1000,
+                            "price_formatted": "1 000"
+                        }
+                    },
+                    "additional_fee": [],
+                    "promotion": {},
+                    "comewith": [],
+                    "attributes": [],
+                    "images": []
+                }
+            ],
+            "priority": {
+                "sticker": {
+                    "sticker": "",
+                    "color": "",
+                    "display_name": ""
+                },
+                "action_button": {
+                    "button_desktop": "",
+                    "button_mobile": "",
+                    "desktop_url": "javascript:void(0)",
+                    "mobile_url": "javascript:void(0)"
+                },
+                "promotion": {}
+            },
+            "price": {
+                "show": true,
+                "is_range": true,
+                "minimum": {
+                    "applicable": {
+                        "price": 1000,
+                        "price_formatted": "1 000"
+                    },
+                    "base": {
+                        "price": 1000,
+                        "price_formatted": "1 000"
+                    }
+                },
+                "maximum": {
+                    "applicable": {
+                        "price": 30000,
+                        "price_formatted": "30 000"
+                    },
+                    "base": {
+                        "price": 30000,
+                        "price_formatted": "30 000"
+                    }
+                }
+            },
+            "extra_product_impression_attrs": {
+                "dimensionX": "",
+                "dimensionXX": "data-extra_pi_in_stock",
+                "metricXX": "data-extra_pi_stock"
+            }
+        },
+        "shop_parameters": {
+            "deliver_outside_dep_error": "",
+            "coming_soon_button": "",
+            "stock_alert_text": "",
+            "no_price_display_label": "Gratuit",
+            "continue_shop_url": "",
+            "stock_alert_button": "",
+            "price_formatter": "french",
+            "round_to_decimals": "0",
+            "show_decimals": "0",
+            "currency": {
+                "position": "after",
+                "code": "Ar",
+                "label": "Ar"
+            }
+        }
+    }
+}

@@ -1,0 +1,154 @@
+{
+    "status": 0,
+    "data": {
+        "language": "fr",
+        "product": {
+            "info": {
+                "type": "configurable_virtual_product",
+                "category": "product",
+                "id": "c030c8cf-c7c9-11f1-b1ff-42010a9e0102",
+                "brand": "",
+                "variant": "all",
+                "variant_selection_by": "attributes",
+                "created_on": "2026-10-15T12:06:39",
+                "updated_on": "",
+                "variant_sort_by": "custom",
+                "name": "SMS + : 200 SMS vers tous les opérateurs et l’illimité vers Orange la nuit !",
+                "show_amount_with_tax": true,
+                "in_stock": false
+            },
+            "tags": [],
+            "shop_parameters": {
+                "show_basket": true,
+                "is_new": false,
+                "show_quickbuy": false,
+                "payment_online": false,
+                "payment_cash_on_delivery": false,
+                "allow_ratings": false,
+                "allow_comments": false,
+                "allow_complaints": false,
+                "allow_questions": false
+            },
+            "seo": {
+                "description": "",
+                "title": "",
+                "canonical_url": "",
+                "path": ""
+            },
+            "description": {
+                "summary": "",
+                "main_features": "",
+                "video_url": "",
+                "essentials_alignment": ""
+            },
+            "essentials": [],
+            "tabs": [],
+            "specifications": [],
+            "variants": [
+                {
+                    "created_on": "2026-10-15T03:55:18",
+                    "updated_on": "2026-10-15T12:06:39",
+                    "sku": "sms_plus",
+                    "name": "SMS +",
+                    "id": "8af57f02-7aff-4276-b65d-e556ebaf3b23",
+                    "main_features": "",
+                    "is_default": false,
+                    "is_active": true,
+                    "sticker": {
+                        "sticker": "",
+                        "color": "",
+                        "display_name": ""
+                    },
+                    "action_button": {
+                        "button_desktop": "",
+                        "button_mobile": "",
+                        "desktop_url": "",
+                        "mobile_url": ""
+                    },
+                    "in_stock": false,
+                    "stock": 0,
+                    "extra_impression_attributes": {
+                        "pi_in_stock": "no",
+                        "pi_stock": 0
+                    },
+                    "subsidies": [],
+                    "price": {
+                        "show": true,
+                        "base": {
+                            "price": 500,
+                            "price_formatted": "500"
+                        },
+                        "applicable": {
+                            "price": 500,
+                            "price_formatted": "500"
+                        }
+                    },
+                    "additional_fee": [],
+                    "promotion": {},
+                    "comewith": [],
+                    "attributes": [],
+                    "images": []
+                }
+            ],
+            "priority": {
+                "sticker": {
+                    "sticker": "",
+                    "color": "",
+                    "display_name": ""
+                },
+                "action_button": {
+                    "button_desktop": "",
+                    "button_mobile": "",
+                    "desktop_url": "javascript:void(0)",
+                    "mobile_url": "javascript:void(0)"
+                },
+                "promotion": {}
+            },
+            "price": {
+                "show": true,
+                "is_range": false,
+                "minimum": {
+                    "applicable": {
+                        "price": 500,
+                        "price_formatted": "500"
+                    },
+                    "base": {
+                        "price": 500,
+                        "price_formatted": "500"
+                    }
+                },
+                "maximum": {
+                    "applicable": {
+                        "price": 500,
+                        "price_formatted": "500"
+                    },
+                    "base": {
+                        "price": 500,
+                        "price_formatted": "500"
+                    }
+                }
+            },
+            "extra_product_impression_attrs": {
+                "dimensionX": "",
+                "dimensionXX": "data-extra_pi_in_stock",
+                "metricXX": "data-extra_pi_stock"
+            }
+        },
+        "shop_parameters": {
+            "deliver_outside_dep_error": "",
+            "coming_soon_button": "",
+            "stock_alert_text": "",
+            "no_price_display_label": "Gratuit",
+            "continue_shop_url": "",
+            "stock_alert_button": "",
+            "price_formatter": "french",
+            "round_to_decimals": "0",
+            "show_decimals": "0",
+            "currency": {
+                "position": "after",
+                "code": "Ar",
+                "label": "Ar"
+            }
+        }
+    }
+}
