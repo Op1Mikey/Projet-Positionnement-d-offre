@@ -4,6 +4,7 @@ import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
+from sqlalchemy.orm import sessionmaker
 
 # Charger les variables du fichier .env
 load_dotenv()
@@ -24,6 +25,21 @@ engine = create_engine(
     pool_pre_ping=True,
     echo=False,
 )
+
+# Création de session pour effectuer des requêtes
+SessionLocal = sessionmaker(
+    bind=engine,
+    autoflush=False,
+    autocommit=False,
+)
+
+# Permet a FastAPI de fournir une session PSQL a chaque endpoint
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
 
 # Tester la connexion
 def test_connection():

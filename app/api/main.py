@@ -1,15 +1,10 @@
 
 from fastapi.middleware.cors import CORSMiddleware
-import json
-from pathlib import Path
-
-from fastapi import FastAPI, HTTPException, Query
-
-
-# Chemin vers le fichier consolidé
-BASE_DIR = Path(__file__).resolve().parents[2]
-DATA_FILE = BASE_DIR / "data" / "processed" / "all_offers.json"
-
+from fastapi import Depends, FastAPI, HTTPException, Query
+from sqlalchemy.orm import Session, selectinload
+from app.database.connection import get_db
+from app.database.models import Offer, OfferVersion
+from decimal import Decimal
 
 # Initialisation de l'API
 app = FastAPI(
@@ -25,32 +20,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-
-def load_data():
-    """Charge les données consolidées."""
-
-    if not DATA_FILE.exists():
-        raise HTTPException(
-            status_code=500,
-            detail="Le fichier des offres consolidées est introuvable."
-        )
-
-    try:
-        with DATA_FILE.open("r", encoding="utf-8") as file:
-            data = json.load(file)
-
-        if not isinstance(data, dict) or not isinstance(data.get("offers"), list):
-            raise ValueError("Structure du fichier consolidé invalide.")
-
-        return data
-
-    except (json.JSONDecodeError, ValueError):
-        raise HTTPException(
-            status_code=500,
-            detail="Impossible de lire correctement les données consolidées."
-        )
-
 
 @app.get("/")
 def home():
@@ -69,70 +38,260 @@ def health():
 
     return {"status": "ok"}
 
+def json_number(value):
+    """Convertit Decimal en valeur numérique compatible JSON."""
+
+    if value is None:
+        return None
+
+    if isinstance(value, Decimal):
+        return (
+            int(value)
+            if value == value.to_integral_value()
+            else float(value)
+        )
+
+    return value
+
+
+def serialize_offer(offer):
+    """Transforme une offre PostgreSQL en dictionnaire JSON."""
+
+    # Récupération de la dernière version
+    if not offer.versions:
+        return None
+
+    version = max(
+        offer.versions,
+        key=lambda item: (item.version_number, item.id)
+    )
+
+    # Récupération du JSON original
+    payload = {}
+
+    if version.observation and isinstance(
+        version.observation.raw_payload, dict
+    ):
+        payload = dict(version.observation.raw_payload)
+
+    # Copie des données originales pour conserver
+    # les champs complémentaires
+    result = payload.copy()
+
+    # Informations principales depuis PostgreSQL
+    result.update({
+        "id": offer.id,
+        "operator": offer.operator,
+        "category": offer.category,
+        "subcategory": offer.subcategory,
+        "name": version.offer_name,
+        "price_ariary": json_number(version.price),
+        "validity": {
+            "value": json_number(version.validity_value),
+            "unit": version.validity_unit
+        },
+        "activation_code": (
+            version.activation_code
+            or payload.get("activation_code")
+        )
+    })
+
+    # Reconstruction des avantages depuis offer_rights
+    rights = version.rights
+
+    internet = next(
+        (right for right in rights if right.right_type == "internet"),
+        None
+    )
+
+    result["internet_mb"] = (
+        json_number(internet.quantity) if internet else None
+    )
+
+    result["calls_minutes"] = None
+    result["call_credit_ariary"] = None
+
+    sms_fields = {
+        "SMS même réseau": "same_network",
+        "SMS autres réseaux": "other_networks",
+        "SMS tous réseaux": "all_networks",
+        "SMS réseau non précisé": "unspecified"
+    }
+
+    sms = {field: None for field in sms_fields.values()}
+
+    benefits = []
+
+    for right in rights:
+
+        if right.right_type == "calls":
+
+            if right.description == "Durée des appels":
+                result["calls_minutes"] = json_number(right.quantity)
+
+            elif right.description == "Crédit d'appel":
+                result["call_credit_ariary"] = json_number(right.quantity)
+
+        elif right.right_type == "sms":
+
+            field = sms_fields.get(right.description)
+
+            if field:
+                sms[field] = json_number(right.quantity)
+
+        elif right.right_type == "other" and right.description:
+            benefits.append(right.description)
+
+    result["sms"] = sms
+    result["benefits"] = benefits
+    result["description"] = version.description
+
+    return result
 
 @app.get("/offers")
 def get_offers(
     operator: str | None = None,
-    category: str | None = None
+    category: str | None = None,
+    db: Session = Depends(get_db)
 ):
-    """Retourne les offres avec des filtres facultatifs."""
+    """Retourne les offres depuis PostgreSQL avec des filtres facultatifs."""
 
-    data = load_data()
-    offers = data["offers"]
+    query = db.query(Offer).options(
+        selectinload(Offer.versions).selectinload(
+            OfferVersion.observation
+        ),
+        selectinload(Offer.versions).selectinload(
+            OfferVersion.rights
+        )
+    )
 
-    if operator:
-        offers = [
-            offer for offer in offers
-            if offer.get("operator", "").upper() == operator.upper()
-        ]
+    # Filtrage par opérateur
+    if operator and operator.strip():
+        query = query.filter(
+            Offer.operator == operator.strip().upper()
+        )
 
-    if category:
-        offers = [
-            offer for offer in offers
-            if offer.get("category", "").lower() == category.lower()
-        ]
+    # Filtrage par catégorie
+    if category and category.strip():
+        query = query.filter(
+            Offer.category == category.strip().lower()
+        )
+
+    # Récupération des offres
+    db_offers = query.order_by(
+        Offer.operator,
+        Offer.category,
+        Offer.offer_key
+    ).all()
+
+    # Conversion au format JSON
+    offers = [
+        serialize_offer(offer)
+        for offer in db_offers
+    ]
+
+    # Suppression des éventuelles offres sans version
+    offers = [
+        offer for offer in offers
+        if offer is not None
+    ]
 
     return {
         "total": len(offers),
         "offers": offers
     }
 
+@app.get("/offers/{offer_id}")
+def get_offer(
+    offer_id: int,
+    db: Session = Depends(get_db)
+):
+    """Retourne le détail d'une offre depuis PostgreSQL."""
 
-@app.get("/offers/{operator}")
-def get_offers_by_operator(operator: str):
-    """Retourne les offres d'un opérateur."""
+    offer = (
+        db.query(Offer)
+        .options(
+            selectinload(Offer.versions).selectinload(
+                OfferVersion.observation
+            ),
+            selectinload(Offer.versions).selectinload(
+                OfferVersion.rights
+            )
+        )
+        .filter(Offer.id == offer_id)
+        .first()
+    )
 
-    data = load_data()
+    if not offer:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Aucune offre trouvée avec l'identifiant {offer_id}."
+        )
 
-    offers = [
-        offer for offer in data["offers"]
-        if offer.get("operator", "").upper() == operator.upper()
-    ]
+    result = serialize_offer(offer)
 
-    if not offers:
+    if result is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Aucune version disponible pour cette offre."
+        )
+
+    return result
+
+@app.get("/operators/{operator}/offers")
+def get_offers_by_operator(
+    operator: str,
+    db: Session = Depends(get_db)
+):
+    """Retourne les offres d'un opérateur depuis PostgreSQL."""
+
+    operator = operator.strip().upper()
+
+    query = db.query(Offer).options(
+        selectinload(Offer.versions).selectinload(
+            OfferVersion.observation
+        ),
+        selectinload(Offer.versions).selectinload(
+            OfferVersion.rights
+        )
+    )
+
+    db_offers = query.filter(
+        Offer.operator == operator
+    ).order_by(Offer.category, Offer.offer_key).all()
+
+    if not db_offers:
         raise HTTPException(
             status_code=404,
             detail=f"Aucune offre trouvée pour l'opérateur {operator}."
         )
 
+    offers = [
+        serialize_offer(offer)
+        for offer in db_offers
+    ]
+
+    offers = [offer for offer in offers if offer is not None]
+
     return {
-        "operator": operator.upper(),
+        "operator": operator,
         "total": len(offers),
         "offers": offers
     }
 
 
 @app.get("/categories")
-def get_categories():
-    """Retourne les catégories disponibles."""
+def get_categories(db: Session = Depends(get_db)):
+    """Retourne les catégories disponibles depuis PostgreSQL."""
 
-    data = load_data()
+    results = (
+        db.query(Offer.category)
+        .distinct()
+        .order_by(Offer.category)
+        .all()
+    )
 
-    categories = sorted({
-        offer.get("category")
-        for offer in data["offers"]
-        if offer.get("category")
-    })
+    categories = [row[0] for row in results]
 
     return {
         "total": len(categories),
@@ -144,6 +303,7 @@ def get_categories():
 def compare_offers(
     category: str = Query(...),
     metric: str = Query("price_per_go_ariary"),
+    db: Session = Depends(get_db)
 ):
     """Classe les offres d'une catégorie selon un indicateur."""
 
@@ -160,11 +320,28 @@ def compare_offers(
             detail="Indicateur de comparaison non autorisé."
         )
 
-    data = load_data()
+    db_offers = (
+        db.query(Offer)
+        .options(
+            selectinload(Offer.versions).selectinload(
+                OfferVersion.observation
+            ),
+            selectinload(Offer.versions).selectinload(
+                OfferVersion.rights
+            )
+        )
+        .filter(Offer.category == category.strip().lower())
+        .all()
+    )
 
     offers = [
-        offer for offer in data["offers"]
-        if offer.get("category", "").lower() == category.lower()
+        serialize_offer(offer)
+        for offer in db_offers
+    ]
+
+    offers = [
+        offer for offer in offers
+        if offer is not None
         and offer.get("calculated_metrics", {}).get(metric) is not None
     ]
 
