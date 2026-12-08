@@ -1,0 +1,2729 @@
+{
+    "generated_at": "2026-12-04T06:39:04.849734+00:00",
+    "total_offers": 71,
+    "operators": {
+        "AIRTEL": 17,
+        "YAS": 27,
+        "ORANGE": 27
+    },
+    "categories": {
+        "mixte": 24,
+        "sms": 6,
+        "internet": 37,
+        "appels": 4
+    },
+    "offers": [
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay Jiaby 500",
+            "price_ariary": 500,
+            "price_raw": "500 Ar",
+            "internet_mb": 25,
+            "calls_minutes": 5,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": 10
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "*100*00500#",
+            "activation_code_airtel_money": "*436*100*00500#",
+            "balance_code": "*999*00500#",
+            "benefits": [],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null,
+            "calculated_metrics": {
+                "price_per_mb_ariary": 20.0,
+                "price_per_go_ariary": 20480.0,
+                "sms_count_known": 10,
+                "price_per_sms_known_ariary": 50.0,
+                "price_per_minute_ariary": 100.0
+            }
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay Jiaby 1000",
+            "price_ariary": 1000,
+            "price_raw": "1000 Ar",
+            "internet_mb": 50,
+            "calls_minutes": 10,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": 20
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "*100*001000#",
+            "activation_code_airtel_money": "*436*100*001000#",
+            "balance_code": "*999*001000#",
+            "benefits": [],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null,
+            "calculated_metrics": {
+                "price_per_mb_ariary": 20.0,
+                "price_per_go_ariary": 20480.0,
+                "sms_count_known": 20,
+                "price_per_sms_known_ariary": 50.0,
+                "price_per_minute_ariary": 100.0
+            }
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay Jiaby 2000",
+            "price_ariary": 2000,
+            "price_raw": "2000 Ar",
+            "internet_mb": 100,
+            "calls_minutes": 20,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": 50
+            },
+            "validity": {
+                "value": 2,
+                "unit": "days"
+            },
+            "activation_code": "*100*002000#",
+            "activation_code_airtel_money": "*436*100*002000#",
+            "balance_code": "*999*002000#",
+            "benefits": [],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null,
+            "calculated_metrics": {
+                "price_per_mb_ariary": 20.0,
+                "price_per_go_ariary": 20480.0,
+                "sms_count_known": 50,
+                "price_per_sms_known_ariary": 40.0,
+                "price_per_minute_ariary": 100.0
+            }
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay Jiaby 10000",
+            "price_ariary": 10000,
+            "price_raw": "10000 Ar",
+            "internet_mb": 500,
+            "calls_minutes": 100,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": 200
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "*100*0010000#",
+            "activation_code_airtel_money": "*436*100*0010000#",
+            "balance_code": "*999*0010000#",
+            "benefits": [],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null,
+            "calculated_metrics": {
+                "price_per_mb_ariary": 20.0,
+                "price_per_go_ariary": 20480.0,
+                "sms_count_known": 200,
+                "price_per_sms_known_ariary": 50.0,
+                "price_per_minute_ariary": 100.0
+            }
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay 500",
+            "price_ariary": 500,
+            "price_raw": "500 Ar",
+            "internet_mb": 25,
+            "calls_minutes": null,
+            "call_credit_ariary": 500,
+            "sms": {
+                "same_network": 25,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "*100*500#",
+            "activation_code_airtel_money": "*436*100*500#",
+            "balance_code": "*999*500#",
+            "benefits": [
+                "Crédit d'appel : 500 Ar"
+            ],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null,
+            "calculated_metrics": {
+                "price_per_mb_ariary": 20.0,
+                "price_per_go_ariary": 20480.0,
+                "sms_count_known": 25,
+                "price_per_sms_known_ariary": 20.0
+            }
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay 1000",
+            "price_ariary": 1000,
+            "price_raw": "1000 Ar",
+            "internet_mb": 75,
+            "calls_minutes": null,
+            "call_credit_ariary": 1000,
+            "sms": {
+                "same_network": 75,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "*100*1000#",
+            "activation_code_airtel_money": "*436*100*1000#",
+            "balance_code": "*999*1000#",
+            "benefits": [
+                "Crédit d'appel : 1000 Ar"
+            ],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null,
+            "calculated_metrics": {
+                "price_per_mb_ariary": 13.3333,
+                "price_per_go_ariary": 13653.33,
+                "sms_count_known": 75,
+                "price_per_sms_known_ariary": 13.3333
+            }
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay 3500",
+            "price_ariary": 3500,
+            "price_raw": "3500 Ar",
+            "internet_mb": 100,
+            "calls_minutes": null,
+            "call_credit_ariary": 3500,
+            "sms": {
+                "same_network": 100,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": "*100*3500#",
+            "activation_code_airtel_money": "*436*100*3500#",
+            "balance_code": "*999*3500#",
+            "benefits": [
+                "Crédit d'appel : 3500 Ar"
+            ],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null,
+            "calculated_metrics": {
+                "price_per_mb_ariary": 35.0,
+                "price_per_go_ariary": 35840.0,
+                "sms_count_known": 100,
+                "price_per_sms_known_ariary": 35.0
+            }
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay 5000",
+            "price_ariary": 5000,
+            "price_raw": "5000 Ar",
+            "internet_mb": 300,
+            "calls_minutes": null,
+            "call_credit_ariary": 5000,
+            "sms": {
+                "same_network": 300,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": "*100*5000#",
+            "activation_code_airtel_money": "*436*100*5000#",
+            "balance_code": "*999*5000#",
+            "benefits": [
+                "Crédit d'appel : 5000 Ar"
+            ],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null,
+            "calculated_metrics": {
+                "price_per_mb_ariary": 16.6667,
+                "price_per_go_ariary": 17066.67,
+                "sms_count_known": 300,
+                "price_per_sms_known_ariary": 16.6667
+            }
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay 10000",
+            "price_ariary": 10000,
+            "price_raw": "10000 Ar",
+            "internet_mb": 350,
+            "calls_minutes": null,
+            "call_credit_ariary": 10000,
+            "sms": {
+                "same_network": 300,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "*100*10000#",
+            "activation_code_airtel_money": "*436*100*10000#",
+            "balance_code": "*999*10000#",
+            "benefits": [
+                "Crédit d'appel : 10000 Ar",
+                "Appels internationaux : 5 minutes"
+            ],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null,
+            "calculated_metrics": {
+                "price_per_mb_ariary": 28.5714,
+                "price_per_go_ariary": 29257.14,
+                "sms_count_known": 300,
+                "price_per_sms_known_ariary": 33.3333
+            }
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay 15000",
+            "price_ariary": 15000,
+            "price_raw": "15000 Ar",
+            "internet_mb": 500,
+            "calls_minutes": null,
+            "call_credit_ariary": 15000,
+            "sms": {
+                "same_network": 500,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "*100*15000#",
+            "activation_code_airtel_money": "*436*100*15000#",
+            "balance_code": "*999*15000#",
+            "benefits": [
+                "Crédit d'appel : 15000 Ar",
+                "Appels internationaux : 5 minutes"
+            ],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null,
+            "calculated_metrics": {
+                "price_per_mb_ariary": 30.0,
+                "price_per_go_ariary": 30720.0,
+                "sms_count_known": 500,
+                "price_per_sms_known_ariary": 30.0
+            }
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay 20000",
+            "price_ariary": 20000,
+            "price_raw": "20000 Ar",
+            "internet_mb": 750,
+            "calls_minutes": null,
+            "call_credit_ariary": 20000,
+            "sms": {
+                "same_network": 750,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "*100*20000#",
+            "activation_code_airtel_money": "*436*100*20000#",
+            "balance_code": "*999*20000#",
+            "benefits": [
+                "Crédit d'appel : 20000 Ar",
+                "Appels internationaux : 10 minutes"
+            ],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null,
+            "calculated_metrics": {
+                "price_per_mb_ariary": 26.6667,
+                "price_per_go_ariary": 27306.67,
+                "sms_count_known": 750,
+                "price_per_sms_known_ariary": 26.6667
+            }
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay 30000",
+            "price_ariary": 30000,
+            "price_raw": "30000 Ar",
+            "internet_mb": 1024,
+            "calls_minutes": null,
+            "call_credit_ariary": 30000,
+            "sms": {
+                "same_network": 1000,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "*100*30000#",
+            "activation_code_airtel_money": "*436*100*30000#",
+            "balance_code": "*999*30000#",
+            "benefits": [
+                "Crédit d'appel : 30000 Ar",
+                "Appels internationaux : 10 minutes"
+            ],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null,
+            "calculated_metrics": {
+                "price_per_mb_ariary": 29.2969,
+                "price_per_go_ariary": 30000.0,
+                "sms_count_known": 1000,
+                "price_per_sms_known_ariary": 30.0
+            }
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "mixte",
+            "subcategory": "Forfait appels, SMS et Internet",
+            "name": "M'Lay 50000",
+            "price_ariary": 50000,
+            "price_raw": "50000 Ar",
+            "internet_mb": 2048,
+            "calls_minutes": null,
+            "call_credit_ariary": 50000,
+            "sms": {
+                "same_network": 2000,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "*100*50000#",
+            "activation_code_airtel_money": "*436*100*50000#",
+            "balance_code": "*999*50000#",
+            "benefits": [
+                "Crédit d'appel : 50000 Ar",
+                "Appels internationaux : 15 minutes"
+            ],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null,
+            "calculated_metrics": {
+                "price_per_mb_ariary": 24.4141,
+                "price_per_go_ariary": 25000.0,
+                "sms_count_known": 2000,
+                "price_per_sms_known_ariary": 25.0
+            }
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "sms",
+            "subcategory": "Forfait SMS",
+            "name": "SMS M'Lay 100",
+            "price_ariary": 100,
+            "price_raw": "100 Ar",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": 20,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "*100*111#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null,
+            "calculated_metrics": {
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
+                "sms_count_known": 20,
+                "price_per_sms_known_ariary": 5.0
+            }
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "sms",
+            "subcategory": "Forfait SMS",
+            "name": "SMS M'Lay 200",
+            "price_ariary": 200,
+            "price_raw": "200 Ar",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": 200,
+                "other_networks": 10,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "*100*222#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null,
+            "calculated_metrics": {
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
+                "sms_count_known": 210,
+                "price_per_sms_known_ariary": 0.9524
+            }
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "sms",
+            "subcategory": "Forfait SMS",
+            "name": "SMS M'Lay 500",
+            "price_ariary": 500,
+            "price_raw": "500 Ar",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": 1400,
+                "other_networks": 70,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": "*100*555#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null,
+            "calculated_metrics": {
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
+                "sms_count_known": 1470,
+                "price_per_sms_known_ariary": 0.3401
+            }
+        },
+        {
+            "operator": "AIRTEL",
+            "category": "sms",
+            "subcategory": "Forfait SMS",
+            "name": "SMS M'Lay 1000",
+            "price_ariary": 1000,
+            "price_raw": "1000 Ar",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": 100
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "*100*1111#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [],
+            "source_url": "https://airtel.mg/forfaits-appels",
+            "detail_url": null,
+            "calculated_metrics": {
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
+                "sms_count_known": 100,
+                "price_per_sms_known_ariary": 10.0
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Ye’low 100",
+            "price_ariary": 100,
+            "price_raw": "100 Ar",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 1,
+                "unit": "days"
+            },
+            "activation_code": "#322*67#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "20 Mo et/ou 20 SMS vers mon réseau",
+                "Valide 1 jour",
+                "Tape #322*67# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4020",
+            "calculated_metrics": {
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Ye’low 200",
+            "price_ariary": 200,
+            "price_raw": "200 Ar",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "#322*63#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "40 Mo et/ou 40 SMS vers mon réseau",
+                "Valide 24H",
+                "Tape #322*63# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4022",
+            "calculated_metrics": {
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "sms",
+            "subcategory": "Forfait internet",
+            "name": "Ye’low SMS",
+            "price_ariary": 200,
+            "price_raw": "200 Ar",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": 100,
+                "other_networks": null,
+                "all_networks": 25
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "#322*62#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "100 SMS vers mon réseau",
+                "25 SMS vers tous les réseaux",
+                "Valide 24H",
+                "Tape #322*62# pour activer",
+                "Limité à 1 souscription/jour"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=2092",
+            "calculated_metrics": {
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
+                "sms_count_known": 125,
+                "price_per_sms_known_ariary": 1.6
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Ye’low 1000",
+            "price_ariary": 1000,
+            "price_raw": "1000 Ar",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*66#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "100 SMS et/ou 50 Mo jour + 50 Mo nuit",
+                "Valide 30 jours",
+                "Tape #322*66# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4001",
+            "calculated_metrics": {
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Ye’low 500",
+            "price_ariary": 500,
+            "price_raw": "500 Ar",
+            "internet_mb": 130.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "#322*65#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "130 Mo pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 24H",
+                "Tape #322*65# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3137",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 3.8462,
+                "price_per_go_ariary": 3938.46,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Ye’low One",
+            "price_ariary": 1000,
+            "price_raw": "1000 Ar",
+            "internet_mb": 1024.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "#322*64#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "1 Go pour surfer sur le réseau N°1 à Madagascar.",
+                "Valide 24H",
+                "Tape #322*64# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3216",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 0.9766,
+                "price_per_go_ariary": 1000.0,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Ye’low 2000",
+            "price_ariary": 2000,
+            "price_raw": "2000 Ar",
+            "internet_mb": 450.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 48,
+                "unit": "hours"
+            },
+            "activation_code": "#322*68#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "450 Mo pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 48H",
+                "Tape #322*68# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3197",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 4.4444,
+                "price_per_go_ariary": 4551.11,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Ye’low 2500",
+            "price_ariary": 2500,
+            "price_raw": "2500 Ar",
+            "internet_mb": 2457.6,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "#322*69#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "2,4 Go pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 24H",
+                "Tape #322*69# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3453",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 1.0173,
+                "price_per_go_ariary": 1041.67,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Net Week 3000",
+            "price_ariary": 3000,
+            "price_raw": "3000 Ar",
+            "internet_mb": 700.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": "#322*70#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "700 Mo pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 7 jours",
+                "Tape #322*70# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3029",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 4.2857,
+                "price_per_go_ariary": 4388.57,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Net Week 5000",
+            "price_ariary": 5000,
+            "price_raw": "5000 Ar",
+            "internet_mb": 1228.8,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": "#322*71#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "1,2 Go pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 7 jours",
+                "Tape #322*71# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3025",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 4.069,
+                "price_per_go_ariary": 4166.67,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Net Week 10000",
+            "price_ariary": 10000,
+            "price_raw": "10 000 Ar",
+            "internet_mb": 3072.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": "#322*73#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "3 Go pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 7 jours",
+                "Tape #322*73# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3031",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 3.2552,
+                "price_per_go_ariary": 3333.33,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Net Month 15000",
+            "price_ariary": 15000,
+            "price_raw": "15 000 Ar",
+            "internet_mb": 2560.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*80#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "2,5 Go pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 30 jours",
+                "Tape #322*80# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3033",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 5.8594,
+                "price_per_go_ariary": 6000.0,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Net Month 25000",
+            "price_ariary": 25000,
+            "price_raw": "25 000 Ar",
+            "internet_mb": 4608.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*8#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "4,5 Go pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 30 jours",
+                "Tape #322*8# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3034",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 5.4253,
+                "price_per_go_ariary": 5555.56,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Net Month 30000",
+            "price_ariary": 30000,
+            "price_raw": "30 000 Ar",
+            "internet_mb": 30720.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*9#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "30 Go pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 30 jours",
+                "Tape #322*9# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3473",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 0.9766,
+                "price_per_go_ariary": 1000.0,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Net Month 75000",
+            "price_ariary": 75000,
+            "price_raw": "75 000 Ar",
+            "internet_mb": 76800.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*13#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "75 Go pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 30 jours",
+                "Tape #322*13# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3036",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 0.9766,
+                "price_per_go_ariary": 1000.0,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Net Month 125000",
+            "price_ariary": 125000,
+            "price_raw": "125 000 Ar",
+            "internet_mb": 29696.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*17#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "29 Go pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 30 jours",
+                "Tape #322*17# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3098",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 4.2093,
+                "price_per_go_ariary": 4310.34,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Net Month 175000",
+            "price_ariary": 175000,
+            "price_raw": "175 000 Ar",
+            "internet_mb": 59392.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*19#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "58 Go pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 30 jours",
+                "Tape #322*19# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3099",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 2.9465,
+                "price_per_go_ariary": 3017.24,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "internet",
+            "subcategory": "Forfait internet",
+            "name": "Net Month 200000",
+            "price_ariary": 200000,
+            "price_raw": "200 000 Ar",
+            "internet_mb": 256000.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*15#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "250 Go pour surfer sur le réseau N°1 à Madagascar",
+                "Valide 30 jours",
+                "Tape #322*15# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3041",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 0.7812,
+                "price_per_go_ariary": 800.0,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "mixte",
+            "subcategory": "M'Ora",
+            "name": "M'Ora 500",
+            "price_ariary": 500,
+            "price_raw": "500 Ar",
+            "internet_mb": 25.0,
+            "calls_minutes": null,
+            "call_credit_ariary": 500,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": 25
+            },
+            "validity": {
+                "value": 1,
+                "unit": "days"
+            },
+            "activation_code": "#322*20#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "500 Ar de crédit d'appels inclus",
+                "25 Mo",
+                "25 SMS",
+                "Valide 1 jour",
+                "Tape #322*20# pour activer",
+                "Avec renouvellement automatique"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4123",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 20.0,
+                "price_per_go_ariary": 20480.0,
+                "sms_count_known": 25,
+                "price_per_sms_known_ariary": 20.0
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "mixte",
+            "subcategory": "M'Ora",
+            "name": "M'Ora One",
+            "price_ariary": 1000,
+            "price_raw": "1000 Ar",
+            "internet_mb": 40.0,
+            "calls_minutes": null,
+            "call_credit_ariary": 1000,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": 40
+            },
+            "validity": {
+                "value": 1,
+                "unit": "days"
+            },
+            "activation_code": "#322*21#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "1000 Ar de crédit d'appels inclus",
+                "40 Mo",
+                "40 SMS",
+                "Valide 1 jour",
+                "Tape #322*21# pour activer",
+                "Avec renouvellement automatique"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4124",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 25.0,
+                "price_per_go_ariary": 25600.0,
+                "sms_count_known": 40,
+                "price_per_sms_known_ariary": 25.0
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "mixte",
+            "subcategory": "M'Ora",
+            "name": "M'Ora +2000",
+            "price_ariary": 2000,
+            "price_raw": "2000 Ar",
+            "internet_mb": 100.0,
+            "calls_minutes": null,
+            "call_credit_ariary": 2000,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": 50
+            },
+            "validity": {
+                "value": 2,
+                "unit": "days"
+            },
+            "activation_code": "#322*32#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "2000 Ar de crédit d'appels inclus",
+                "100 Mo d'Internet sur le réseau N°1 à Madagascar",
+                "50 SMS",
+                "Valide 2 jours",
+                "Tape #322*32# pour activer",
+                "Avec renouvellement automatique"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4126",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 20.0,
+                "price_per_go_ariary": 20480.0,
+                "sms_count_known": 50,
+                "price_per_sms_known_ariary": 40.0
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "mixte",
+            "subcategory": "M'Ora",
+            "name": "M'Ora +5000",
+            "price_ariary": 5000,
+            "price_raw": "5000 Ar",
+            "internet_mb": 200.0,
+            "calls_minutes": null,
+            "call_credit_ariary": 5000,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": 100
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": "#322*35#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "5000 Ar de crédit d'appels inclus",
+                "200 Mo d'Internet sur le réseau N°1 à Madagascar",
+                "100 SMS",
+                "Valide 7 jours",
+                "Tape #322*35# pour activer",
+                "Avec renouvellement automatique"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4128",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 25.0,
+                "price_per_go_ariary": 25600.0,
+                "sms_count_known": 100,
+                "price_per_sms_known_ariary": 50.0
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "appels",
+            "subcategory": "M'Ora",
+            "name": "International",
+            "price_ariary": 5000,
+            "price_raw": "5000 Ar",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "#322*52#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "15 minutes vers l'international*",
+                "Valide 24H",
+                "Tape #322*52# pour activer"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=1002",
+            "calculated_metrics": {
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "mixte",
+            "subcategory": "First",
+            "name": "First Premium",
+            "price_ariary": 10000,
+            "price_raw": "10 000 Ar",
+            "internet_mb": 350.0,
+            "calls_minutes": null,
+            "call_credit_ariary": 10000,
+            "sms": {
+                "same_network": 100,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*91#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "10 000 Ar de crédits d'appels inclus",
+                "350 Mo",
+                "100 SMS vers mon réseau",
+                "Valide 30 jours",
+                "Tape #322*91# pour activer",
+                "Avec renouvellement automatique"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4130",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 28.5714,
+                "price_per_go_ariary": 29257.14,
+                "sms_count_known": 100,
+                "price_per_sms_known_ariary": 100.0
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "mixte",
+            "subcategory": "First",
+            "name": "First Premium +",
+            "price_ariary": 15000,
+            "price_raw": "15 000 Ar",
+            "internet_mb": 500.0,
+            "calls_minutes": null,
+            "call_credit_ariary": 15000,
+            "sms": {
+                "same_network": 150,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*92#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "15 000 Ar de crédit d'appels inclus",
+                "5 minutes vers l'international*",
+                "500 Mo d'Internet sur le réseau N°1 à Madagascar",
+                "150 SMS vers mon réseau",
+                "Valide 30 jours",
+                "Tape #322*92# pour activer",
+                "Avec renouvellement automatique"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4131",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 30.0,
+                "price_per_go_ariary": 30720.0,
+                "sms_count_known": 150,
+                "price_per_sms_known_ariary": 100.0
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "mixte",
+            "subcategory": "First",
+            "name": "First Prestige",
+            "price_ariary": 30000,
+            "price_raw": "30 000 Ar",
+            "internet_mb": 20480.0,
+            "calls_minutes": null,
+            "call_credit_ariary": 30000,
+            "sms": {
+                "same_network": 400,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*93#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "30 000 Ar de crédit d'appels inclus",
+                "10 minutes vers l'international*",
+                "20 Go d'Internet sur le réseau N°1 à Madagascar",
+                "400 SMS vers mon réseau",
+                "Valide 30 jours",
+                "Tape #322*93# pour activer",
+                "Avec renouvellement automatique"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3146",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 1.4648,
+                "price_per_go_ariary": 1500.0,
+                "sms_count_known": 400,
+                "price_per_sms_known_ariary": 75.0
+            }
+        },
+        {
+            "operator": "YAS",
+            "category": "mixte",
+            "subcategory": "First",
+            "name": "First Royal",
+            "price_ariary": 50000,
+            "price_raw": "50 000 Ar",
+            "internet_mb": 40960.0,
+            "calls_minutes": null,
+            "call_credit_ariary": 50000,
+            "sms": {
+                "same_network": 700,
+                "other_networks": null,
+                "all_networks": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#322*95#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "50 000 Ar de crédit d'appels inclus",
+                "15 minutes vers l'international*",
+                "40 Go d'Internet sur le réseau N°1 à Madagascar",
+                "700 SMS vers mon réseau",
+                "Valide 30 jours",
+                "Tape #322*95# pour activer",
+                "Avec renouvellement automatique"
+            ],
+            "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
+            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4133",
+            "calculated_metrics": {
+                "price_per_mb_ariary": 1.2207,
+                "price_per_go_ariary": 1250.0,
+                "sms_count_known": 700,
+                "price_per_sms_known_ariary": 71.4286
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Akama Fun",
+            "price_ariary": 6000,
+            "price_raw": "6 000",
+            "internet_mb": 1400,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 5,
+                "unit": "days"
+            },
+            "activation_code": "222*9",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Akama et Be Connect"
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "7a599c92-4ca1-492c-9d0a-017f2db4d118",
+                "sku": "Akama_et_Be_Connect_7f4fa996-0eba-4a63-b6c7-90aa3af30066",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Akama et Be Connect"
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 250Go",
+            "price_ariary": 399000,
+            "price_raw": "399 000",
+            "internet_mb": 256000.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#123#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Akama et Be Connect"
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "d7f0fc9c-679c-42cc-907c-d5be5f31521c",
+                "sku": "Akama_et_Be_Connect_2cf434e2-5bea-4ba3-ba45-c124284ec1ae",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Akama et Be Connect"
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": 1.5586,
+                "price_per_go_ariary": 1596.0,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 150Go",
+            "price_ariary": 299000,
+            "price_raw": "299 000",
+            "internet_mb": 153600.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#123#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Akama et Be Connect"
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "d5f3325b-00b7-4493-ace0-a00b40842857",
+                "sku": "Akama_et_Be_Connect_a79f8ce3-867c-47b3-8931-ddee9aaad7bf",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Akama et Be Connect"
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": 1.9466,
+                "price_per_go_ariary": 1993.33,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 100Go",
+            "price_ariary": 200000,
+            "price_raw": "200 000",
+            "internet_mb": 102400.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#123#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Akama et Be Connect"
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "a82e4191-05e5-4861-9192-fa262bbb691a",
+                "sku": "Akama_et_Be_Connect_ab9ee94d-0f88-4376-9e66-389c3aac8550",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Akama et Be Connect"
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": 1.9531,
+                "price_per_go_ariary": 2000.0,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 50Go",
+            "price_ariary": 145000,
+            "price_raw": "145 000",
+            "internet_mb": 51200.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#123#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Akama et Be Connect"
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "ff3252e0-a662-446f-b536-85d7043d7d93",
+                "sku": "Akama_et_Be_Connect_b577efcf-fa60-431f-9523-cee1a69576c9",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Akama et Be Connect"
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": 2.832,
+                "price_per_go_ariary": 2900.0,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 25Go",
+            "price_ariary": 110000,
+            "price_raw": "110 000",
+            "internet_mb": 25600.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#123#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Akama et Be Connect"
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "f8441196-82e4-4006-9a05-98e83e5ccc82",
+                "sku": "Akama_et_Be_Connect_c6e6a582-9342-4f69-9af9-e369793ec62d",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Akama et Be Connect"
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": 4.2969,
+                "price_per_go_ariary": 4400.0,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 15Go",
+            "price_ariary": 75000,
+            "price_raw": "75 000",
+            "internet_mb": 15360.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "#123#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Akama et Be Connect"
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "dbc9ab49-6c31-4b16-baa8-b64d2ecfd408",
+                "sku": "Akama_et_Be_Connect_c1460d74-b653-4371-90c1-d5a548d19b00",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Akama et Be Connect"
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": 4.8828,
+                "price_per_go_ariary": 5000.0,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 5Go",
+            "price_ariary": 30000,
+            "price_raw": "30 000",
+            "internet_mb": 5120.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": "#123#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Akama et Be Connect"
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "3c859622-d424-488e-b5a2-b2e36e580d93",
+                "sku": "Akama_et_Be_Connect_4148da61-d207-4bc6-bcc9-4c0d4bff633f",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Akama et Be Connect"
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": 5.8594,
+                "price_per_go_ariary": 6000.0,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 5Go Hebdo",
+            "price_ariary": 13500,
+            "price_raw": "13 500",
+            "internet_mb": 5120.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": "#123#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Akama et Be Connect"
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "03443427-b2ca-483b-b1fd-429b054c554a",
+                "sku": "Akama_et_Be_Connect_95684345-fd8b-4a1f-b7e0-d5e8cab00859",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Akama et Be Connect"
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": 2.6367,
+                "price_per_go_ariary": 2700.0,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 3Go",
+            "price_ariary": 10000,
+            "price_raw": "10 000",
+            "internet_mb": 3072.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": "#123#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Akama et Be Connect"
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "d1de879c-3480-4e14-b9ce-4cec35874c60",
+                "sku": "Akama_et_Be_Connect_b8ca665f-99b9-4899-8a7a-36efe4ad0ec8",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Akama et Be Connect"
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": 3.2552,
+                "price_per_go_ariary": 3333.33,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 1,2Go",
+            "price_ariary": 5000,
+            "price_raw": "5 000",
+            "internet_mb": 1228.8,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": "#123#",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Akama et Be Connect"
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "cb1140d0-45af-40df-8f4a-7035a0ce6801",
+                "sku": "Akama_et_Be_Connect_bcdd4a7f-3fb0-47a2-a2fa-2bb771ce3d0c",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Akama et Be Connect"
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": 4.069,
+                "price_per_go_ariary": 4166.67,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 800Mo",
+            "price_ariary": 3500,
+            "price_raw": "3 500",
+            "internet_mb": 800.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Akama et Be Connect"
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "905731c5-56d2-4460-8975-d04e4732b7ab",
+                "sku": "Akama_et_Be_Connect_363430d2-4652-410d-b3e8-f69f5ff29c9d",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Akama et Be Connect"
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": 4.375,
+                "price_per_go_ariary": 4480.0,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Be Connect 450Mo",
+            "price_ariary": 2000,
+            "price_raw": "2 000",
+            "internet_mb": 450.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Akama et Be Connect"
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "79c50b5e-124e-4292-b4a2-018b0f96cf88",
+                "sku": "Akama_et_Be_Connect_c767d1ec-e8ab-4e1e-ba21-5ae069dbfb8a",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Akama et Be Connect"
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": 4.4444,
+                "price_per_go_ariary": 4551.11,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Akama Al 2Go",
+            "price_ariary": 2500,
+            "price_raw": "2 500",
+            "internet_mb": 2048.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 3,
+                "unit": "days"
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Akama et Be Connect"
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "04874818-f572-4eb1-8d02-84eb2f637e4a",
+                "sku": "Akama_et_Be_Connect_aa47f649-9739-4405-98b2-810d0bea04c1",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Akama et Be Connect"
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": 1.2207,
+                "price_per_go_ariary": 1250.0,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Akama Full",
+            "price_ariary": 2000,
+            "price_raw": "2 000",
+            "internet_mb": 1000,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Akama et Be Connect"
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "7d7e0d03-79aa-418b-b581-9f0d848fa8de",
+                "sku": "Akama_et_Be_Connect_f2150c92-102c-4748-a8f5-776e351ae77e",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Akama et Be Connect"
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Akama Al 1Go",
+            "price_ariary": 1000,
+            "price_raw": "1 000",
+            "internet_mb": 1024.0,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 1,
+                "unit": "days"
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Akama et Be Connect"
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "c71e4ea7-ec45-4740-8b35-8ed208f17d47",
+                "sku": "Akama_et_Be_Connect_eea488ee-dea7-4083-ab3e-99c914a20c27",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Akama et Be Connect"
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": 0.9766,
+                "price_per_go_ariary": 1000.0,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Akama Plus",
+            "price_ariary": 1000,
+            "price_raw": "1 000",
+            "internet_mb": 500,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Akama et Be Connect"
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "46863b83-80d2-473f-bb48-24c51ce08ed6",
+                "sku": "Akama_et_Be_Connect_73266051-8c31-4ad0-b552-3f91b1fe8323",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Akama et Be Connect"
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Akama Up",
+            "price_ariary": 500,
+            "price_raw": "500",
+            "internet_mb": 130,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "222*33",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Akama et Be Connect"
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "da06635c-1412-4e21-9005-7c41ff9c39cc",
+                "sku": "Akama_et_Be_Connect_50a23d04-be9d-4a69-b632-b5a364167afb",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Akama et Be Connect"
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Akama Go+",
+            "price_ariary": 250,
+            "price_raw": "250",
+            "internet_mb": 50,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "222*11",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Akama et Be Connect"
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "ebcb5068-0c71-4f9b-a785-12a4e0a84f9a",
+                "sku": "Akama_et_Be_Connect_0831d922-3e3a-4362-8155-ceda42c84ad1",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Akama et Be Connect"
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "internet",
+            "subcategory": "akama_be_connect",
+            "name": "Akama Go",
+            "price_ariary": 100,
+            "price_raw": "100",
+            "internet_mb": 20,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "222*1",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Akama et Be Connect"
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "fde8b435-1a8e-4228-83f0-c9d464365f41",
+                "sku": "Akama_et_Be_Connect_87a412bb-a0d8-4917-8169-3f89b913b0d2",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Akama et Be Connect"
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "sms",
+            "subcategory": "sms",
+            "name": "SMS +",
+            "price_ariary": 500,
+            "price_raw": "500",
+            "internet_mb": null,
+            "calls_minutes": null,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": 200,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": null,
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "SMS + : 200 SMS vers tous les opérateurs et l’illimité vers Orange la nuit !"
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "8af57f02-7aff-4276-b65d-e556ebaf3b23",
+                "sku": "sms_plus",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "SMS + : 200 SMS vers tous les opérateurs et l’illimité vers Orange la nuit !"
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
+                "sms_count_known": 200,
+                "price_per_sms_known_ariary": 2.5
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "mixte",
+            "subcategory": "mix_kompoze",
+            "name": "Mix Kopoze 15 Go 420min 1000 SMS",
+            "price_ariary": 30000,
+            "price_raw": "30 000",
+            "internet_mb": 15360.0,
+            "calls_minutes": 420.0,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": 1000
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "109*3*30000",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Mix Kopoze : forfait combinant appels, Internet et SMS."
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "7bd04491-ee87-481b-99e6-17f40922f347",
+                "sku": "mix_comp",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Mix Kopoze : forfait combinant appels, Internet et SMS."
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": 1.9531,
+                "price_per_go_ariary": 2000.0,
+                "sms_count_known": 1000,
+                "price_per_sms_known_ariary": 30.0,
+                "price_per_minute_ariary": 71.4286
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "mixte",
+            "subcategory": "mix_kompoze",
+            "name": "Mix Kopoze 2,5 Go 60min 250 SMS",
+            "price_ariary": 5000,
+            "price_raw": "5 000",
+            "internet_mb": 2560.0,
+            "calls_minutes": 60.0,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": 250
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": "109*3*5000",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Mix Kopoze : forfait combinant appels, Internet et SMS."
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "601e18a7-a878-45d1-a0f8-f3f462043de0",
+                "sku": "mix_compose",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Mix Kopoze : forfait combinant appels, Internet et SMS."
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": 1.9531,
+                "price_per_go_ariary": 2000.0,
+                "sms_count_known": 250,
+                "price_per_sms_known_ariary": 20.0,
+                "price_per_minute_ariary": 83.3333
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "mixte",
+            "subcategory": "mix_kompoze",
+            "name": "Mix Kopoze 400 Mo 10min 50 SMS",
+            "price_ariary": 1000,
+            "price_raw": "1 000",
+            "internet_mb": 400.0,
+            "calls_minutes": 10.0,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": 50
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "109*3*1000",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Mix Kopoze : forfait combinant appels, Internet et SMS."
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "5614b1c2-1961-426f-a3d8-52cc64685f50",
+                "sku": "kopoze",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Mix Kopoze : forfait combinant appels, Internet et SMS."
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": 2.5,
+                "price_per_go_ariary": 2560.0,
+                "sms_count_known": 50,
+                "price_per_sms_known_ariary": 20.0,
+                "price_per_minute_ariary": 100.0
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "appels",
+            "subcategory": "allo",
+            "name": "Allo 600 min",
+            "price_ariary": 30000,
+            "price_raw": "30 000",
+            "internet_mb": null,
+            "calls_minutes": 600.0,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 30,
+                "unit": "days"
+            },
+            "activation_code": "109*1*30000",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Allo : forfaits dédiés aux appels vers tous les opérateurs."
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "117d272d-c5f8-4cbb-9129-e1e33b36b60c",
+                "sku": "Allo_fe2793cb-81aa-46c6-a873-70ee3f393d8d",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Allo : forfaits dédiés aux appels vers tous les opérateurs."
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null,
+                "price_per_minute_ariary": 50.0
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "appels",
+            "subcategory": "allo",
+            "name": "Allo 90 min",
+            "price_ariary": 5000,
+            "price_raw": "5 000",
+            "internet_mb": null,
+            "calls_minutes": 90.0,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 7,
+                "unit": "days"
+            },
+            "activation_code": "109*1*5000",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Allo : forfaits dédiés aux appels vers tous les opérateurs."
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "60f9ec4b-fc03-4dff-85ad-95e5ad27bd49",
+                "sku": "",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Allo : forfaits dédiés aux appels vers tous les opérateurs."
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null,
+                "price_per_minute_ariary": 55.5556
+            }
+        },
+        {
+            "operator": "ORANGE",
+            "category": "appels",
+            "subcategory": "allo",
+            "name": "Allo 15 min",
+            "price_ariary": 1000,
+            "price_raw": "1 000",
+            "internet_mb": null,
+            "calls_minutes": 15.0,
+            "call_credit_ariary": null,
+            "sms": {
+                "same_network": null,
+                "other_networks": null,
+                "all_networks": null,
+                "unspecified": null
+            },
+            "validity": {
+                "value": 24,
+                "unit": "hours"
+            },
+            "activation_code": "109*1*1000",
+            "activation_code_airtel_money": null,
+            "balance_code": null,
+            "benefits": [
+                "Allo : forfaits dédiés aux appels vers tous les opérateurs."
+            ],
+            "source_url": null,
+            "detail_url": null,
+            "orange_details": {
+                "id": "ff002f48-32df-4965-8774-d672d070fee2",
+                "sku": "Allo_116b041e-ae91-46a4-9611-9ed4cc7e2845",
+                "is_active": true,
+                "in_stock": false,
+                "product_name": "Allo : forfaits dédiés aux appels vers tous les opérateurs."
+            },
+            "calculated_metrics": {
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
+                "sms_count_known": null,
+                "price_per_sms_known_ariary": null,
+                "price_per_minute_ariary": 66.6667
+            }
+        }
+    ]
+}

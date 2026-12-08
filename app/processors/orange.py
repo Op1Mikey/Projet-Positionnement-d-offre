@@ -108,7 +108,7 @@ def extract_internet_mb(variant_name):
     unit = match.group(2).lower()
 
     if unit == "go":
-        value *= 1024
+        value *= 1000
 
     return value
 

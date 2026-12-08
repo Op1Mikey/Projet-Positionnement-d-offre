@@ -77,7 +77,7 @@ def extract_internet_mb(benefits):
             amount = float(value.replace(",", "."))
 
             if unit == "go":
-                amount *= 1024
+                amount *= 1000
 
             total_mb += amount
             found = True

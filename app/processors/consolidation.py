@@ -91,7 +91,7 @@ def calculate_metrics(offer):
         )
 
         metrics["price_per_go_ariary"] = round(
-            price / (internet_mb / 1024), 2
+            price / (internet_mb / 1000), 2
         )
 
     # Prix par minute
