@@ -1592,7 +1592,7 @@
             "name": "Akama Fun",
             "price_ariary": 6000,
             "price_raw": "6 000",
-            "internet_mb": null,
+            "internet_mb": 1400,
             "calls_minutes": null,
             "call_credit_ariary": null,
             "sms": {
@@ -1602,10 +1602,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 5,
+                "unit": "days"
             },
-            "activation_code": null,
+            "activation_code": "222*9",
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -1644,10 +1644,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 30,
+                "unit": "days"
             },
-            "activation_code": null,
+            "activation_code": "#123#",
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -1686,10 +1686,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 30,
+                "unit": "days"
             },
-            "activation_code": null,
+            "activation_code": "#123#",
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -1728,10 +1728,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 30,
+                "unit": "days"
             },
-            "activation_code": null,
+            "activation_code": "#123#",
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -1770,10 +1770,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 30,
+                "unit": "days"
             },
-            "activation_code": null,
+            "activation_code": "#123#",
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -1812,10 +1812,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 30,
+                "unit": "days"
             },
-            "activation_code": null,
+            "activation_code": "#123#",
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -1854,10 +1854,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 30,
+                "unit": "days"
             },
-            "activation_code": null,
+            "activation_code": "#123#",
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -1896,10 +1896,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 7,
+                "unit": "days"
             },
-            "activation_code": null,
+            "activation_code": "#123#",
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -1938,10 +1938,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 7,
+                "unit": "days"
             },
-            "activation_code": null,
+            "activation_code": "#123#",
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -1980,10 +1980,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 7,
+                "unit": "days"
             },
-            "activation_code": null,
+            "activation_code": "#123#",
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -2022,10 +2022,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 7,
+                "unit": "days"
             },
-            "activation_code": null,
+            "activation_code": "#123#",
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -2064,8 +2064,8 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 7,
+                "unit": "days"
             },
             "activation_code": null,
             "activation_code_airtel_money": null,
@@ -2106,8 +2106,8 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 7,
+                "unit": "days"
             },
             "activation_code": null,
             "activation_code_airtel_money": null,
@@ -2148,8 +2148,8 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 3,
+                "unit": "days"
             },
             "activation_code": null,
             "activation_code_airtel_money": null,
@@ -2180,7 +2180,7 @@
             "name": "Akama Full",
             "price_ariary": 2000,
             "price_raw": "2 000",
-            "internet_mb": null,
+            "internet_mb": 1000,
             "calls_minutes": null,
             "call_credit_ariary": null,
             "sms": {
@@ -2190,8 +2190,8 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 24,
+                "unit": "hours"
             },
             "activation_code": null,
             "activation_code_airtel_money": null,
@@ -2232,8 +2232,8 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 1,
+                "unit": "days"
             },
             "activation_code": null,
             "activation_code_airtel_money": null,
@@ -2264,7 +2264,7 @@
             "name": "Akama Plus",
             "price_ariary": 1000,
             "price_raw": "1 000",
-            "internet_mb": null,
+            "internet_mb": 500,
             "calls_minutes": null,
             "call_credit_ariary": null,
             "sms": {
@@ -2274,8 +2274,8 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 24,
+                "unit": "hours"
             },
             "activation_code": null,
             "activation_code_airtel_money": null,
@@ -2306,7 +2306,7 @@
             "name": "Akama Up",
             "price_ariary": 500,
             "price_raw": "500",
-            "internet_mb": null,
+            "internet_mb": 130,
             "calls_minutes": null,
             "call_credit_ariary": null,
             "sms": {
@@ -2316,10 +2316,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 24,
+                "unit": "hours"
             },
-            "activation_code": null,
+            "activation_code": "222*33",
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -2348,7 +2348,7 @@
             "name": "Akama Go+",
             "price_ariary": 250,
             "price_raw": "250",
-            "internet_mb": null,
+            "internet_mb": 50,
             "calls_minutes": null,
             "call_credit_ariary": null,
             "sms": {
@@ -2358,10 +2358,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 24,
+                "unit": "hours"
             },
-            "activation_code": null,
+            "activation_code": "222*11",
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -2390,7 +2390,7 @@
             "name": "Akama Go",
             "price_ariary": 100,
             "price_raw": "100",
-            "internet_mb": null,
+            "internet_mb": 20,
             "calls_minutes": null,
             "call_credit_ariary": null,
             "sms": {
@@ -2400,10 +2400,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 24,
+                "unit": "hours"
             },
-            "activation_code": null,
+            "activation_code": "222*1",
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -2442,8 +2442,8 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 7,
+                "unit": "days"
             },
             "activation_code": null,
             "activation_code_airtel_money": null,
@@ -2484,10 +2484,10 @@
                 "unspecified": 1000
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 30,
+                "unit": "days"
             },
-            "activation_code": null,
+            "activation_code": "109*3*30000",
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -2527,10 +2527,10 @@
                 "unspecified": 250
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 7,
+                "unit": "days"
             },
-            "activation_code": null,
+            "activation_code": "109*3*5000",
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -2570,10 +2570,10 @@
                 "unspecified": 50
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 24,
+                "unit": "hours"
             },
-            "activation_code": null,
+            "activation_code": "109*3*1000",
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -2613,10 +2613,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 30,
+                "unit": "days"
             },
-            "activation_code": null,
+            "activation_code": "109*1*30000",
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -2656,10 +2656,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 7,
+                "unit": "days"
             },
-            "activation_code": null,
+            "activation_code": "109*1*5000",
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -2699,10 +2699,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": null,
-                "unit": null
+                "value": 24,
+                "unit": "hours"
             },
-            "activation_code": null,
+            "activation_code": "109*1*1000",
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [

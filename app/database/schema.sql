@@ -75,6 +75,7 @@ CREATE TABLE IF NOT EXISTS offer_versions (
     currency VARCHAR(10) NOT NULL DEFAULT 'Ar',
     validity_value NUMERIC(10,2),
     validity_unit VARCHAR(30),
+    activation_code VARCHAR(100),
     valid_from TIMESTAMPTZ,
     valid_until TIMESTAMPTZ,
     recorded_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),

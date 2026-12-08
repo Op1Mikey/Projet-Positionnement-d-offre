@@ -167,6 +167,7 @@ class OfferVersion(Base):
     currency: Mapped[str] = mapped_column(String(10), default="Ar", server_default=text("'Ar'"))
     validity_value: Mapped[Decimal | None] = mapped_column(Numeric(10, 2))
     validity_unit: Mapped[str | None] = mapped_column(String(30))
+    activation_code: Mapped[str | None] = mapped_column(String(100))
     valid_from: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     valid_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     recorded_at: Mapped[datetime] = mapped_column(
