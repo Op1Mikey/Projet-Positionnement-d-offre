@@ -83,6 +83,7 @@ def serialize_offer(offer):
         "id": offer.id,
         "operator": offer.operator,
         "category": offer.category,
+        "family": offer.family,
         "subcategory": offer.subcategory,
         "name": version.offer_name,
         "price_ariary": json_number(version.price),
@@ -152,6 +153,7 @@ def serialize_offer(offer):
 def get_offers(
     operator: str | None = None,
     category: str | None = None,
+    family: str | None = None,
     db: Session = Depends(get_db)
 ):
     """Retourne les offres depuis PostgreSQL avec des filtres facultatifs."""
@@ -175,6 +177,11 @@ def get_offers(
     if category and category.strip():
         query = query.filter(
             Offer.category == category.strip().lower()
+        )
+    # Filtrage par famille
+    if family and family.strip():
+        query = query.filter(
+            Offer.family == family.strip().lower()
         )
 
     # Récupération des offres
@@ -282,26 +289,36 @@ def get_offers_by_operator(
 
 @app.get("/categories")
 def get_categories(db: Session = Depends(get_db)):
-    """Retourne les catégories disponibles depuis PostgreSQL."""
+    """Retourne les catégories et familles disponibles."""
 
-    results = (
+    category_results = (
         db.query(Offer.category)
         .distinct()
         .order_by(Offer.category)
         .all()
     )
 
-    categories = [row[0] for row in results]
+    family_results = (
+        db.query(Offer.family)
+        .distinct()
+        .order_by(Offer.family)
+        .all()
+    )
+
+    categories = [row[0] for row in category_results]
+    families = [row[0] for row in family_results]
 
     return {
         "total": len(categories),
-        "categories": categories
+        "categories": categories,
+        "total_families": len(families),
+        "families": families
     }
-
 
 @app.get("/compare")
 def compare_offers(
-    category: str = Query(...),
+    category: str | None = Query(None),
+    family: str | None = Query(None),
     metric: str = Query("price_per_go_ariary"),
     db: Session = Depends(get_db)
 ):
@@ -319,8 +336,16 @@ def compare_offers(
             status_code=400,
             detail="Indicateur de comparaison non autorisé."
         )
+    if not (
+        (category and category.strip())
+        or (family and family.strip())
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Veuillez préciser une catégorie ou une famille."
+        )
 
-    db_offers = (
+    query = (
         db.query(Offer)
         .options(
             selectinload(Offer.versions).selectinload(
@@ -330,9 +355,19 @@ def compare_offers(
                 OfferVersion.rights
             )
         )
-        .filter(Offer.category == category.strip().lower())
-        .all()
     )
+
+    if category and category.strip():
+        query = query.filter(
+            Offer.category == category.strip().lower()
+        )
+
+    if family and family.strip():
+        query = query.filter(
+            Offer.family == family.strip().lower()
+        )
+
+    db_offers = query.all()
 
     offers = [
         serialize_offer(offer)
@@ -352,6 +387,7 @@ def compare_offers(
     return {
         "category": category,
         "metric": metric,
+        "family": family,
         "total": len(offers),
         "offers": offers
     }

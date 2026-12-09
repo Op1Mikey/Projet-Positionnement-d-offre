@@ -129,6 +129,12 @@ class Offer(Base):
     operator: Mapped[str] = mapped_column(String(30), nullable=False)
     offer_key: Mapped[str] = mapped_column(String(150), nullable=False)
     category: Mapped[str] = mapped_column(String(50), nullable=False)
+    family: Mapped[str] = mapped_column(
+        String(30),
+        nullable=False,
+        default="data",
+        server_default=text("'data'")
+    )
     subcategory: Mapped[str | None] = mapped_column(String(100))
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, server_default=text("TRUE"))
     created_at: Mapped[datetime] = mapped_column(

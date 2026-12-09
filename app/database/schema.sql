@@ -52,6 +52,7 @@ CREATE TABLE IF NOT EXISTS offers (
     operator VARCHAR(30) NOT NULL,
     offer_key VARCHAR(150) NOT NULL,
     category VARCHAR(50) NOT NULL,
+    family VARCHAR(30) NOT NULL DEFAULT 'data',
     subcategory VARCHAR(100),
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),

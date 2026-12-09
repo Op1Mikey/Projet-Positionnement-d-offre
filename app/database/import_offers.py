@@ -326,6 +326,12 @@ def import_offers():
                             name, operator, used_keys
                         ),
                         category=offer_data.get("category"),
+                        family={
+                            "internet": "data",
+                            "appels": "voix_sms",
+                            "sms": "voix_sms",
+                            "mixte": "mixte"
+                        }.get(offer_data.get("category"), "data"),
                         subcategory=offer_data.get("subcategory"),
                         is_active=(
                             offer_data.get("orange_details", {}).get(
