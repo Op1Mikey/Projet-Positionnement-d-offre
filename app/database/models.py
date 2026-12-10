@@ -128,6 +128,7 @@ class Offer(Base):
     id: Mapped[int] = mapped_column(BigInteger, Identity(), primary_key=True)
     operator: Mapped[str] = mapped_column(String(30), nullable=False)
     offer_key: Mapped[str] = mapped_column(String(150), nullable=False)
+    external_id: Mapped[str | None] = mapped_column(String(150))
     category: Mapped[str] = mapped_column(String(50), nullable=False)
     family: Mapped[str] = mapped_column(
         String(30),
@@ -149,6 +150,11 @@ class Offer(Base):
             name="chk_offers_operator",
         ),
         UniqueConstraint("operator", "offer_key", name="uq_offer_operator_key"),
+        UniqueConstraint(
+            "operator",
+            "external_id",
+            name="uq_offer_operator_external_id"
+        ),
     )
 
 
@@ -174,6 +180,7 @@ class OfferVersion(Base):
     validity_value: Mapped[Decimal | None] = mapped_column(Numeric(10, 2))
     validity_unit: Mapped[str | None] = mapped_column(String(30))
     activation_code: Mapped[str | None] = mapped_column(String(100))
+    channel: Mapped[str | None] = mapped_column(String(50))
     valid_from: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     valid_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     recorded_at: Mapped[datetime] = mapped_column(

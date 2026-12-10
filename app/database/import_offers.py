@@ -5,10 +5,11 @@ import re
 import unicodedata
 from collections import defaultdict
 from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from sqlalchemy import select, func
-from sqlalchemy.orm import Session
+from sqlalchemy import select, func, desc
+from sqlalchemy.orm import Session, selectinload
 
 from app.database.connection import engine
 from app.database.models import (
@@ -63,6 +64,154 @@ def generate_hash(data):
 
     return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
+def extract_external_id(offer_data, operator):
+    """Extrait l'identifiant officiel d'une offre selon l'opérateur."""
+
+    if operator == "YAS":
+        detail_url = offer_data.get("detail_url") or ""
+
+        match = re.search(r"[?&]offer_id=([^&]+)", detail_url)
+
+        return match.group(1) if match else None
+
+    if operator == "ORANGE":
+        orange_details = offer_data.get("orange_details") or {}
+
+        if isinstance(orange_details, dict):
+            external_id = orange_details.get("id")
+            return str(external_id) if external_id is not None else None
+
+    return None
+
+def find_existing_offer(session, offer_data, operator):
+    """Recherche une offre existante dans la base."""
+
+    external_id = extract_external_id(offer_data, operator)
+
+    # Priorité à l'identifiant officiel
+    if external_id:
+        statement = (
+            select(Offer)
+            .where(
+                Offer.operator == operator,
+                Offer.external_id == external_id
+            )
+            .options(
+                selectinload(Offer.versions)
+                .selectinload(OfferVersion.rights),
+                selectinload(Offer.versions)
+                .selectinload(OfferVersion.observation)
+            )
+        )
+
+        existing_offer = session.scalar(statement)
+
+        if existing_offer:
+            return existing_offer
+
+    # Pour Airtel et les offres sans identifiant officiel :
+    # recherche à partir de la clé construite depuis le nom.
+    name = offer_data.get("name")
+
+    if not name:
+        return None
+
+    temporary_keys = defaultdict(set)
+    offer_key = generate_offer_key(
+        name,
+        operator,
+        temporary_keys
+    )
+
+    statement = (
+        select(Offer)
+        .where(
+            Offer.operator == operator,
+            Offer.offer_key == offer_key
+        )
+        .options(
+            selectinload(Offer.versions)
+            .selectinload(OfferVersion.rights),
+            selectinload(Offer.versions)
+            .selectinload(OfferVersion.observation)
+        )
+    )
+
+    return session.scalar(statement)
+
+def create_offer_version(session, offer, observation, offer_data):
+    """Crée une nouvelle version commerciale d'une offre."""
+
+    # Récupération du numéro de la dernière version
+    latest_version_number = max(
+        (version.version_number for version in offer.versions),
+        default=0
+    )
+
+    next_version_number = latest_version_number + 1
+
+    # Validité
+    validity = offer_data.get("validity") or {}
+    validity_value = validity.get("value")
+    validity_unit = validity.get("unit")
+
+    if not is_numeric(validity_value):
+        validity_value = None
+
+    # Description textuelle
+    benefits = offer_data.get("benefits") or []
+
+    if isinstance(benefits, str):
+        benefits = [benefits]
+
+    description = " | ".join(
+        str(item) for item in benefits if item
+    ) or None
+
+    # Création de la version
+    version = OfferVersion(
+        offer_id=offer.id,
+        observation_id=observation.id,
+        version_number=next_version_number,
+        offer_name=offer_data["name"],
+        channel=offer_data.get("channel"),
+        description=description,
+        price=offer_data.get("price_ariary"),
+        currency="Ar",
+        validity_value=validity_value,
+        validity_unit=validity_unit,
+        activation_code=offer_data.get("activation_code")
+    )
+
+    session.add(version)
+    session.flush()
+
+    # Création des droits associés
+    create_rights(version, offer_data)
+
+    return version
+
+def update_offer_metadata(offer, offer_data):
+    """Met à jour les informations descriptives d'une offre."""
+
+    operator = offer_data.get("operator")
+
+    offer.category = offer_data.get("category")
+
+    offer.family = {
+        "internet": "data",
+        "appels": "voix_sms",
+        "sms": "voix_sms",
+        "mixte": "mixte"
+    }.get(offer.category, "data")
+
+    offer.subcategory = offer_data.get("subcategory")
+
+    if operator == "ORANGE":
+        orange_details = offer_data.get("orange_details") or {}
+
+        if isinstance(orange_details, dict):
+            offer.is_active = orange_details.get("is_active", True)
 
 def generate_offer_key(name, operator, used_keys):
     """Génère une clé stable et unique pour chaque offre."""
@@ -207,89 +356,211 @@ def create_rights(version, offer_data):
                 )
             )
 
+def normalize_numeric(value):
+    """Normalise les nombres pour faciliter leur comparaison."""
 
+    if value is None:
+        return None
+
+    try:
+        return Decimal(str(value)).normalize()
+    except (InvalidOperation, ValueError, TypeError):
+        return None
+
+
+def sort_rights_signature(rights):
+    """Trie les droits pour obtenir une signature déterministe."""
+
+    return tuple(sorted(
+        rights,
+        key=lambda item: tuple(
+            "" if value is None else str(value)
+            for value in item
+        )
+    ))
+
+
+def build_rights_signature_from_data(offer_data):
+    """Construit la signature des droits depuis une offre JSON."""
+
+    rights = []
+
+    internet = offer_data.get("internet_mb")
+    if is_numeric(internet):
+        rights.append(("internet", normalize_numeric(internet),
+                       "MB", "Volume Internet", None))
+
+    calls = offer_data.get("calls_minutes")
+    if is_numeric(calls):
+        rights.append(("calls", normalize_numeric(calls),
+                       "minutes", "Durée des appels", None))
+
+    call_credit = offer_data.get("call_credit_ariary")
+    if is_numeric(call_credit):
+        rights.append(("calls", normalize_numeric(call_credit),
+                       "Ar", "Crédit d'appel", None))
+
+    sms_data = offer_data.get("sms") or {}
+
+    sms_labels = {
+        "same_network": "SMS même réseau",
+        "other_networks": "SMS autres réseaux",
+        "all_networks": "SMS tous réseaux",
+        "unspecified": "SMS réseau non précisé"
+    }
+
+    for field, description in sms_labels.items():
+        quantity = sms_data.get(field)
+
+        if is_numeric(quantity):
+            rights.append(("sms", normalize_numeric(quantity),
+                           "SMS", description, None))
+
+    benefits = offer_data.get("benefits") or []
+
+    if isinstance(benefits, str):
+        benefits = [benefits]
+
+    for benefit in benefits:
+        if isinstance(benefit, str) and benefit.strip():
+            rights.append(("other", None, None,
+                           benefit.strip(), None))
+
+    return sort_rights_signature(rights)
+
+
+def commercial_signature_from_data(offer_data):
+    """Construit la signature commerciale depuis une collecte."""
+
+    validity = offer_data.get("validity") or {}
+    validity_value = validity.get("value")
+
+    if not is_numeric(validity_value):
+        validity_value = None
+
+    channel = offer_data.get("channel")
+
+    return (
+        normalize_numeric(offer_data.get("price_ariary")),
+        "Ar",
+        normalize_numeric(validity_value),
+        validity.get("unit"),
+        channel.strip() if isinstance(channel, str) and channel.strip() else None,
+        offer_data.get("activation_code"),
+        build_rights_signature_from_data(offer_data)
+    )
+
+
+def commercial_signature_from_version(version):
+    """Construit la signature commerciale depuis une version en base."""
+
+    rights = [
+        (
+            right.right_type,
+            normalize_numeric(right.quantity),
+            right.unit,
+            right.description,
+            right.conditions
+        )
+        for right in version.rights
+    ]
+
+    activation_code = version.activation_code
+
+    if activation_code is None and version.observation is not None:
+        raw_payload = version.observation.raw_payload or {}
+        activation_code = raw_payload.get("activation_code")
+
+    return (
+        normalize_numeric(version.price),
+        version.currency,
+        normalize_numeric(version.validity_value),
+        version.validity_unit,
+        version.channel,
+        activation_code,
+        sort_rights_signature(rights)
+    )
 # ============================================================
 # IMPORTATION PRINCIPALE
 # ============================================================
 
+
 def import_offers():
 
-    print("\n========== IMPORTATION DES OFFRES ==========\n")
+    print("\n========== SYNCHRONISATION DES OFFRES ==========\n")
 
     offers = load_offers()
-
     print(f"Offres trouvées dans le JSON : {len(offers)}")
 
-    # Vérification des opérateurs
-    for offer in offers:
-        if offer.get("operator") not in OPERATORS:
+    for offer_data in offers:
+        if offer_data.get("operator") not in OPERATORS:
             raise ValueError(
-                f"Opérateur inconnu : {offer.get('operator')}"
+                f"Opérateur inconnu : {offer_data.get('operator')}"
             )
-
-        if not offer.get("name"):
+        if not offer_data.get("name"):
             raise ValueError("Une offre ne possède pas de nom.")
 
-    # Regroupement des offres par source
     grouped_offers = defaultdict(list)
 
-    for offer in offers:
-        source_info = get_source_info(offer)
-        grouped_offers[source_info].append(offer)
+    for offer_data in offers:
+        source_info = get_source_info(offer_data)
+        grouped_offers[source_info].append(offer_data)
 
-    used_keys = defaultdict(set)
+    total_observations = 0
+    total_created = 0
+    total_updated = 0
+    total_unchanged = 0
+    total_rights = 0
 
-    # Une transaction unique : tout est annulé en cas d'erreur
     with Session(engine) as session:
-
         with session.begin():
 
-            models = [
-                Source,
-                CollectionRun,
-                Observation,
-                Offer,
-                OfferVersion,
-                OfferRight
-            ]
+            # Registre des clés déjà utilisées en base
+            used_keys = defaultdict(set)
 
-            for model in models:
-                count = session.scalar(
-                    select(func.count()).select_from(model)
-                )
+            existing_keys = session.execute(
+                select(Offer.operator, Offer.offer_key)
+            ).all()
 
-                if count:
-                    raise RuntimeError(
-                        f"La table {model.__tablename__} contient déjà "
-                        f"{count} ligne(s). Importation interrompue "
-                        "pour éviter les doublons."
-                    )
-
-            total_imported = 0
-            total_rights = 0
+            for existing_operator, existing_key in existing_keys:
+                used_keys[existing_operator].add(existing_key)
 
             for source_info, source_offers in grouped_offers.items():
 
                 operator, source_name, source_type, source_url = source_info
 
-                print(
-                    f"\nSource : {source_name} "
-                    f"({len(source_offers)} offre(s))"
+                print(f"\nSource : {source_name}")
+
+                # Réutilisation de la source existante
+                source_statement = select(Source).where(
+                    Source.operator == operator,
+                    Source.source_name == source_name,
+                    Source.source_type == source_type
                 )
 
-                # Création de la source
-                source = Source(
-                    operator=operator,
-                    source_name=source_name,
-                    source_type=source_type,
-                    source_url=source_url,
-                    is_active=True
-                )
+                if source_url is None:
+                    source_statement = source_statement.where(
+                        Source.source_url.is_(None)
+                    )
+                else:
+                    source_statement = source_statement.where(
+                        Source.source_url == source_url
+                    )
 
-                session.add(source)
-                session.flush()
+                source = session.scalar(source_statement)
 
-                # Création de l'exécution de collecte
+                if source is None:
+                    source = Source(
+                        operator=operator,
+                        source_name=source_name,
+                        source_type=source_type,
+                        source_url=source_url,
+                        is_active=True
+                    )
+                    session.add(source)
+                    session.flush()
+
+                # Nouvelle exécution de collecte
                 now = datetime.now(timezone.utc)
 
                 collection_run = CollectionRun(
@@ -305,7 +576,9 @@ def import_offers():
 
                 for offer_data in source_offers:
 
-                    # Observation brute
+                    name = offer_data["name"]
+
+                    # Enregistrement de l'observation brute
                     observation = Observation(
                         source_id=source.id,
                         collection_run_id=collection_run.id,
@@ -317,81 +590,104 @@ def import_offers():
                     session.add(observation)
                     session.flush()
 
-                    # Offre
-                    name = offer_data["name"]
+                    total_observations += 1
 
-                    offer = Offer(
-                        operator=operator,
-                        offer_key=generate_offer_key(
-                            name, operator, used_keys
-                        ),
-                        category=offer_data.get("category"),
-                        family={
-                            "internet": "data",
-                            "appels": "voix_sms",
-                            "sms": "voix_sms",
-                            "mixte": "mixte"
-                        }.get(offer_data.get("category"), "data"),
-                        subcategory=offer_data.get("subcategory"),
-                        is_active=(
-                            offer_data.get("orange_details", {}).get(
-                                "is_active", True
-                            )
-                            if isinstance(offer_data.get("orange_details"), dict)
-                            else True
+                    # Recherche de l'offre existante
+                    offer = find_existing_offer(
+                        session,
+                        offer_data,
+                        operator
+                    )
+
+                    if offer is None:
+
+                        # Création d'une nouvelle offre
+                        offer = Offer(
+                            operator=operator,
+                            external_id=extract_external_id(
+                                offer_data, operator
+                            ),
+                            offer_key=generate_offer_key(
+                                name,
+                                operator,
+                                used_keys
+                            ),
+                            category=offer_data.get("category"),
+                            family={
+                                "internet": "data",
+                                "appels": "voix_sms",
+                                "sms": "voix_sms",
+                                "mixte": "mixte"
+                            }.get(offer_data.get("category"), "data"),
+                            subcategory=offer_data.get("subcategory"),
+                            is_active=True
                         )
-                    )
 
-                    session.add(offer)
-                    session.flush()
+                        session.add(offer)
+                        session.flush()
 
-                    # Validité
-                    validity = offer_data.get("validity") or {}
+                        version = create_offer_version(
+                            session,
+                            offer,
+                            observation,
+                            offer_data
+                        )
 
-                    validity_value = validity.get("value")
-                    validity_unit = validity.get("unit")
+                        total_created += 1
+                        total_rights += len(version.rights)
 
-                    if not is_numeric(validity_value):
-                        validity_value = None
+                        print(f"  + Nouvelle offre : {name}")
 
-                    # Description textuelle
-                    benefits = offer_data.get("benefits") or []
+                    else:
 
-                    if isinstance(benefits, str):
-                        benefits = [benefits]
+                        # Comparaison avec la dernière version
+                        latest_version = max(
+                            offer.versions,
+                            key=lambda version: version.version_number,
+                            default=None
+                        )
 
-                    description = " | ".join(
-                        str(item) for item in benefits if item
-                    ) or None
+                        new_signature = commercial_signature_from_data(
+                            offer_data
+                        )
 
-                    # Première version de l'offre
-                    version = OfferVersion(
-                        offer_id=offer.id,
-                        observation_id=observation.id,
-                        version_number=1,
-                        offer_name=name,
-                        description=description,
-                        price=offer_data.get("price_ariary"),
-                        currency="Ar",
-                        validity_value=validity_value,
-                        validity_unit=validity_unit
-                    )
+                        old_signature = (
+                            commercial_signature_from_version(latest_version)
+                            if latest_version else None
+                        )
 
-                    session.add(version)
-                    session.flush()
+                        update_offer_metadata(offer, offer_data)
 
-                    # Droits associés
-                    create_rights(version, offer_data)
+                        if old_signature != new_signature:
 
-                    total_rights += len(version.rights)
-                    total_imported += 1
+                            version = create_offer_version(
+                                session,
+                                offer,
+                                observation,
+                                offer_data
+                            )
 
-            print("\n========== RÉCAPITULATIF ==========")
-            print(f"Sources créées       : {len(grouped_offers)}")
-            print(f"Offres importées     : {total_imported}")
-            print(f"Droits enregistrés   : {total_rights}")
+                            total_updated += 1
+                            total_rights += len(version.rights)
 
-    print("\nImportation terminée avec succès.")
+                            print(
+                                f"  * Nouvelle version : {name} "
+                                f"(v{version.version_number})"
+                            )
+
+                        else:
+                            total_unchanged += 1
+                            print(f"  = Inchangée : {name}")
+
+    print("\n========== RÉCAPITULATIF ==========")
+    print(f"Observations enregistrées : {total_observations}")
+    print(f"Nouvelles offres         : {total_created}")
+    print(f"Nouvelles versions       : {total_updated}")
+    print(f"Offres inchangées        : {total_unchanged}")
+    print(f"Droits créés             : {total_rights}")
+
+    print("\nSynchronisation terminée avec succès.")
+
 
 
 if __name__ == "__main__":
