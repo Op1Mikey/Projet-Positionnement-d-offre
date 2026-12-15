@@ -5,3 +5,4 @@ lxml
 sqlalchemy
 psycopg[binary]
 python-dotenv
+httpx2
