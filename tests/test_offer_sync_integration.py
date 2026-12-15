@@ -296,6 +296,73 @@ def test_same_name_with_different_official_ids_creates_distinct_offers(
 
         assert versions == [1]
 
+
+def test_offer_keys_remain_stable_after_repeated_sync(
+    sync_environment, monkeypatch
+):
+    """Les clés restent identiques après plusieurs synchronisations."""
+
+    first_offer = deepcopy(TEST_OFFER)
+    first_offer["detail_url"] = (
+        "https://www.yas.mg/offre?offer_id=TEST-F03-STABLE-001"
+    )
+
+    second_offer = deepcopy(TEST_OFFER)
+    second_offer["detail_url"] = (
+        "https://www.yas.mg/offre?offer_id=TEST-F03-STABLE-002"
+    )
+
+    offers = [first_offer, second_offer]
+
+    run_sync(monkeypatch, offers)
+
+    statement = (
+        select(Offer.external_id, Offer.offer_key)
+        .where(
+            Offer.operator == "YAS",
+            Offer.external_id.in_([
+                "TEST-F03-STABLE-001",
+                "TEST-F03-STABLE-002",
+            ]),
+        )
+        .order_by(Offer.external_id)
+    )
+
+    first_keys = sync_environment.execute(statement).all()
+
+    assert len(first_keys) == 2
+
+    run_sync(monkeypatch, offers)
+
+    second_keys = sync_environment.execute(statement).all()
+
+    assert second_keys == first_keys
+
+    offer_count = sync_environment.execute(
+        select(func.count(Offer.id)).where(
+            Offer.operator == "YAS",
+            Offer.external_id.in_([
+                "TEST-F03-STABLE-001",
+                "TEST-F03-STABLE-002",
+            ]),
+        )
+    ).scalar_one()
+
+    assert offer_count == 2
+
+    for external_id in [
+        "TEST-F03-STABLE-001",
+        "TEST-F03-STABLE-002",
+    ]:
+        version_count = sync_environment.execute(
+            select(func.count(OfferVersion.id))
+            .join(Offer, Offer.id == OfferVersion.offer_id)
+            .where(Offer.external_id == external_id)
+        ).scalar_one()
+
+        assert version_count == 1
+
+
 def test_first_sync_creates_source_tracking(
     sync_environment, monkeypatch
 ):
