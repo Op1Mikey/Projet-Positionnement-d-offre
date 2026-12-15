@@ -455,6 +455,45 @@ def update_offer_source_tracking(session, offer, source, collection_run):
         tracking.last_checked_run_id = collection_run.id
 
 
+def detect_absent_offers(session, source, collection_run, now):
+    """Met à jour les absences uniquement après une collecte réussie."""
+
+    if collection_run.status != "success":
+        return
+
+    absent_trackings = session.scalars(
+        select(OfferSourceTracking)
+        .join(
+            Offer,
+            Offer.id == OfferSourceTracking.offer_id
+        )
+        .where(
+            OfferSourceTracking.source_id == source.id,
+            OfferSourceTracking.last_checked_run_id.is_distinct_from(
+                collection_run.id
+            ),
+            Offer.is_active.is_(True)
+        )
+    ).all()
+
+    for tracking in absent_trackings:
+        tracking.consecutive_absences += 1
+        tracking.last_checked_run_id = collection_run.id
+
+        if (
+            tracking.consecutive_absences >= 2
+            and tracking.withdrawal_candidate_at is None
+            and tracking.withdrawal_confirmed_at is None
+        ):
+            tracking.withdrawal_candidate_at = now
+
+            print(
+                "  ! Retrait potentiel détecté pour l'offre "
+                f"ID {tracking.offer_id}"
+            )
+
+
+
 def generate_offer_key(name, operator, used_keys, external_id=None):
     """Génère une clé stable et unique pour chaque offre."""
 
@@ -962,40 +1001,12 @@ def import_offers():
                     )
 
                 # Détection des offres absentes de cette source
-                # Uniquement après une collecte validée
-                if collection_run.status == "success":
-
-                    absent_trackings = session.scalars(
-                        select(OfferSourceTracking)
-                        .join(
-                            Offer,
-                            Offer.id == OfferSourceTracking.offer_id
-                        )
-                        .where(
-                            OfferSourceTracking.source_id == source.id,
-                            OfferSourceTracking.last_checked_run_id.is_distinct_from(
-                                collection_run.id
-                            ),
-                            Offer.is_active.is_(True)
-                        )
-                    ).all()
-
-                    for tracking in absent_trackings:
-
-                        tracking.consecutive_absences += 1
-                        tracking.last_checked_run_id = collection_run.id
-
-                        if (
-                            tracking.consecutive_absences >= 2
-                            and tracking.withdrawal_candidate_at is None
-                            and tracking.withdrawal_confirmed_at is None
-                        ):
-                            tracking.withdrawal_candidate_at = now
-
-                            print(
-                                "  ! Retrait potentiel détecté pour l'offre "
-                                f"ID {tracking.offer_id}"
-                            )
+                detect_absent_offers(
+                    session,
+                    source,
+                    collection_run,
+                    now
+                )
 
 
 
