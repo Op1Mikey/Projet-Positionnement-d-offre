@@ -74,11 +74,11 @@ def test_filter_by_category():
     [
         (
             {"family": "data", "metric": "price_per_go_ariary"},
-            34
+            28
         ),
         (
             {"family": "data", "metric": "price_per_mb_ariary"},
-            34
+            28
         ),
         (
             {"family": "mixte", "metric": "price_per_go_ariary"},

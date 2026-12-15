@@ -5,6 +5,8 @@ import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
+from app.scrapers.base import CollectionResult
+
 
 # ============================================================
 # CONFIGURATION
@@ -21,6 +23,28 @@ INPUT_FILES = [
 ]
 
 OUTPUT_FILE = PROCESSED_DIR / "yas_offers.json"
+
+def save_processing_status(processing):
+    """Enregistre le statut du traitement des offres YAS."""
+
+    processing.validate()
+
+    status_file = PROCESSED_DIR / "processing_status.json"
+    status_file.parent.mkdir(parents=True, exist_ok=True)
+
+    status_file.write_text(
+        json.dumps(
+            processing.to_dict(),
+            ensure_ascii=False,
+            indent=4
+        ),
+        encoding="utf-8"
+    )
+
+    print("\nStatut du traitement enregistré :")
+    print(processing.to_dict())
+
+    return processing
 
 
 # ============================================================
@@ -296,83 +320,122 @@ def main():
 
     print("\n========== TRAITEMENT DES OFFRES YAS ==========\n")
 
-    all_offers = []
+    try:
+        all_offers = []
 
-    # Chargement des deux sources.
-    for file_path in INPUT_FILES:
-        offers = load_offers(file_path)
-        all_offers.extend(offers)
+        # Chargement des deux sources.
+        for file_path in INPUT_FILES:
+            offers = load_offers(file_path)
+            all_offers.extend(offers)
 
-    print(f"\nNombre total d'offres chargées : {len(all_offers)}")
+        print(f"\nNombre total d'offres chargées : {len(all_offers)}")
 
-    # Normalisation.
-    processed_offers = [
-        normalize_offer(offer)
-        for offer in all_offers
-    ]
+        if not all_offers:
+            raise ValueError(
+                "Aucune offre trouvée dans les fichiers sources YAS."
+            )
 
-    # Répartition par catégorie.
-    categories = sorted({
-        offer["category"]
-        for offer in processed_offers
-    })
+        # Normalisation.
+        processed_offers = [
+            normalize_offer(offer)
+            for offer in all_offers
+        ]
 
-    category_counts = {}
+        # Vérification des résultats.
+        if not processed_offers:
+            raise ValueError(
+                "Aucune offre exploitable après normalisation."
+            )
 
-    for offer in processed_offers:
-        category = offer["category"]
+        # Répartition par catégorie.
+        categories = sorted({
+            offer["category"]
+            for offer in processed_offers
+        })
 
-        category_counts[category] = (
-            category_counts.get(category, 0) + 1
+        category_counts = {}
+
+        for offer in processed_offers:
+            category = offer["category"]
+
+            category_counts[category] = (
+                category_counts.get(category, 0) + 1
+            )
+
+        # Structure finale.
+        result = {
+            "operator": "YAS",
+            "country": "Madagascar",
+            "collected_at": datetime.now(timezone.utc).isoformat(),
+            "total_offers": len(processed_offers),
+            "categories": categories,
+            "offers": processed_offers
+        }
+
+        # Création du dossier de destination.
+        PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+
+        # Sauvegarde de l'ancien fichier.
+        backup_existing_file()
+
+        # Enregistrement du résultat.
+        with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
+            json.dump(
+                result,
+                file,
+                ensure_ascii=False,
+                indent=4
+            )
+
+        # Bilan.
+        print("\n========== BILAN DU TRAITEMENT ==========")
+
+        print("Opérateur : YAS")
+        print(f"Nombre total d'offres : {len(processed_offers)}")
+        print(f"Catégories : {categories}")
+
+        print("\nRépartition des offres :")
+
+        for category, count in category_counts.items():
+            print(f"- {category} : {count}")
+
+        print("\nFichier enregistré :")
+        print(OUTPUT_FILE)
+
+        if len(processed_offers) == 27:
+            print("\nLes 27 offres attendues ont été traitées.")
+        else:
+            print(
+                f"\nATTENTION : 27 offres attendues, "
+                f"{len(processed_offers)} obtenues."
+            )
+
+        processing = CollectionResult(
+            operator="YAS",
+            source_name="Traitement des offres YAS",
+            status="success",
+            offers_found=len(processed_offers)
         )
 
-    # Structure finale.
-    result = {
-        "operator": "YAS",
-        "country": "Madagascar",
-        "collected_at": datetime.now(timezone.utc).isoformat(),
-        "total_offers": len(processed_offers),
-        "categories": categories,
-        "offers": processed_offers
-    }
+        save_processing_status(processing)
 
-    # Création du dossier de destination.
-    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+    except Exception as error:
 
-    # Sauvegarde de l'ancien fichier.
-    backup_existing_file()
+        print(f"\nErreur lors du traitement YAS : {error}")
 
-    # Enregistrement du résultat.
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
-        json.dump(
-            result,
-            file,
-            ensure_ascii=False,
-            indent=4
+        processing = CollectionResult(
+            operator="YAS",
+            source_name="Traitement des offres YAS",
+            status="failed",
+            offers_found=0,
+            error_message=str(error)
         )
 
-    # Bilan.
-    print("\n========== BILAN DU TRAITEMENT ==========")
+        save_processing_status(processing)
 
-    print(f"Opérateur : YAS")
-    print(f"Nombre total d'offres : {len(processed_offers)}")
-    print(f"Catégories : {categories}")
+        return processing
 
-    print("\nRépartition des offres :")
-
-    for category, count in category_counts.items():
-        print(f"- {category} : {count}")
-
-    print("\nFichier enregistré :")
-    print(OUTPUT_FILE)
-
-    if len(processed_offers) == 27:
-        print("\nLes 27 offres attendues ont été traitées.")
-    else:
-        print(
-            f"\nATTENTION : 27 offres attendues, "
-            f"{len(processed_offers)} obtenues."
-        )
+    return processing
 
 
 if __name__ == "__main__":

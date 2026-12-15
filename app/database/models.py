@@ -46,7 +46,10 @@ class Source(Base):
 
     collection_runs = relationship("CollectionRun", back_populates="source")
     observations = relationship("Observation", back_populates="source")
-
+    offer_tracking = relationship(
+        "OfferSourceTracking",
+        back_populates="source"
+    )
     __table_args__ = (
         CheckConstraint(
             "operator IN ('YAS', 'ORANGE', 'AIRTEL')",
@@ -143,7 +146,10 @@ class Offer(Base):
     )
 
     versions = relationship("OfferVersion", back_populates="offer")
-
+    source_tracking = relationship(
+        "OfferSourceTracking",
+        back_populates="offer"
+    )
     __table_args__ = (
         CheckConstraint(
             "operator IN ('YAS', 'ORANGE', 'AIRTEL')",
@@ -159,7 +165,78 @@ class Offer(Base):
 
 
 # =====================================================
-# 5. OFFER_VERSIONS
+# 5. OFFER_SOURCE_TRACKING
+# =====================================================
+
+class OfferSourceTracking(Base):
+    __tablename__ = "offer_source_tracking"
+
+    id: Mapped[int] = mapped_column(
+        BigInteger, Identity(), primary_key=True
+    )
+
+    offer_id: Mapped[int] = mapped_column(
+        BigInteger,
+        ForeignKey("offers.id", ondelete="CASCADE"),
+        nullable=False
+    )
+
+    source_id: Mapped[int] = mapped_column(
+        BigInteger,
+        ForeignKey("sources.id", ondelete="CASCADE"),
+        nullable=False
+    )
+
+    last_seen_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True)
+    )
+
+    consecutive_absences: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False,
+        default=0,
+        server_default=text("0")
+    )
+
+    withdrawal_candidate_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True)
+    )
+
+    withdrawal_confirmed_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True)
+    )
+
+    last_checked_run_id: Mapped[int | None] = mapped_column(
+        BigInteger,
+        ForeignKey("collection_runs.id")
+    )
+
+    offer = relationship(
+        "Offer",
+        back_populates="source_tracking"
+    )
+
+    source = relationship(
+        "Source",
+        back_populates="offer_tracking"
+    )
+
+    __table_args__ = (
+        UniqueConstraint(
+            "offer_id",
+            "source_id",
+            name="uq_offer_source_tracking"
+        ),
+        CheckConstraint(
+            "consecutive_absences >= 0",
+            name="chk_tracking_absences"
+        ),
+    )
+ 
+
+
+# =====================================================
+# 6. OFFER_VERSIONS
 # =====================================================
 
 class OfferVersion(Base):
@@ -202,7 +279,7 @@ class OfferVersion(Base):
 
 
 # =====================================================
-# 6. OFFER_RIGHTS
+# 7. OFFER_RIGHTS
 # =====================================================
 
 class OfferRight(Base):

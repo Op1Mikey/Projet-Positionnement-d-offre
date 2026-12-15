@@ -7,6 +7,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 from bs4 import BeautifulSoup
 
+from app.scrapers.base import CollectionResult
 
 # ==========================================================
 # CONFIGURATION
@@ -16,6 +17,28 @@ RAW_DIR = Path("data/raw/airtel")
 PROCESSED_DIR = Path("data/processed/airtel")
 
 OUTPUT_FILE = PROCESSED_DIR / "airtel_offers.json"
+
+def save_processing_status(processing):
+    """Enregistre le statut du traitement des offres Airtel."""
+
+    processing.validate()
+
+    status_file = PROCESSED_DIR / "processing_status.json"
+    status_file.parent.mkdir(parents=True, exist_ok=True)
+
+    status_file.write_text(
+        json.dumps(
+            processing.to_dict(),
+            ensure_ascii=False,
+            indent=4
+        ),
+        encoding="utf-8"
+    )
+
+    print("\nStatut du traitement enregistré :")
+    print(processing.to_dict())
+
+    return processing
 
 OPERATOR = "AIRTEL"
 COUNTRY = "Madagascar"
@@ -366,127 +389,177 @@ def process_airtel_offers():
 
     print("\n========== TRAITEMENT DES OFFRES AIRTEL ==========")
 
-    # Vérifier le dossier brut
-    if not RAW_DIR.exists():
-        raise FileNotFoundError(
-            f"Dossier introuvable : {RAW_DIR}"
+    try:
+
+        # Vérifier le dossier brut
+        if not RAW_DIR.exists():
+            raise FileNotFoundError(
+                f"Dossier introuvable : {RAW_DIR}"
+            )
+
+                # Chercher les fichiers JSON disponibles
+        json_files = list(RAW_DIR.glob("*.json"))
+
+        if not json_files:
+            raise FileNotFoundError(
+                "Aucun fichier JSON trouvé dans data/raw/airtel/"
+            )
+
+        # Trier les fichiers du plus récent au plus ancien
+        json_files.sort(
+            key=lambda file: file.stat().st_mtime,
+            reverse=True
         )
 
-    # Chercher les fichiers JSON disponibles
-    json_files = list(RAW_DIR.glob("*.json"))
+        input_file = None
+        raw_data = None
+        soup = None
 
-    if not json_files:
-        raise FileNotFoundError(
-            "Aucun fichier JSON trouvé dans data/raw/airtel/"
+        # Rechercher le fichier le plus récent contenant des tableaux HTML
+        for file_path in json_files:
+
+            try:
+                with file_path.open("r", encoding="utf-8") as file:
+                    candidate_data = json.load(file)
+
+                html = candidate_data.get("packageHtml")
+
+                if not html:
+                    continue
+
+                candidate_soup = BeautifulSoup(html, "lxml")
+
+                if candidate_soup.find_all("table"):
+                    input_file = file_path
+                    raw_data = candidate_data
+                    soup = candidate_soup
+                    break
+
+            except (json.JSONDecodeError, OSError, AttributeError):
+                continue
+
+        if input_file is None:
+            raise ValueError(
+                "Aucun fichier JSON valide contenant des tableaux HTML n'a été trouvé."
+            )
+
+        print("Fichier source sélectionné :", input_file)
+
+        # Récupérer les tableaux HTML du fichier sélectionné
+        tables = soup.find_all("table")
+
+        print("Nombre de tableaux détectés :", len(tables))
+
+        if not tables:
+            raise ValueError(
+                "Aucun tableau HTML détecté dans le fichier source."
+            )
+
+        # Traiter tous les tableaux
+        all_offers = []
+
+        for index, table in enumerate(tables, start=1):
+
+            offers = process_table(table)
+
+            print(
+                f"Tableau {index} : {len(offers)} offre(s)"
+            )
+
+            all_offers.extend(offers)
+
+        if not all_offers:
+            raise ValueError(
+                "Aucune offre n'a été extraite."
+            )
+
+        # Préparer le résultat final
+        categories = sorted({
+            offer["category"]
+            for offer in all_offers
+        })
+
+        processed_data = {
+            "operator": OPERATOR,
+            "country": COUNTRY,
+            "collected_at": datetime.now(
+                timezone.utc
+            ).isoformat(),
+            "total_offers": len(all_offers),
+            "categories": categories,
+            "offers": all_offers
+        }
+
+        # Créer le dossier de destination
+        PROCESSED_DIR.mkdir(
+            parents=True,
+            exist_ok=True
         )
 
-    # Sélectionner le fichier le plus récent
-    input_file = max(
-        json_files,
-        key=lambda file: file.stat().st_mtime
-    )
+        # Enregistrer le JSON traité
+        with OUTPUT_FILE.open("w", encoding="utf-8") as file:
 
-    print("Fichier source :", input_file)
+            json.dump(
+                processed_data,
+                file,
+                ensure_ascii=False,
+                indent=4
+            )
 
-    # Lire le JSON brut
-    with input_file.open("r", encoding="utf-8") as file:
-        raw_data = json.load(file)
+        # Bilan
+        print("\n========== BILAN DU TRAITEMENT ==========")
 
-    html = raw_data.get("packageHtml")
+        print("Opérateur :", OPERATOR)
+        print("Nombre total d'offres :", len(all_offers))
+        print("Catégories :", categories)
 
-    if not html:
-        raise ValueError(
-            "Le champ packageHtml est absent ou vide."
+        print("\nRépartition des offres :")
+
+        for category in categories:
+            count = sum(
+                1 for offer in all_offers
+                if offer["category"] == category
+            )
+
+            print(f"- {category} : {count}")
+
+        print("\nFichier enregistré :")
+        print(OUTPUT_FILE)
+
+        if len(all_offers) != 17:
+            print(
+                "\nATTENTION : 17 offres étaient attendues. "
+                "Vérifie le résultat avant de poursuivre."
+            )
+        else:
+            print("\nLes 17 offres attendues ont été extraites.")
+
+        processing = CollectionResult(
+            operator=OPERATOR,
+            source_name="Traitement des offres Airtel",
+            status="success",
+            offers_found=len(all_offers)
         )
 
-    # Analyser le HTML
-    soup = BeautifulSoup(html, "lxml")
+        save_processing_status(processing)
 
-    tables = soup.find_all("table")
+        return processed_data
 
-    print("Nombre de tableaux détectés :", len(tables))
+    except Exception as error:
 
-    # Traiter tous les tableaux
-    all_offers = []
+        print(f"\nErreur lors du traitement Airtel : {error}")
 
-    for index, table in enumerate(tables, start=1):
-
-        offers = process_table(table)
-
-        print(
-            f"Tableau {index} : {len(offers)} offre(s)"
+        processing = CollectionResult(
+            operator=OPERATOR,
+            source_name="Traitement des offres Airtel",
+            status="failed",
+            offers_found=0,
+            error_message=str(error)
         )
 
-        all_offers.extend(offers)
+        save_processing_status(processing)
 
-    if not all_offers:
-        raise ValueError(
-            "Aucune offre n'a été extraite."
-        )
-
-    # Préparer le résultat final
-    categories = sorted({
-        offer["category"]
-        for offer in all_offers
-    })
-
-    processed_data = {
-        "operator": OPERATOR,
-        "country": COUNTRY,
-        "collected_at": datetime.now(
-            timezone.utc
-        ).isoformat(),
-
-        "total_offers": len(all_offers),
-        "categories": categories,
-        "offers": all_offers
-    }
-
-    # Créer le dossier de destination
-    PROCESSED_DIR.mkdir(
-        parents=True,
-        exist_ok=True
-    )
-
-    # Enregistrer le JSON traité
-    with OUTPUT_FILE.open("w", encoding="utf-8") as file:
-
-        json.dump(
-            processed_data,
-            file,
-            ensure_ascii=False,
-            indent=4
-        )
-
-    # Bilan
-    print("\n========== BILAN DU TRAITEMENT ==========")
-
-    print("Opérateur :", OPERATOR)
-    print("Nombre total d'offres :", len(all_offers))
-    print("Catégories :", categories)
-
-    print("\nRépartition des offres :")
-
-    for category in categories:
-        count = sum(
-            1 for offer in all_offers
-            if offer["category"] == category
-        )
-
-        print(f"- {category} : {count}")
-
-    print("\nFichier enregistré :")
-    print(OUTPUT_FILE)
-
-    if len(all_offers) != 17:
-        print(
-            "\nATTENTION : 17 offres étaient attendues. "
-            "Vérifie le résultat avant de poursuivre."
-        )
-    else:
-        print("\nLes 17 offres attendues ont été extraites.")
-
-    return processed_data
+        return processing
 
 
 # ==========================================================

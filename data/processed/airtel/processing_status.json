@@ -1,0 +1,9 @@
+{
+    "operator": "AIRTEL",
+    "source_name": "Traitement des offres Airtel",
+    "status": "success",
+    "offers_found": 17,
+    "collected_at": "2026-12-14T08:17:41.854126+00:00",
+    "error_message": null,
+    "empty_result_confirmed": false
+}

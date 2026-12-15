@@ -4,6 +4,7 @@ import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
+from app.scrapers.base import CollectionResult
 
 # ============================================================
 # CONFIGURATION
@@ -22,6 +23,28 @@ INPUT_FILES = {
 }
 
 OUTPUT_FILE = PROCESSED_DIR / "orange_offers.json"
+
+def save_processing_status(processing):
+    """Enregistre le statut du traitement des offres Orange."""
+
+    processing.validate()
+
+    status_file = PROCESSED_DIR / "processing_status.json"
+    status_file.parent.mkdir(parents=True, exist_ok=True)
+
+    status_file.write_text(
+        json.dumps(
+            processing.to_dict(),
+            ensure_ascii=False,
+            indent=4
+        ),
+        encoding="utf-8"
+    )
+
+    print("\nStatut du traitement enregistré :")
+    print(processing.to_dict())
+
+    return processing
 
 
 # ============================================================
@@ -306,109 +329,140 @@ def main():
 
     all_offers = []
 
-    # Lecture des quatre fichiers.
-    for source_name, file_path in INPUT_FILES.items():
+    try:
+        # Lecture des quatre fichiers.
+        for source_name, file_path in INPUT_FILES.items():
 
-        data = load_source(file_path)
+            data = load_source(file_path)
 
-        # Certains fichiers peuvent contenir une liste directe,
-        # d'autres une structure avec une clé de variantes.
-        if isinstance(data, list):
-            variants = data
-            product_info = {}
+            # Certains fichiers peuvent contenir une liste directe,
+            # d'autres une structure avec une clé de variantes.
+            if isinstance(data, list):
+                variants = data
+                product_info = {}
 
-        elif isinstance(data, dict):
-            product = data.get("data", {}).get("product", {})
-            variants = product.get("variants", [])
-            product_info = product.get("info", {})
+            elif isinstance(data, dict):
+                product = data.get("data", {}).get("product", {})
+                variants = product.get("variants", [])
+                product_info = product.get("info", {})
 
+            else:
+                raise ValueError(
+                    f"Format JSON non reconnu : {file_path.name}"
+                )
+
+            if not isinstance(variants, list):
+                raise ValueError(
+                    f"Les variantes de {file_path.name} "
+                    "ne sont pas une liste."
+                )
+
+            print(f"Variantes détectées : {len(variants)}")
+
+            for variant in variants:
+                if not isinstance(variant, dict):
+                    continue
+
+                normalized = normalize_variant(
+                    variant,
+                    source_name,
+                    product_info
+                )
+
+                all_offers.append(normalized)
+
+        if not all_offers:
+            raise ValueError(
+                "Aucune offre Orange n'a été traitée."
+            )
+
+        # Répartition par catégorie.
+        categories = sorted({
+            offer["category"]
+            for offer in all_offers
+        })
+
+        category_counts = {}
+
+        for offer in all_offers:
+            category = offer["category"]
+
+            category_counts[category] = (
+                category_counts.get(category, 0) + 1
+            )
+
+        # Structure finale.
+        result = {
+            "operator": "ORANGE",
+            "country": "Madagascar",
+            "collected_at": datetime.now(timezone.utc).isoformat(),
+            "total_offers": len(all_offers),
+            "categories": categories,
+            "offers": all_offers
+        }
+
+        # Création du dossier de destination.
+        PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+
+        # Sauvegarde de l'ancien résultat.
+        backup_existing_file()
+
+        # Enregistrement du résultat.
+        with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
+            json.dump(
+                result,
+                file,
+                ensure_ascii=False,
+                indent=4
+            )
+
+        # Bilan.
+        print("\n========== BILAN DU TRAITEMENT ==========")
+
+        print("Opérateur : ORANGE")
+        print(f"Nombre total de variantes : {len(all_offers)}")
+        print(f"Catégories : {categories}")
+
+        print("\nRépartition des variantes :")
+
+        for category, count in category_counts.items():
+            print(f"- {category} : {count}")
+
+        print("\nFichier enregistré :")
+        print(OUTPUT_FILE)
+
+        if len(all_offers) == 27:
+            print("\nLes 27 variantes attendues ont été traitées.")
+            status = "success"
         else:
-            raise ValueError(
-                f"Format JSON non reconnu : {file_path.name}"
+            print(
+                f"\nATTENTION : 27 variantes attendues, "
+                f"{len(all_offers)} obtenues."
             )
+            status = "partial"
 
-        if not isinstance(variants, list):
-            raise ValueError(
-                f"Les variantes de {file_path.name} "
-                "ne sont pas une liste."
-            )
-
-        print(f"Variantes détectées : {len(variants)}")
-
-        for variant in variants:
-            if not isinstance(variant, dict):
-                continue
-
-            normalized = normalize_variant(
-                variant,
-                source_name,
-                product_info
-            )
-
-            all_offers.append(normalized)
-
-    # Répartition par catégorie.
-    categories = sorted({
-        offer["category"]
-        for offer in all_offers
-    })
-
-    category_counts = {}
-
-    for offer in all_offers:
-        category = offer["category"]
-
-        category_counts[category] = (
-            category_counts.get(category, 0) + 1
+        processing = CollectionResult(
+            operator="ORANGE",
+            source_name="Traitement des offres Orange",
+            status=status,
+            offers_found=len(all_offers)
         )
 
-    # Structure finale.
-    result = {
-        "operator": "ORANGE",
-        "country": "Madagascar",
-        "collected_at": datetime.now(timezone.utc).isoformat(),
-        "total_offers": len(all_offers),
-        "categories": categories,
-        "offers": all_offers
-    }
+        return save_processing_status(processing)
 
-    # Création du dossier de destination.
-    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+    except Exception as error:
 
-    # Sauvegarde de l'ancien résultat.
-    backup_existing_file()
+        print(f"\nErreur lors du traitement Orange : {error}")
 
-    # Enregistrement du résultat.
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
-        json.dump(
-            result,
-            file,
-            ensure_ascii=False,
-            indent=4
+        processing = CollectionResult(
+            operator="ORANGE",
+            source_name="Traitement des offres Orange",
+            status="failed",
+            offers_found=0,
+            error_message=str(error)
         )
 
-    # Bilan.
-    print("\n========== BILAN DU TRAITEMENT ==========")
-
-    print("Opérateur : ORANGE")
-    print(f"Nombre total de variantes : {len(all_offers)}")
-    print(f"Catégories : {categories}")
-
-    print("\nRépartition des variantes :")
-
-    for category, count in category_counts.items():
-        print(f"- {category} : {count}")
-
-    print("\nFichier enregistré :")
-    print(OUTPUT_FILE)
-
-    if len(all_offers) == 27:
-        print("\nLes 27 variantes attendues ont été traitées.")
-    else:
-        print(
-            f"\nATTENTION : 27 variantes attendues, "
-            f"{len(all_offers)} obtenues."
-        )
+        return save_processing_status(processing)
 
 
 if __name__ == "__main__":

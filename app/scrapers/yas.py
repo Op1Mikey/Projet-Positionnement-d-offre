@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 
 import requests
 from bs4 import BeautifulSoup
+from app.scrapers.base import CollectionResult
 
 
 # ==================================================
@@ -16,6 +17,7 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 
 RAW_DIR = BASE_DIR / "data" / "raw" / "yas"
 PROCESSED_DIR = BASE_DIR / "data" / "processed" / "yas"
+STATUS_FILE = PROCESSED_DIR / "collection_status.json"
 
 PAGES = {
     "internet": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
@@ -196,48 +198,127 @@ def display_offers(category, offers):
 
 def main():
     all_offers = []
+    collection_results = []
 
     for category, url in PAGES.items():
-        offers = scrape_page(category, url)
+        try:
+            offers = scrape_page(category, url)
 
-        display_offers(category, offers)
+            display_offers(category, offers)
 
-        all_offers.extend(offers)
+            all_offers.extend(offers)
 
-    result = {
+            collection_result = CollectionResult(
+                operator="YAS",
+                source_name=f"Site officiel YAS - {category}",
+                status="success",
+                offers_found=len(offers),
+            )
+
+        except Exception as error:
+            print(f"\nÉchec de la collecte {category} : {error}")
+
+            collection_result = CollectionResult(
+                operator="YAS",
+                source_name=f"Site officiel YAS - {category}",
+                status="failed",
+                error_message=str(error),
+            )
+
+        collection_result.validate()
+        collection_results.append(collection_result)
+
+        print(
+            f"Statut {category} : "
+            f"{collection_result.status}"
+        )
+
+    successful_count = sum(
+        1 for result in collection_results
+        if result.status == "success"
+    )
+
+    if successful_count == len(collection_results):
+        global_status = "success"
+    elif successful_count == 0:
+        global_status = "failed"
+    else:
+        global_status = "partial"
+
+    print("\n========== BILAN FINAL YAS ==========")
+    print(f"Statut global     : {global_status}")
+    print(f"Collectes réussies : {successful_count}")
+    print(
+        f"Collectes échouées : "
+        f"{len(collection_results) - successful_count}"
+    )
+
+    status_data = {
         "operator": "YAS",
-        "country": "Madagascar",
         "collected_at": datetime.now(timezone.utc).isoformat(),
-        "total_offers": len(all_offers),
-        "categories": ["internet", "mixte"],
-        "offers": all_offers,
+        "status": global_status,
+        "collections": [
+            collection.to_dict()
+            for collection in collection_results
+        ]
     }
 
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
-    output_file = PROCESSED_DIR / "yas_offers.json"
+    with open(STATUS_FILE, "w", encoding="utf-8") as file:
+        json.dump(status_data, file, ensure_ascii=False, indent=4)
 
-    output_file.write_text(
-        json.dumps(result, ensure_ascii=False, indent=4),
-        encoding="utf-8"
-    )
+    print(f"Statuts de collecte enregistrés dans : {STATUS_FILE}")
 
-    internet_count = sum(
-        1 for offer in all_offers
-        if offer["category"] == "internet"
-    )
+    if global_status == "success":
+        result = {
+            "operator": "YAS",
+            "country": "Madagascar",
+            "collected_at": datetime.now(timezone.utc).isoformat(),
+            "total_offers": len(all_offers),
+            "categories": ["internet", "mixte"],
+            "offers": all_offers,
+        }
 
-    mixed_count = sum(
-        1 for offer in all_offers
-        if offer["category"] == "mixte"
-    )
+        PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
-    print("\n========== BILAN FINAL YAS ==========")
-    print(f"Forfaits Internet : {internet_count}")
-    print(f"Forfaits mixtes   : {mixed_count}")
-    print(f"Total             : {len(all_offers)}")
-    print(f"Fichier final     : {output_file}")
+        output_file = PROCESSED_DIR / "yas_offers.json"
+
+        output_file.write_text(
+            json.dumps(result, ensure_ascii=False, indent=4),
+            encoding="utf-8"
+        )
+
+        internet_count = sum(
+            1 for offer in all_offers
+            if offer["category"] == "internet"
+        )
+
+        mixed_count = sum(
+            1 for offer in all_offers
+            if offer["category"] == "mixte"
+        )
+
+        print(f"Forfaits Internet : {internet_count}")
+        print(f"Forfaits mixtes   : {mixed_count}")
+        print(f"Total             : {len(all_offers)}")
+        print(f"Fichier final     : {output_file}")
+
+    else:
+        print(
+            "\nFichier traité non modifié : "
+            "la collecte est incomplète."
+        )
+
     print("=====================================")
+
+    return {
+        "status": global_status,
+        "collections": [
+            collection.to_dict()
+            for collection in collection_results
+        ],
+    }
 
 
 if __name__ == "__main__":

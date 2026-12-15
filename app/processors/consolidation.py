@@ -18,6 +18,46 @@ SOURCE_FILES = {
 # Fichier consolidé
 OUTPUT_FILE = BASE_DIR / "data/processed/all_offers.json"
 
+# Fichiers de statut des traitements
+STATUS_FILES = {
+    "AIRTEL": BASE_DIR / "data/processed/airtel/processing_status.json",
+    "YAS": BASE_DIR / "data/processed/yas/processing_status.json",
+    "ORANGE": BASE_DIR / "data/processed/orange/processing_status.json",
+}
+
+def validate_processing_statuses():
+    """Vérifie que les trois traitements sont réussis."""
+
+    for operator, file_path in STATUS_FILES.items():
+
+        if not file_path.exists():
+            raise FileNotFoundError(
+                f"Fichier de statut introuvable pour {operator} : {file_path}"
+            )
+
+        with file_path.open("r", encoding="utf-8") as file:
+            status_data = json.load(file)
+
+        if not isinstance(status_data, dict):
+            raise ValueError(
+                f"Statut invalide pour {operator}."
+            )
+
+        if status_data.get("operator") != operator:
+            raise ValueError(
+                f"Opérateur incorrect dans le statut de {operator}."
+            )
+
+        if status_data.get("status") != "success":
+            raise ValueError(
+                f"Le traitement de {operator} n'est pas réussi : "
+                f"{status_data.get('status')}"
+            )
+
+        print(
+            f"{operator} : statut success "
+            f"({status_data.get('offers_found')} offres)"
+        )
 
 def load_offers(operator, file_path):
     """Charge les offres normalisées d'un opérateur."""
@@ -134,6 +174,9 @@ def consolidate_offers():
     print("\n========== CONSOLIDATION DES OFFRES ==========\n")
 
     all_offers = []
+
+    # Vérifier les statuts avant de consolider les offres
+    validate_processing_statuses()
 
     # Chargement des fichiers individuels
     for operator, file_path in SOURCE_FILES.items():

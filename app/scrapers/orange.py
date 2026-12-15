@@ -1,9 +1,34 @@
-
 import json
 from pathlib import Path
+from datetime import datetime, timezone
 
 import requests
 
+from app.scrapers.base import CollectionResult
+
+def save_collection_status(collection):
+    """Enregistre le statut d'une collecte Orange."""
+
+    collection.validate()
+
+    status_dir = Path("data/processed/orange")
+    status_dir.mkdir(parents=True, exist_ok=True)
+
+    status_file = status_dir / "collection_status.json"
+
+    status_file.write_text(
+        json.dumps(
+            collection.to_dict(),
+            ensure_ascii=False,
+            indent=4
+        ),
+        encoding="utf-8"
+    )
+
+    print("\nStatut de collecte enregistré :")
+    print(collection.to_dict())
+
+    return collection
 
 # ==========================================
 # CONFIGURATION ORANGE MADAGASCAR
@@ -102,7 +127,7 @@ def save_raw_data(product_key, data):
 # ==========================================
 
 def display_product(product_key, product_config):
-    """Récupère et affiche les variantes d'un produit."""
+    """Récupère et affiche les variantes d'un produit Orange."""
 
     print(
         f"\n========== RÉCUPÉRATION : "
@@ -117,7 +142,14 @@ def display_product(product_key, product_config):
 
     if not variants:
         print("Aucune variante trouvée.")
-        return
+
+        return CollectionResult(
+            operator="ORANGE",
+            source_name=product_config["name"],
+            status="failed",
+            offers_found=0,
+            error_message="Aucune variante trouvée dans la réponse de l'API Orange."
+        )
 
     file_path = save_raw_data(product_key, data)
 
@@ -142,6 +174,12 @@ def display_product(product_key, product_config):
 
         print(f"- {name} : {price}")
 
+    return CollectionResult(
+        operator="ORANGE",
+        source_name=product_config["name"],
+        status="success",
+        offers_found=len(variants)
+    )
 
 # ==========================================
 # EXÉCUTION
@@ -151,17 +189,99 @@ def display_product(product_key, product_config):
 if __name__ == "__main__":
     print("\n========== SCRAPER ORANGE MADAGASCAR ==========")
 
+    collection_results = []
+
     for product_key, product_config in ORANGE_PRODUCTS.items():
         try:
-            display_product(product_key, product_config)
+            result = display_product(product_key, product_config)
+            collection_results.append(result)
 
         except requests.exceptions.RequestException as error:
-            print(f"\nErreur réseau pour {product_config['name']} : {error}")
+            print(
+                f"\nErreur réseau pour "
+                f"{product_config['name']} : {error}"
+            )
+
+            collection_results.append(
+                CollectionResult(
+                    operator="ORANGE",
+                    source_name=product_config["name"],
+                    status="failed",
+                    offers_found=0,
+                    error_message=str(error)
+                )
+            )
 
         except (ValueError, KeyError) as error:
-            print(f"\nErreur de données pour {product_config['name']} : {error}")
+            print(
+                f"\nErreur de données pour "
+                f"{product_config['name']} : {error}"
+            )
+
+            collection_results.append(
+                CollectionResult(
+                    operator="ORANGE",
+                    source_name=product_config["name"],
+                    status="failed",
+                    offers_found=0,
+                    error_message=str(error)
+                )
+            )
 
         except Exception as error:
-            print(f"\nErreur inattendue pour {product_config['name']} : {error}")
+            print(
+                f"\nErreur inattendue pour "
+                f"{product_config['name']} : {error}"
+            )
+
+            collection_results.append(
+                CollectionResult(
+                    operator="ORANGE",
+                    source_name=product_config["name"],
+                    status="failed",
+                    offers_found=0,
+                    error_message=str(error)
+                )
+            )
+
+    successful = sum(
+        result.status == "success"
+        for result in collection_results
+    )
+
+    failed = sum(
+        result.status == "failed"
+        for result in collection_results
+    )
+
+    total_offers = sum(
+        result.offers_found
+        for result in collection_results
+    )
+
+    if successful == len(ORANGE_PRODUCTS):
+        global_status = "success"
+        error_message = None
+
+    elif successful > 0:
+        global_status = "partial"
+        error_message = (
+            f"{failed} collecte(s) sur "
+            f"{len(ORANGE_PRODUCTS)} ont échoué."
+        )
+
+    else:
+        global_status = "failed"
+        error_message = "Toutes les collectes Orange ont échoué."
+
+    collection = CollectionResult(
+        operator="ORANGE",
+        source_name="Catalogue Orange Madagascar",
+        status=global_status,
+        offers_found=total_offers,
+        error_message=error_message
+    )
+
+    save_collection_status(collection)
 
     print("\n========== FIN DU SCRAPING ORANGE ==========")

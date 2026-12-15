@@ -165,6 +165,8 @@ def get_offers(
         selectinload(Offer.versions).selectinload(
             OfferVersion.rights
         )
+    ).filter(
+        Offer.is_active.is_(True)
     )
 
     # Filtrage par opérateur
@@ -225,7 +227,10 @@ def get_offer(
                 OfferVersion.rights
             )
         )
-        .filter(Offer.id == offer_id)
+        .filter(
+            Offer.id == offer_id,
+            Offer.is_active.is_(True)
+        )
         .first()
     )
 
@@ -264,8 +269,12 @@ def get_offers_by_operator(
     )
 
     db_offers = query.filter(
-        Offer.operator == operator
-    ).order_by(Offer.category, Offer.offer_key).all()
+        Offer.operator == operator,
+        Offer.is_active.is_(True)
+    ).order_by(
+        Offer.category,
+        Offer.offer_key
+    ).all()
 
     if not db_offers:
         raise HTTPException(
@@ -293,6 +302,7 @@ def get_categories(db: Session = Depends(get_db)):
 
     category_results = (
         db.query(Offer.category)
+        .filter(Offer.is_active.is_(True))
         .distinct()
         .order_by(Offer.category)
         .all()
@@ -300,6 +310,7 @@ def get_categories(db: Session = Depends(get_db)):
 
     family_results = (
         db.query(Offer.family)
+        .filter(Offer.is_active.is_(True))        
         .distinct()
         .order_by(Offer.family)
         .all()
@@ -355,6 +366,7 @@ def compare_offers(
                 OfferVersion.rights
             )
         )
+        .filter(Offer.is_active.is_(True))
     )
 
     if category and category.strip():

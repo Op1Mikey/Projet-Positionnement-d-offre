@@ -15,7 +15,7 @@
             "Avec renouvellement automatique"
         ],
         "activation_code": "#322*20#",
-        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4123",
+        "detail_url": null,
         "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/"
     },
     {
@@ -34,7 +34,7 @@
             "Avec renouvellement automatique"
         ],
         "activation_code": "#322*21#",
-        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4124",
+        "detail_url": null,
         "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/"
     },
     {
@@ -53,7 +53,7 @@
             "Avec renouvellement automatique"
         ],
         "activation_code": "#322*32#",
-        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4126",
+        "detail_url": null,
         "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/"
     },
     {
@@ -72,7 +72,7 @@
             "Avec renouvellement automatique"
         ],
         "activation_code": "#322*35#",
-        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4128",
+        "detail_url": null,
         "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/"
     },
     {
@@ -88,7 +88,7 @@
             "Tape #322*52# pour activer"
         ],
         "activation_code": "#322*52#",
-        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=1002",
+        "detail_url": null,
         "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/"
     },
     {
@@ -107,7 +107,7 @@
             "Avec renouvellement automatique"
         ],
         "activation_code": "#322*91#",
-        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4130",
+        "detail_url": null,
         "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/"
     },
     {
@@ -127,7 +127,7 @@
             "Avec renouvellement automatique"
         ],
         "activation_code": "#322*92#",
-        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4131",
+        "detail_url": null,
         "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/"
     },
     {
@@ -147,7 +147,7 @@
             "Avec renouvellement automatique"
         ],
         "activation_code": "#322*93#",
-        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3146",
+        "detail_url": null,
         "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/"
     },
     {
@@ -167,7 +167,7 @@
             "Avec renouvellement automatique"
         ],
         "activation_code": "#322*95#",
-        "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4133",
+        "detail_url": null,
         "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/"
     }
 ]

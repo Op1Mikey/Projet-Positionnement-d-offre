@@ -1,5 +1,5 @@
 {
-    "generated_at": "2026-12-08T13:30:39.734018+00:00",
+    "generated_at": "2026-12-14T08:19:07.447180+00:00",
     "total_offers": 71,
     "operators": {
         "AIRTEL": 17,
@@ -587,7 +587,7 @@
         {
             "operator": "YAS",
             "category": "internet",
-            "subcategory": "Forfait internet",
+            "subcategory": null,
             "name": "Ye’low 100",
             "price_ariary": 100,
             "price_raw": "100 Ar",
@@ -612,7 +612,7 @@
                 "Tape #322*67# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4020",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": null,
                 "price_per_go_ariary": null,
@@ -623,7 +623,7 @@
         {
             "operator": "YAS",
             "category": "internet",
-            "subcategory": "Forfait internet",
+            "subcategory": null,
             "name": "Ye’low 200",
             "price_ariary": 200,
             "price_raw": "200 Ar",
@@ -648,7 +648,7 @@
                 "Tape #322*63# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4022",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": null,
                 "price_per_go_ariary": null,
@@ -659,7 +659,7 @@
         {
             "operator": "YAS",
             "category": "sms",
-            "subcategory": "Forfait internet",
+            "subcategory": null,
             "name": "Ye’low SMS",
             "price_ariary": 200,
             "price_raw": "200 Ar",
@@ -686,7 +686,7 @@
                 "Limité à 1 souscription/jour"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=2092",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": null,
                 "price_per_go_ariary": null,
@@ -697,7 +697,7 @@
         {
             "operator": "YAS",
             "category": "internet",
-            "subcategory": "Forfait internet",
+            "subcategory": null,
             "name": "Ye’low 1000",
             "price_ariary": 1000,
             "price_raw": "1000 Ar",
@@ -722,7 +722,7 @@
                 "Tape #322*66# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4001",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": null,
                 "price_per_go_ariary": null,
@@ -733,7 +733,7 @@
         {
             "operator": "YAS",
             "category": "internet",
-            "subcategory": "Forfait internet",
+            "subcategory": null,
             "name": "Ye’low 500",
             "price_ariary": 500,
             "price_raw": "500 Ar",
@@ -758,7 +758,7 @@
                 "Tape #322*65# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3137",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 3.8462,
                 "price_per_go_ariary": 3846.15,
@@ -769,7 +769,7 @@
         {
             "operator": "YAS",
             "category": "internet",
-            "subcategory": "Forfait internet",
+            "subcategory": null,
             "name": "Ye’low One",
             "price_ariary": 1000,
             "price_raw": "1000 Ar",
@@ -789,12 +789,12 @@
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
-                "1 Go pour surfer sur le réseau N°1 à Madagascar.",
+                "1 Go pour surfer sur le réseau N°1 à Madagascar",
                 "Valide 24H",
                 "Tape #322*64# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3216",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 1.0,
                 "price_per_go_ariary": 1000.0,
@@ -805,7 +805,7 @@
         {
             "operator": "YAS",
             "category": "internet",
-            "subcategory": "Forfait internet",
+            "subcategory": null,
             "name": "Ye’low 2000",
             "price_ariary": 2000,
             "price_raw": "2000 Ar",
@@ -830,7 +830,7 @@
                 "Tape #322*68# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3197",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 4.4444,
                 "price_per_go_ariary": 4444.44,
@@ -841,7 +841,7 @@
         {
             "operator": "YAS",
             "category": "internet",
-            "subcategory": "Forfait internet",
+            "subcategory": null,
             "name": "Ye’low 2500",
             "price_ariary": 2500,
             "price_raw": "2500 Ar",
@@ -866,7 +866,7 @@
                 "Tape #322*69# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3453",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 1.0417,
                 "price_per_go_ariary": 1041.67,
@@ -902,7 +902,7 @@
                 "Tape #322*70# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3029",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 4.2857,
                 "price_per_go_ariary": 4285.71,
@@ -938,7 +938,7 @@
                 "Tape #322*71# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3025",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 4.1667,
                 "price_per_go_ariary": 4166.67,
@@ -974,7 +974,7 @@
                 "Tape #322*73# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3031",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 3.3333,
                 "price_per_go_ariary": 3333.33,
@@ -1010,7 +1010,7 @@
                 "Tape #322*80# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3033",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 6.0,
                 "price_per_go_ariary": 6000.0,
@@ -1046,7 +1046,7 @@
                 "Tape #322*8# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3034",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 5.5556,
                 "price_per_go_ariary": 5555.56,
@@ -1082,7 +1082,7 @@
                 "Tape #322*9# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3473",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 1.0,
                 "price_per_go_ariary": 1000.0,
@@ -1118,7 +1118,7 @@
                 "Tape #322*13# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3036",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 1.0,
                 "price_per_go_ariary": 1000.0,
@@ -1154,7 +1154,7 @@
                 "Tape #322*17# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3098",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 4.3103,
                 "price_per_go_ariary": 4310.34,
@@ -1190,7 +1190,7 @@
                 "Tape #322*19# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3099",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 3.0172,
                 "price_per_go_ariary": 3017.24,
@@ -1226,7 +1226,7 @@
                 "Tape #322*15# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3041",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 0.8,
                 "price_per_go_ariary": 800.0,
@@ -1265,7 +1265,7 @@
                 "Avec renouvellement automatique"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4123",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 20.0,
                 "price_per_go_ariary": 20000.0,
@@ -1304,7 +1304,7 @@
                 "Avec renouvellement automatique"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4124",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 25.0,
                 "price_per_go_ariary": 25000.0,
@@ -1343,7 +1343,7 @@
                 "Avec renouvellement automatique"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4126",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 20.0,
                 "price_per_go_ariary": 20000.0,
@@ -1382,7 +1382,7 @@
                 "Avec renouvellement automatique"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4128",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 25.0,
                 "price_per_go_ariary": 25000.0,
@@ -1418,7 +1418,7 @@
                 "Tape #322*52# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=1002",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": null,
                 "price_per_go_ariary": null,
@@ -1457,7 +1457,7 @@
                 "Avec renouvellement automatique"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4130",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 28.5714,
                 "price_per_go_ariary": 28571.43,
@@ -1497,7 +1497,7 @@
                 "Avec renouvellement automatique"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4131",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 30.0,
                 "price_per_go_ariary": 30000.0,
@@ -1537,7 +1537,7 @@
                 "Avec renouvellement automatique"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3146",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 1.5,
                 "price_per_go_ariary": 1500.0,
@@ -1577,7 +1577,7 @@
                 "Avec renouvellement automatique"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4133",
+            "detail_url": null,
             "calculated_metrics": {
                 "price_per_mb_ariary": 1.25,
                 "price_per_go_ariary": 1250.0,
@@ -1592,7 +1592,7 @@
             "name": "Akama Fun",
             "price_ariary": 6000,
             "price_raw": "6 000",
-            "internet_mb": 1400,
+            "internet_mb": null,
             "calls_minutes": null,
             "call_credit_ariary": null,
             "sms": {
@@ -1602,10 +1602,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 5,
-                "unit": "days"
+                "value": null,
+                "unit": null
             },
-            "activation_code": "222*9",
+            "activation_code": null,
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -1621,8 +1621,8 @@
                 "product_name": "Akama et Be Connect"
             },
             "calculated_metrics": {
-                "price_per_mb_ariary": 4.2857,
-                "price_per_go_ariary": 4285.71,
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
                 "sms_count_known": null,
                 "price_per_sms_known_ariary": null
             }
@@ -1644,10 +1644,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 30,
-                "unit": "days"
+                "value": null,
+                "unit": null
             },
-            "activation_code": "#123#",
+            "activation_code": null,
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -1686,10 +1686,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 30,
-                "unit": "days"
+                "value": null,
+                "unit": null
             },
-            "activation_code": "#123#",
+            "activation_code": null,
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -1728,10 +1728,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 30,
-                "unit": "days"
+                "value": null,
+                "unit": null
             },
-            "activation_code": "#123#",
+            "activation_code": null,
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -1770,10 +1770,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 30,
-                "unit": "days"
+                "value": null,
+                "unit": null
             },
-            "activation_code": "#123#",
+            "activation_code": null,
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -1812,10 +1812,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 30,
-                "unit": "days"
+                "value": null,
+                "unit": null
             },
-            "activation_code": "#123#",
+            "activation_code": null,
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -1854,10 +1854,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 30,
-                "unit": "days"
+                "value": null,
+                "unit": null
             },
-            "activation_code": "#123#",
+            "activation_code": null,
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -1896,10 +1896,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 7,
-                "unit": "days"
+                "value": null,
+                "unit": null
             },
-            "activation_code": "#123#",
+            "activation_code": null,
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -1938,10 +1938,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 7,
-                "unit": "days"
+                "value": null,
+                "unit": null
             },
-            "activation_code": "#123#",
+            "activation_code": null,
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -1980,10 +1980,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 7,
-                "unit": "days"
+                "value": null,
+                "unit": null
             },
-            "activation_code": "#123#",
+            "activation_code": null,
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -2022,10 +2022,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 7,
-                "unit": "days"
+                "value": null,
+                "unit": null
             },
-            "activation_code": "#123#",
+            "activation_code": null,
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -2064,8 +2064,8 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 7,
-                "unit": "days"
+                "value": null,
+                "unit": null
             },
             "activation_code": null,
             "activation_code_airtel_money": null,
@@ -2106,8 +2106,8 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 7,
-                "unit": "days"
+                "value": null,
+                "unit": null
             },
             "activation_code": null,
             "activation_code_airtel_money": null,
@@ -2148,8 +2148,8 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 3,
-                "unit": "days"
+                "value": null,
+                "unit": null
             },
             "activation_code": null,
             "activation_code_airtel_money": null,
@@ -2180,7 +2180,7 @@
             "name": "Akama Full",
             "price_ariary": 2000,
             "price_raw": "2 000",
-            "internet_mb": 1000,
+            "internet_mb": null,
             "calls_minutes": null,
             "call_credit_ariary": null,
             "sms": {
@@ -2190,8 +2190,8 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 24,
-                "unit": "hours"
+                "value": null,
+                "unit": null
             },
             "activation_code": null,
             "activation_code_airtel_money": null,
@@ -2209,8 +2209,8 @@
                 "product_name": "Akama et Be Connect"
             },
             "calculated_metrics": {
-                "price_per_mb_ariary": 2.0,
-                "price_per_go_ariary": 2000.0,
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
                 "sms_count_known": null,
                 "price_per_sms_known_ariary": null
             }
@@ -2232,8 +2232,8 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 1,
-                "unit": "days"
+                "value": null,
+                "unit": null
             },
             "activation_code": null,
             "activation_code_airtel_money": null,
@@ -2264,7 +2264,7 @@
             "name": "Akama Plus",
             "price_ariary": 1000,
             "price_raw": "1 000",
-            "internet_mb": 500,
+            "internet_mb": null,
             "calls_minutes": null,
             "call_credit_ariary": null,
             "sms": {
@@ -2274,8 +2274,8 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 24,
-                "unit": "hours"
+                "value": null,
+                "unit": null
             },
             "activation_code": null,
             "activation_code_airtel_money": null,
@@ -2293,8 +2293,8 @@
                 "product_name": "Akama et Be Connect"
             },
             "calculated_metrics": {
-                "price_per_mb_ariary": 2.0,
-                "price_per_go_ariary": 2000.0,
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
                 "sms_count_known": null,
                 "price_per_sms_known_ariary": null
             }
@@ -2306,7 +2306,7 @@
             "name": "Akama Up",
             "price_ariary": 500,
             "price_raw": "500",
-            "internet_mb": 130,
+            "internet_mb": null,
             "calls_minutes": null,
             "call_credit_ariary": null,
             "sms": {
@@ -2316,10 +2316,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 24,
-                "unit": "hours"
+                "value": null,
+                "unit": null
             },
-            "activation_code": "222*33",
+            "activation_code": null,
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -2335,8 +2335,8 @@
                 "product_name": "Akama et Be Connect"
             },
             "calculated_metrics": {
-                "price_per_mb_ariary": 3.8462,
-                "price_per_go_ariary": 3846.15,
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
                 "sms_count_known": null,
                 "price_per_sms_known_ariary": null
             }
@@ -2348,7 +2348,7 @@
             "name": "Akama Go+",
             "price_ariary": 250,
             "price_raw": "250",
-            "internet_mb": 50,
+            "internet_mb": null,
             "calls_minutes": null,
             "call_credit_ariary": null,
             "sms": {
@@ -2358,10 +2358,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 24,
-                "unit": "hours"
+                "value": null,
+                "unit": null
             },
-            "activation_code": "222*11",
+            "activation_code": null,
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -2377,8 +2377,8 @@
                 "product_name": "Akama et Be Connect"
             },
             "calculated_metrics": {
-                "price_per_mb_ariary": 5.0,
-                "price_per_go_ariary": 5000.0,
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
                 "sms_count_known": null,
                 "price_per_sms_known_ariary": null
             }
@@ -2390,7 +2390,7 @@
             "name": "Akama Go",
             "price_ariary": 100,
             "price_raw": "100",
-            "internet_mb": 20,
+            "internet_mb": null,
             "calls_minutes": null,
             "call_credit_ariary": null,
             "sms": {
@@ -2400,10 +2400,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 24,
-                "unit": "hours"
+                "value": null,
+                "unit": null
             },
-            "activation_code": "222*1",
+            "activation_code": null,
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -2419,8 +2419,8 @@
                 "product_name": "Akama et Be Connect"
             },
             "calculated_metrics": {
-                "price_per_mb_ariary": 5.0,
-                "price_per_go_ariary": 5000.0,
+                "price_per_mb_ariary": null,
+                "price_per_go_ariary": null,
                 "sms_count_known": null,
                 "price_per_sms_known_ariary": null
             }
@@ -2442,8 +2442,8 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 7,
-                "unit": "days"
+                "value": null,
+                "unit": null
             },
             "activation_code": null,
             "activation_code_airtel_money": null,
@@ -2484,10 +2484,10 @@
                 "unspecified": 1000
             },
             "validity": {
-                "value": 30,
-                "unit": "days"
+                "value": null,
+                "unit": null
             },
-            "activation_code": "109*3*30000",
+            "activation_code": null,
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -2527,10 +2527,10 @@
                 "unspecified": 250
             },
             "validity": {
-                "value": 7,
-                "unit": "days"
+                "value": null,
+                "unit": null
             },
-            "activation_code": "109*3*5000",
+            "activation_code": null,
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -2570,10 +2570,10 @@
                 "unspecified": 50
             },
             "validity": {
-                "value": 24,
-                "unit": "hours"
+                "value": null,
+                "unit": null
             },
-            "activation_code": "109*3*1000",
+            "activation_code": null,
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -2613,10 +2613,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 30,
-                "unit": "days"
+                "value": null,
+                "unit": null
             },
-            "activation_code": "109*1*30000",
+            "activation_code": null,
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -2656,10 +2656,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 7,
-                "unit": "days"
+                "value": null,
+                "unit": null
             },
-            "activation_code": "109*1*5000",
+            "activation_code": null,
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
@@ -2699,10 +2699,10 @@
                 "unspecified": null
             },
             "validity": {
-                "value": 24,
-                "unit": "hours"
+                "value": null,
+                "unit": null
             },
-            "activation_code": "109*1*1000",
+            "activation_code": null,
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [

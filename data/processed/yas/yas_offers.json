@@ -1,7 +1,7 @@
 {
     "operator": "YAS",
     "country": "Madagascar",
-    "collected_at": "2026-12-04T06:06:33.517366+00:00",
+    "collected_at": "2026-12-14T08:18:01.249162+00:00",
     "total_offers": 27,
     "categories": [
         "appels",
@@ -13,7 +13,7 @@
         {
             "operator": "YAS",
             "category": "internet",
-            "subcategory": "Forfait internet",
+            "subcategory": null,
             "name": "Ye’low 100",
             "price_ariary": 100,
             "price_raw": "100 Ar",
@@ -38,12 +38,12 @@
                 "Tape #322*67# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4020"
+            "detail_url": null
         },
         {
             "operator": "YAS",
             "category": "internet",
-            "subcategory": "Forfait internet",
+            "subcategory": null,
             "name": "Ye’low 200",
             "price_ariary": 200,
             "price_raw": "200 Ar",
@@ -68,12 +68,12 @@
                 "Tape #322*63# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4022"
+            "detail_url": null
         },
         {
             "operator": "YAS",
             "category": "sms",
-            "subcategory": "Forfait internet",
+            "subcategory": null,
             "name": "Ye’low SMS",
             "price_ariary": 200,
             "price_raw": "200 Ar",
@@ -100,12 +100,12 @@
                 "Limité à 1 souscription/jour"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=2092"
+            "detail_url": null
         },
         {
             "operator": "YAS",
             "category": "internet",
-            "subcategory": "Forfait internet",
+            "subcategory": null,
             "name": "Ye’low 1000",
             "price_ariary": 1000,
             "price_raw": "1000 Ar",
@@ -130,12 +130,12 @@
                 "Tape #322*66# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4001"
+            "detail_url": null
         },
         {
             "operator": "YAS",
             "category": "internet",
-            "subcategory": "Forfait internet",
+            "subcategory": null,
             "name": "Ye’low 500",
             "price_ariary": 500,
             "price_raw": "500 Ar",
@@ -160,12 +160,12 @@
                 "Tape #322*65# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3137"
+            "detail_url": null
         },
         {
             "operator": "YAS",
             "category": "internet",
-            "subcategory": "Forfait internet",
+            "subcategory": null,
             "name": "Ye’low One",
             "price_ariary": 1000,
             "price_raw": "1000 Ar",
@@ -185,17 +185,17 @@
             "activation_code_airtel_money": null,
             "balance_code": null,
             "benefits": [
-                "1 Go pour surfer sur le réseau N°1 à Madagascar.",
+                "1 Go pour surfer sur le réseau N°1 à Madagascar",
                 "Valide 24H",
                 "Tape #322*64# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3216"
+            "detail_url": null
         },
         {
             "operator": "YAS",
             "category": "internet",
-            "subcategory": "Forfait internet",
+            "subcategory": null,
             "name": "Ye’low 2000",
             "price_ariary": 2000,
             "price_raw": "2000 Ar",
@@ -220,12 +220,12 @@
                 "Tape #322*68# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3197"
+            "detail_url": null
         },
         {
             "operator": "YAS",
             "category": "internet",
-            "subcategory": "Forfait internet",
+            "subcategory": null,
             "name": "Ye’low 2500",
             "price_ariary": 2500,
             "price_raw": "2500 Ar",
@@ -250,7 +250,7 @@
                 "Tape #322*69# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3453"
+            "detail_url": null
         },
         {
             "operator": "YAS",
@@ -280,7 +280,7 @@
                 "Tape #322*70# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3029"
+            "detail_url": null
         },
         {
             "operator": "YAS",
@@ -310,7 +310,7 @@
                 "Tape #322*71# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3025"
+            "detail_url": null
         },
         {
             "operator": "YAS",
@@ -340,7 +340,7 @@
                 "Tape #322*73# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3031"
+            "detail_url": null
         },
         {
             "operator": "YAS",
@@ -370,7 +370,7 @@
                 "Tape #322*80# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3033"
+            "detail_url": null
         },
         {
             "operator": "YAS",
@@ -400,7 +400,7 @@
                 "Tape #322*8# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3034"
+            "detail_url": null
         },
         {
             "operator": "YAS",
@@ -430,7 +430,7 @@
                 "Tape #322*9# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3473"
+            "detail_url": null
         },
         {
             "operator": "YAS",
@@ -460,7 +460,7 @@
                 "Tape #322*13# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3036"
+            "detail_url": null
         },
         {
             "operator": "YAS",
@@ -490,7 +490,7 @@
                 "Tape #322*17# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3098"
+            "detail_url": null
         },
         {
             "operator": "YAS",
@@ -520,7 +520,7 @@
                 "Tape #322*19# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3099"
+            "detail_url": null
         },
         {
             "operator": "YAS",
@@ -550,7 +550,7 @@
                 "Tape #322*15# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/internet/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3041"
+            "detail_url": null
         },
         {
             "operator": "YAS",
@@ -583,7 +583,7 @@
                 "Avec renouvellement automatique"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4123"
+            "detail_url": null
         },
         {
             "operator": "YAS",
@@ -616,7 +616,7 @@
                 "Avec renouvellement automatique"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4124"
+            "detail_url": null
         },
         {
             "operator": "YAS",
@@ -649,7 +649,7 @@
                 "Avec renouvellement automatique"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4126"
+            "detail_url": null
         },
         {
             "operator": "YAS",
@@ -682,7 +682,7 @@
                 "Avec renouvellement automatique"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4128"
+            "detail_url": null
         },
         {
             "operator": "YAS",
@@ -712,7 +712,7 @@
                 "Tape #322*52# pour activer"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=1002"
+            "detail_url": null
         },
         {
             "operator": "YAS",
@@ -745,7 +745,7 @@
                 "Avec renouvellement automatique"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4130"
+            "detail_url": null
         },
         {
             "operator": "YAS",
@@ -779,7 +779,7 @@
                 "Avec renouvellement automatique"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4131"
+            "detail_url": null
         },
         {
             "operator": "YAS",
@@ -813,7 +813,7 @@
                 "Avec renouvellement automatique"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=3146"
+            "detail_url": null
         },
         {
             "operator": "YAS",
@@ -847,7 +847,7 @@
                 "Avec renouvellement automatique"
             ],
             "source_url": "https://www.yas.mg/particulier/forfaits-mobiles/forfait-mixte/",
-            "detail_url": "https://services.yas.mg/app/home/achat-offre?offer_id=4133"
+            "detail_url": null
         }
     ]
 }

@@ -1,0 +1,9 @@
+{
+    "operator": "ORANGE",
+    "source_name": "Traitement des offres Orange",
+    "status": "success",
+    "offers_found": 27,
+    "collected_at": "2026-12-14T08:18:38.659328+00:00",
+    "error_message": null,
+    "empty_result_confirmed": false
+}

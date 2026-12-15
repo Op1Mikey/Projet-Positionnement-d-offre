@@ -1,0 +1,25 @@
+{
+    "operator": "YAS",
+    "collected_at": "2026-12-14T08:15:35.933532+00:00",
+    "status": "success",
+    "collections": [
+        {
+            "operator": "YAS",
+            "source_name": "Site officiel YAS - internet",
+            "status": "success",
+            "offers_found": 18,
+            "collected_at": "2026-12-14T08:15:33.971823+00:00",
+            "error_message": null,
+            "empty_result_confirmed": false
+        },
+        {
+            "operator": "YAS",
+            "source_name": "Site officiel YAS - mixte",
+            "status": "success",
+            "offers_found": 9,
+            "collected_at": "2026-12-14T08:15:35.933175+00:00",
+            "error_message": null,
+            "empty_result_confirmed": false
+        }
+    ]
+}

@@ -19,6 +19,7 @@ from app.database.models import (
     Offer,
     OfferVersion,
     OfferRight,
+    OfferSourceTracking,
 )
 
 
@@ -31,6 +32,31 @@ JSON_FILE = PROJECT_ROOT / "data" / "processed" / "all_offers.json"
 
 OPERATORS = {"AIRTEL", "YAS", "ORANGE"}
 
+# ============================================================
+# FICHIERS DE STATUTS
+# ============================================================
+
+COLLECTION_STATUS_FILES = {
+    operator: (
+        PROJECT_ROOT
+        / "data"
+        / "processed"
+        / operator.lower()
+        / "collection_status.json"
+    )
+    for operator in OPERATORS
+}
+
+PROCESSING_STATUS_FILES = {
+    operator: (
+        PROJECT_ROOT
+        / "data"
+        / "processed"
+        / operator.lower()
+        / "processing_status.json"
+    )
+    for operator in OPERATORS
+}
 
 # ============================================================
 # FONCTIONS UTILITAIRES
@@ -52,6 +78,151 @@ def load_offers():
 
     return offers
 
+def validate_pipeline_statuses(offers):
+    """Vérifie les collectes et traitements avant tout import."""
+
+    print("\n========== VÉRIFICATION DES STATUTS ==========\n")
+
+    offer_counts = defaultdict(int)
+
+    for offer in offers:
+        offer_counts[offer["operator"]] += 1
+
+    for operator in OPERATORS:
+
+        collection_file = COLLECTION_STATUS_FILES[operator]
+        processing_file = PROCESSING_STATUS_FILES[operator]
+
+        # Vérification de l'existence des fichiers
+        for file_path in (collection_file, processing_file):
+            if not file_path.exists():
+                raise FileNotFoundError(
+                    f"Fichier de statut introuvable : {file_path}"
+                )
+
+        # Lecture des statuts
+        with collection_file.open("r", encoding="utf-8") as file:
+            collection_data = json.load(file)
+
+        with processing_file.open("r", encoding="utf-8") as file:
+            processing_data = json.load(file)
+
+        # Vérification de la structure
+        if not isinstance(collection_data, dict):
+            raise ValueError(
+                f"Statut de collecte invalide pour {operator}."
+            )
+
+        if not isinstance(processing_data, dict):
+            raise ValueError(
+                f"Statut de traitement invalide pour {operator}."
+            )
+
+        # Vérification des opérateurs
+        if collection_data.get("operator") != operator:
+            raise ValueError(
+                f"Opérateur incorrect dans la collecte {operator}."
+            )
+
+        if processing_data.get("operator") != operator:
+            raise ValueError(
+                f"Opérateur incorrect dans le traitement {operator}."
+            )
+
+        # Vérification du statut global de collecte
+        if collection_data.get("status") != "success":
+            raise ValueError(
+                f"Collecte {operator} non réussie : "
+                f"{collection_data.get('status')}"
+            )
+
+        # Calcul du nombre d'offres collectées
+        if operator == "YAS":
+
+            collections = collection_data.get("collections")
+
+            if not isinstance(collections, list) or not collections:
+                raise ValueError(
+                    "Les détails des collectes YAS sont absents."
+                )
+
+            collection_count = 0
+
+            for collection in collections:
+
+                if not isinstance(collection, dict):
+                    raise ValueError(
+                        "Une entrée de collecte YAS est invalide."
+                    )
+
+                if collection.get("status") != "success":
+                    raise ValueError(
+                        "Une collecte YAS n'est pas réussie : "
+                        f"{collection.get('source_name')}"
+                    )
+
+                collection_count += collection.get("offers_found", 0)
+
+        else:
+            collection_count = collection_data.get("offers_found")
+
+        # Vérification du statut de traitement
+        if processing_data.get("status") != "success":
+            raise ValueError(
+                f"Traitement {operator} non réussi : "
+                f"{processing_data.get('status')}"
+            )
+
+        processing_count = processing_data.get("offers_found")
+
+        # Vérification des nombres d'offres
+        if not isinstance(collection_count, int) or collection_count < 0:
+            raise ValueError(
+                f"Nombre d'offres collectées invalide pour {operator}."
+            )
+
+        if not isinstance(processing_count, int) or processing_count < 0:
+            raise ValueError(
+                f"Nombre d'offres traitées invalide pour {operator}."
+            )
+
+        if collection_count != processing_count:
+            raise ValueError(
+                f"Écart entre collecte et traitement pour {operator} : "
+                f"{collection_count} collectées, "
+                f"{processing_count} traitées."
+            )
+
+        # Vérification de la fraîcheur des données
+        collection_date = datetime.fromisoformat(
+            collection_data["collected_at"]
+        )
+
+        processing_date = datetime.fromisoformat(
+            processing_data["collected_at"]
+        )
+
+        if processing_date < collection_date:
+            raise ValueError(
+                f"Le traitement {operator} est antérieur à sa collecte."
+            )
+
+        # Vérification avec le fichier consolidé
+        consolidated_count = offer_counts[operator]
+
+        if consolidated_count != processing_count:
+            raise ValueError(
+                f"Écart dans le fichier consolidé pour {operator} : "
+                f"{consolidated_count} offres au lieu de "
+                f"{processing_count}."
+            )
+
+        print(
+            f"{operator} : collecte et traitement validés "
+            f"({processing_count} offres)"
+        )
+
+    print("\nTous les statuts sont valides.")
 
 def generate_hash(data):
     """Génère une empreinte SHA-256 du JSON."""
@@ -84,60 +255,99 @@ def extract_external_id(offer_data, operator):
     return None
 
 def find_existing_offer(session, offer_data, operator):
-    """Recherche une offre existante dans la base."""
+    """Recherche une offre existante par identifiant officiel ou nom exact."""
 
     external_id = extract_external_id(offer_data, operator)
+    name = offer_data.get("name")
 
-    # Priorité à l'identifiant officiel
+    if not name:
+        return None
+
+    # 1. Recherche prioritaire par identifiant officiel
     if external_id:
         statement = (
             select(Offer)
-            .where(
-                Offer.operator == operator,
-                Offer.external_id == external_id
-            )
             .options(
                 selectinload(Offer.versions)
                 .selectinload(OfferVersion.rights),
                 selectinload(Offer.versions)
                 .selectinload(OfferVersion.observation)
             )
+            .where(
+                Offer.operator == operator,
+                Offer.external_id == external_id
+            )
         )
 
-        existing_offer = session.scalar(statement)
+        return session.scalar(statement)
 
-        if existing_offer:
-            return existing_offer
+    # 2. Normalisation des noms pour comparaison
+    def normalize_name(value):
+        normalized = unicodedata.normalize("NFKD", value)
+        normalized = normalized.encode("ascii", "ignore").decode("ascii")
+        normalized = normalized.lower()
+        normalized = normalized.replace("+", " plus ")
+        normalized = re.sub(r"[^a-z0-9]+", " ", normalized)
 
-    # Pour Airtel et les offres sans identifiant officiel :
-    # recherche à partir de la clé construite depuis le nom.
-    name = offer_data.get("name")
+        return normalized.strip()
 
-    if not name:
-        return None
+    target_name = normalize_name(name)
 
-    temporary_keys = defaultdict(set)
-    offer_key = generate_offer_key(
-        name,
-        operator,
-        temporary_keys
-    )
-
+    # 3. Chargement des offres du même opérateur
     statement = (
         select(Offer)
-        .where(
-            Offer.operator == operator,
-            Offer.offer_key == offer_key
-        )
         .options(
             selectinload(Offer.versions)
             .selectinload(OfferVersion.rights),
             selectinload(Offer.versions)
             .selectinload(OfferVersion.observation)
         )
+        .where(Offer.operator == operator)
     )
 
-    return session.scalar(statement)
+    existing_offers = session.scalars(statement).unique().all()
+
+    matching_offers = []
+
+    for offer in existing_offers:
+
+        if not offer.versions:
+            continue
+
+        latest_version = max(
+            offer.versions,
+            key=lambda version: version.version_number
+        )
+
+        existing_name = latest_version.offer_name
+
+        if not existing_name:
+            continue
+
+        if normalize_name(existing_name) == target_name:
+            matching_offers.append(offer)
+
+    # 4. Aucune correspondance
+    if not matching_offers:
+        return None
+
+    # 5. Priorité aux offres possédant un identifiant officiel
+    official_matches = [
+        offer
+        for offer in matching_offers
+        if offer.external_id
+    ]
+
+    if len(official_matches) == 1:
+        return official_matches[0]
+
+    # 6. Une seule correspondance sans ambiguïté
+    if len(matching_offers) == 1:
+        return matching_offers[0]
+
+    # 7. Plusieurs correspondances officielles : ne pas choisir arbitrairement
+    return None
+
 
 def create_offer_version(session, offer, observation, offer_data):
     """Crée une nouvelle version commerciale d'une offre."""
@@ -183,6 +393,10 @@ def create_offer_version(session, offer, observation, offer_data):
         activation_code=offer_data.get("activation_code")
     )
 
+    # Synchroniser la relation ORM uniquement pour un véritable objet Offer
+    if isinstance(offer, Offer):
+        offer.versions.append(version)
+
     session.add(version)
     session.flush()
 
@@ -213,7 +427,35 @@ def update_offer_metadata(offer, offer_data):
         if isinstance(orange_details, dict):
             offer.is_active = orange_details.get("is_active", True)
 
-def generate_offer_key(name, operator, used_keys):
+def update_offer_source_tracking(session, offer, source, collection_run):
+    """Met à jour la présence d'une offre dans une source."""
+
+    tracking = session.scalar(
+        select(OfferSourceTracking).where(
+            OfferSourceTracking.offer_id == offer.id,
+            OfferSourceTracking.source_id == source.id
+        )
+    )
+
+    now = datetime.now(timezone.utc)
+
+    if tracking is None:
+        tracking = OfferSourceTracking(
+            offer_id=offer.id,
+            source_id=source.id,
+            last_seen_at=now,
+            consecutive_absences=0,
+            last_checked_run_id=collection_run.id
+        )
+        session.add(tracking)
+    else:
+        tracking.last_seen_at = now
+        tracking.consecutive_absences = 0
+        tracking.withdrawal_candidate_at = None
+        tracking.last_checked_run_id = collection_run.id
+
+
+def generate_offer_key(name, operator, used_keys, external_id=None):
     """Génère une clé stable et unique pour chaque offre."""
 
     normalized = unicodedata.normalize("NFKD", name)
@@ -221,18 +463,45 @@ def generate_offer_key(name, operator, used_keys):
     slug = re.sub(r"[^a-zA-Z0-9]+", "-", normalized.lower())
     slug = slug.strip("-") or "offre"
 
-    key = slug[:130]
     operator_keys = used_keys[operator]
 
+    # Première tentative : clé basée sur le nom
+    key = slug[:130]
+
     if key in operator_keys:
-        suffix = hashlib.sha256(name.encode("utf-8")).hexdigest()[:8]
+
+        # Deuxième tentative : suffixe basé sur l'identifiant externe
+        identity = str(external_id or name)
+
+        suffix = hashlib.sha256(
+            identity.encode("utf-8")
+        ).hexdigest()[:8]
+
         key = f"{slug[:120]}-{suffix}"
 
     if key in operator_keys:
-        raise ValueError(f"Impossible de générer une clé unique pour : {name}")
+
+        # Troisième tentative : suffixe basé sur le nom et l'identifiant
+        identity = f"{operator}:{name}:{external_id or ''}"
+
+        suffix = hashlib.sha256(
+            identity.encode("utf-8")
+        ).hexdigest()[:12]
+
+        key = f"{slug[:115]}-{suffix}"
+
+    # Dernière sécurité : compteur en cas de collision persistante
+    base_key = key
+    counter = 2
+
+    while key in operator_keys:
+        key = f"{base_key[:125]}-{counter}"
+        counter += 1
 
     operator_keys.add(key)
+
     return key
+
 
 
 def is_numeric(value):
@@ -492,6 +761,9 @@ def import_offers():
     offers = load_offers()
     print(f"Offres trouvées dans le JSON : {len(offers)}")
 
+    # Vérifier les collectes et traitements avant l'import
+    validate_pipeline_statuses(offers)
+
     for offer_data in offers:
         if offer_data.get("operator") not in OPERATORS:
             raise ValueError(
@@ -599,18 +871,20 @@ def import_offers():
                         operator
                     )
 
+
                     if offer is None:
 
                         # Création d'une nouvelle offre
+                        external_id = extract_external_id(offer_data, operator)
+
                         offer = Offer(
                             operator=operator,
-                            external_id=extract_external_id(
-                                offer_data, operator
-                            ),
+                            external_id=external_id,
                             offer_key=generate_offer_key(
                                 name,
                                 operator,
-                                used_keys
+                                used_keys,
+                                external_id=external_id
                             ),
                             category=offer_data.get("category"),
                             family={
@@ -678,6 +952,52 @@ def import_offers():
                         else:
                             total_unchanged += 1
                             print(f"  = Inchangée : {name}")
+
+                    # Mise à jour du suivi de présence pour chaque offre
+                    update_offer_source_tracking(
+                        session,
+                        offer,
+                        source,
+                        collection_run
+                    )
+
+                # Détection des offres absentes de cette source
+                # Uniquement après une collecte validée
+                if collection_run.status == "success":
+
+                    absent_trackings = session.scalars(
+                        select(OfferSourceTracking)
+                        .join(
+                            Offer,
+                            Offer.id == OfferSourceTracking.offer_id
+                        )
+                        .where(
+                            OfferSourceTracking.source_id == source.id,
+                            OfferSourceTracking.last_checked_run_id.is_distinct_from(
+                                collection_run.id
+                            ),
+                            Offer.is_active.is_(True)
+                        )
+                    ).all()
+
+                    for tracking in absent_trackings:
+
+                        tracking.consecutive_absences += 1
+                        tracking.last_checked_run_id = collection_run.id
+
+                        if (
+                            tracking.consecutive_absences >= 2
+                            and tracking.withdrawal_candidate_at is None
+                            and tracking.withdrawal_confirmed_at is None
+                        ):
+                            tracking.withdrawal_candidate_at = now
+
+                            print(
+                                "  ! Retrait potentiel détecté pour l'offre "
+                                f"ID {tracking.offer_id}"
+                            )
+
+
 
     print("\n========== RÉCAPITULATIF ==========")
     print(f"Observations enregistrées : {total_observations}")
