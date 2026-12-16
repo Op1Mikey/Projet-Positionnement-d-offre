@@ -546,10 +546,14 @@ def generate_offer_key(name, operator, used_keys, external_id=None):
 def is_numeric(value):
     """Vérifie qu'une valeur est un nombre exploitable."""
 
-    return (
-        isinstance(value, (int, float))
-        and not isinstance(value, bool)
-    )
+    if isinstance(value, bool) or value is None:
+        return False
+
+    try:
+        number = Decimal(str(value))
+        return number.is_finite()
+    except (InvalidOperation, ValueError, TypeError):
+        return False
 
 
 def get_source_info(offer):
