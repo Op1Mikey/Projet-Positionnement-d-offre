@@ -9,6 +9,7 @@ from app.database.connection import engine
 from app.database.models import (
     Offer,
     OfferVersion,
+    OfferRight,
     Source,
     Observation,
     OfferSourceTracking,
@@ -59,6 +60,7 @@ def get_versions(connection, offer_name):
 
     statement = (
         select(
+            OfferVersion.id,
             OfferVersion.version_number,
             OfferVersion.price,
             OfferVersion.validity_value,
@@ -253,6 +255,58 @@ def test_commercial_change_creates_new_version(
     elif field == "channel":
         assert versions[1].channel == "Application"
 
+def test_commercial_change_preserves_previous_version_rights(
+    sync_environment, monkeypatch
+):
+    """Une modification des droits conserve ceux de l'ancienne version."""
+
+    first_offer = deepcopy(TEST_OFFER)
+    first_offer["sms"] = {"same_network": 20}
+    first_offer["calls_minutes"] = 30
+
+    modified_offer = deepcopy(first_offer)
+    modified_offer["internet_mb"] = 2048
+    modified_offer["sms"] = {"same_network": 50}
+    modified_offer["calls_minutes"] = 60
+
+    run_sync(monkeypatch, [first_offer])
+    run_sync(monkeypatch, [modified_offer])
+
+    versions = get_versions(sync_environment, TEST_OFFER["name"])
+
+    assert len(versions) == 2
+
+    rights_statement = (
+        select(
+            OfferRight.offer_version_id,
+            OfferRight.right_type,
+            OfferRight.quantity,
+            OfferRight.unit,
+            OfferRight.description,
+        )
+        .where(
+            OfferRight.offer_version_id.in_(
+                [version.id for version in versions]
+            )
+        )
+        .order_by(OfferRight.offer_version_id, OfferRight.right_type)
+    )
+
+    rights = sync_environment.execute(rights_statement).all()
+
+    assert len(rights) == 8
+
+    old_rights = [
+        right for right in rights
+        if right.offer_version_id == versions[0].id
+    ]
+    new_rights = [
+        right for right in rights
+        if right.offer_version_id == versions[1].id
+    ]
+
+    assert len(old_rights) == 4
+    assert len(new_rights) == 4
 
 def test_same_name_with_different_official_ids_creates_distinct_offers(
     sync_environment, monkeypatch
