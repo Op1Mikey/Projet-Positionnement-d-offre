@@ -3,9 +3,16 @@ from copy import deepcopy
 import pytest
 from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session as SQLAlchemySession
+from decimal import Decimal
 
 import app.database.import_offers as sync_module
+from app.database.import_offers import generate_hash
 from app.database.connection import engine
+from app.database.import_offers import (
+    extract_external_id,
+    find_existing_offer,
+    generate_hash,
+)
 from app.database.models import (
     Offer,
     OfferVersion,
@@ -14,6 +21,8 @@ from app.database.models import (
     Observation,
     OfferSourceTracking,
 )
+from types import SimpleNamespace
+from unittest.mock import Mock
 
 
 TEST_OFFER = {
@@ -551,3 +560,673 @@ def test_confirmed_withdrawal_is_preserved_on_reappearance(
 
     assert tracking.consecutive_absences == 0
     assert tracking.withdrawal_confirmed_at is not None
+
+def test_generate_hash_is_stable():
+    """La génération du hash doit être stable malgré l'ordre des clés."""
+
+    first_data = {
+        "operator": "YAS",
+        "name": "First Premium",
+        "price": 500,
+    }
+
+    second_data = {
+        "price": 500,
+        "name": "First Premium",
+        "operator": "YAS",
+    }
+
+    assert generate_hash(first_data) == generate_hash(second_data)
+
+@pytest.mark.parametrize(
+    "offer_data, operator, expected",
+    [
+        (
+            {"detail_url": "https://yas.mg/offer?offer_id=4130"},
+            "YAS",
+            "4130",
+        ),
+        (
+            {"detail_url": "https://yas.mg/offer"},
+            "YAS",
+            None,
+        ),
+        (
+            {"orange_details": {"id": 123}},
+            "ORANGE",
+            "123",
+        ),
+        (
+            {"orange_details": {"id": None}},
+            "ORANGE",
+            None,
+        ),
+        (
+            {"orange_details": "invalid"},
+            "ORANGE",
+            None,
+        ),
+        (
+            {"detail_url": "https://airtel.mg/offer?id=123"},
+            "AIRTEL",
+            None,
+        ),
+    ],
+)
+def test_extract_external_id(offer_data, operator, expected):
+    """Vérifie l'extraction des identifiants officiels par opérateur."""
+
+    assert extract_external_id(offer_data, operator) == expected
+
+def test_find_existing_offer_returns_none_without_name():
+    """Une offre sans nom ne peut pas être recherchée."""
+
+    session = Mock()
+
+    result = find_existing_offer(
+        session,
+        {"price_ariary": 500},
+        "YAS",
+    )
+
+    assert result is None
+    session.scalar.assert_not_called()
+    session.scalars.assert_not_called()
+
+
+def test_find_existing_offer_matches_normalized_name():
+    """La recherche ignore les accents, la casse et les différences de format."""
+
+    existing_offer = SimpleNamespace(
+        external_id=None,
+        versions=[
+            SimpleNamespace(
+                version_number=1,
+                offer_name="Forfait ÉTÉ + 500",
+            )
+        ],
+    )
+
+    session = Mock()
+    session.scalars.return_value.unique.return_value.all.return_value = [
+        existing_offer
+    ]
+
+    result = find_existing_offer(
+        session,
+        {"name": "forfait ete plus 500"},
+        "YAS",
+    )
+
+    assert result is existing_offer
+    session.scalars.assert_called_once()
+
+def test_find_existing_offer_prefers_unique_official_match():
+    """Une correspondance officielle unique doit être privilégiée."""
+
+    official_offer = SimpleNamespace(
+        external_id="4130",
+        versions=[
+            SimpleNamespace(
+                version_number=1,
+                offer_name="First Premium",
+            )
+        ],
+    )
+
+    unofficial_offer = SimpleNamespace(
+        external_id=None,
+        versions=[
+            SimpleNamespace(
+                version_number=1,
+                offer_name="First Premium",
+            )
+        ],
+    )
+
+    session = Mock()
+    session.scalars.return_value.unique.return_value.all.return_value = [
+        unofficial_offer,
+        official_offer,
+    ]
+
+    result = find_existing_offer(
+        session,
+        {"name": "First Premium"},
+        "YAS",
+    )
+
+    assert result is official_offer
+
+
+def test_find_existing_offer_returns_none_for_multiple_unofficial_matches():
+    """Plusieurs correspondances sans identifiant officiel sont ambiguës."""
+
+    first_offer = SimpleNamespace(
+        external_id=None,
+        versions=[
+            SimpleNamespace(
+                version_number=1,
+                offer_name="First Premium",
+            )
+        ],
+    )
+
+    second_offer = SimpleNamespace(
+        external_id=None,
+        versions=[
+            SimpleNamespace(
+                version_number=1,
+                offer_name="First Premium",
+            )
+        ],
+    )
+
+    session = Mock()
+    session.scalars.return_value.unique.return_value.all.return_value = [
+        first_offer,
+        second_offer,
+    ]
+
+    result = find_existing_offer(
+        session,
+        {"name": "First Premium"},
+        "YAS",
+    )
+
+    assert result is None
+
+
+def test_find_existing_offer_returns_none_for_multiple_official_matches():
+    """Plusieurs correspondances officielles ne doivent pas être choisies arbitrairement."""
+
+    first_offer = SimpleNamespace(
+        external_id="4130",
+        versions=[
+            SimpleNamespace(
+                version_number=1,
+                offer_name="First Premium",
+            )
+        ],
+    )
+
+    second_offer = SimpleNamespace(
+        external_id="4131",
+        versions=[
+            SimpleNamespace(
+                version_number=1,
+                offer_name="First Premium",
+            )
+        ],
+    )
+
+    session = Mock()
+    session.scalars.return_value.unique.return_value.all.return_value = [
+        first_offer,
+        second_offer,
+    ]
+
+    result = find_existing_offer(
+        session,
+        {"name": "First Premium"},
+        "YAS",
+    )
+
+    assert result is None
+
+def test_find_existing_offer_ignores_offer_without_versions():
+    """Une offre sans version ne doit pas être considérée comme correspondante."""
+
+    existing_offer = SimpleNamespace(
+        external_id=None,
+        versions=[],
+    )
+
+    session = Mock()
+    session.scalars.return_value.unique.return_value.all.return_value = [
+        existing_offer
+    ]
+
+    result = find_existing_offer(
+        session,
+        {"name": "First Premium"},
+        "YAS",
+    )
+
+    assert result is None
+
+
+def test_find_existing_offer_ignores_version_without_name():
+    """Une version sans nom ne doit pas être considérée comme correspondante."""
+
+    existing_offer = SimpleNamespace(
+        external_id=None,
+        versions=[
+            SimpleNamespace(
+                version_number=1,
+                offer_name=None,
+            )
+        ],
+    )
+
+    session = Mock()
+    session.scalars.return_value.unique.return_value.all.return_value = [
+        existing_offer
+    ]
+
+    result = find_existing_offer(
+        session,
+        {"name": "First Premium"},
+        "YAS",
+    )
+
+    assert result is None
+
+
+def test_find_existing_offer_searches_by_external_id():
+    """La recherche utilise prioritairement l'identifiant officiel."""
+
+    existing_offer = SimpleNamespace(id=42)
+
+    session = Mock()
+    session.scalar.return_value = existing_offer
+
+    result = find_existing_offer(
+        session,
+        {
+            "name": "First Premium",
+            "detail_url": "https://yas.mg/offer?offer_id=4130",
+        },
+        "YAS",
+    )
+
+    assert result is existing_offer
+    session.scalar.assert_called_once()
+    session.scalars.assert_not_called()
+
+
+def test_find_existing_offer_returns_none_without_match():
+    """Aucune correspondance ne doit retourner None."""
+
+    session = Mock()
+    session.scalars.return_value.unique.return_value.all.return_value = []
+
+    result = find_existing_offer(
+        session,
+        {"name": "Offre inexistante"},
+        "YAS",
+    )
+
+    assert result is None
+
+
+def test_find_existing_offer_returns_single_unofficial_match():
+    """Une seule correspondance sans identifiant officiel est retenue."""
+
+    existing_offer = SimpleNamespace(
+        external_id=None,
+        versions=[
+            SimpleNamespace(
+                version_number=1,
+                offer_name="First Premium",
+            )
+        ],
+    )
+
+    session = Mock()
+    session.scalars.return_value.unique.return_value.all.return_value = [
+        existing_offer
+    ]
+
+    result = find_existing_offer(
+        session,
+        {"name": "First Premium"},
+        "YAS",
+    )
+
+    assert result is existing_offer
+
+
+def test_find_existing_offer_uses_latest_version_name():
+    """La recherche utilise le nom de la version la plus récente."""
+
+    existing_offer = SimpleNamespace(
+        external_id=None,
+        versions=[
+            SimpleNamespace(
+                version_number=1,
+                offer_name="Ancien Forfait",
+            ),
+            SimpleNamespace(
+                version_number=2,
+                offer_name="Nouveau Forfait",
+            ),
+        ],
+    )
+
+    session = Mock()
+    session.scalars.return_value.unique.return_value.all.return_value = [
+        existing_offer
+    ]
+
+    result = find_existing_offer(
+        session,
+        {"name": "Nouveau Forfait"},
+        "YAS",
+    )
+
+    assert result is existing_offer
+
+@pytest.mark.parametrize(
+    "invalid_validity",
+    ["invalid", None, [], {}],
+)
+def test_create_offer_version_rejects_invalid_validity(
+    invalid_validity,
+):
+    """Une validité non numérique doit être enregistrée comme None."""
+
+    offer = SimpleNamespace(
+        id=1,
+        versions=[],
+    )
+    observation = SimpleNamespace(id=1)
+
+    session = Mock()
+
+    offer_data = {
+        "name": "TEST Validité",
+        "validity": {
+            "value": invalid_validity,
+            "unit": "days",
+        },
+    }
+
+    version = sync_module.create_offer_version(
+        session,
+        offer,
+        observation,
+        offer_data,
+    )
+
+    assert version.validity_value is None
+    assert version.validity_unit == "days"
+    session.add.assert_called_once_with(version)
+    session.flush.assert_called_once()
+
+
+def test_create_offer_version_converts_string_benefits():
+    """Une chaîne d'avantages doit être convertie en description."""
+
+    offer = SimpleNamespace(
+        id=1,
+        versions=[],
+    )
+    observation = SimpleNamespace(id=1)
+
+    session = Mock()
+
+    offer_data = {
+        "name": "TEST Avantages",
+        "benefits": "Bonus appels gratuits",
+    }
+
+    version = sync_module.create_offer_version(
+        session,
+        offer,
+        observation,
+        offer_data,
+    )
+
+    assert version.description == "Bonus appels gratuits"
+    assert version.version_number == 1
+    session.add.assert_called_once_with(version)
+    session.flush.assert_called_once()
+
+@pytest.mark.parametrize(
+    "orange_details, expected_active",
+    [
+        (None, True),
+        ({}, True),
+        ({"is_active": False}, False),
+        ({"is_active": True}, True),
+    ],
+)
+def test_update_offer_metadata_handles_orange_status(
+    orange_details,
+    expected_active,
+):
+    """Vérifie la gestion du statut actif des offres Orange."""
+
+    offer = SimpleNamespace(
+        category=None,
+        family=None,
+        subcategory=None,
+        is_active=True,
+    )
+
+    offer_data = {
+        "operator": "ORANGE",
+        "category": "internet",
+        "subcategory": "forfait",
+        "orange_details": orange_details,
+    }
+
+    sync_module.update_offer_metadata(offer, offer_data)
+
+    assert offer.category == "internet"
+    assert offer.family == "data"
+    assert offer.subcategory == "forfait"
+    assert offer.is_active is expected_active
+
+
+def test_update_offer_metadata_ignores_non_dict_orange_details():
+    """Un orange_details non dictionnaire ne modifie pas le statut."""
+
+    offer = SimpleNamespace(
+        category=None,
+        family=None,
+        subcategory=None,
+        is_active=False,
+    )
+
+    offer_data = {
+        "operator": "ORANGE",
+        "category": "mixte",
+        "subcategory": "combo",
+        "orange_details": "invalid",
+    }
+
+    sync_module.update_offer_metadata(offer, offer_data)
+
+    assert offer.category == "mixte"
+    assert offer.family == "mixte"
+    assert offer.subcategory == "combo"
+    assert offer.is_active is False
+
+@pytest.mark.parametrize(
+    "status",
+    ["failed", "partial"],
+)
+def test_detect_absent_offers_ignores_unsuccessful_collection(status):
+    """Une collecte non réussie ne doit pas détecter les absences."""
+
+    session = Mock()
+    session.scalars.side_effect = AssertionError(
+        "Aucune requête ne doit être exécutée."
+    )
+
+    source = SimpleNamespace(id=1)
+    collection_run = SimpleNamespace(
+        id=10,
+        status=status,
+    )
+
+    sync_module.detect_absent_offers(
+        session,
+        source,
+        collection_run,
+        None,
+    )
+
+    session.scalars.assert_not_called()
+
+def test_create_rights_adds_call_credit():
+    """Un crédit d'appel valide doit créer un droit en Ariary."""
+
+    version = SimpleNamespace(rights=[])
+
+    offer_data = {
+        "call_credit_ariary": 500,
+    }
+
+    sync_module.create_rights(version, offer_data)
+
+    assert len(version.rights) == 1
+
+    right = version.rights[0]
+
+    assert right.right_type == "calls"
+    assert right.quantity == 500
+    assert right.unit == "Ar"
+    assert right.description == "Crédit d'appel"
+
+def test_create_rights_converts_string_benefit():
+    """Un avantage textuel unique doit être enregistré comme droit."""
+
+    version = SimpleNamespace(rights=[])
+
+    offer_data = {
+        "benefits": "Bonus Internet gratuit",
+    }
+
+    sync_module.create_rights(version, offer_data)
+
+    assert len(version.rights) == 1
+
+    right = version.rights[0]
+
+    assert right.right_type == "other"
+    assert right.quantity is None
+    assert right.unit is None
+    assert right.description == "Bonus Internet gratuit"
+
+def test_commercial_signature_handles_invalid_validity_and_empty_channel():
+    """Une validité invalide et un canal vide doivent être normalisés."""
+
+    offer_data = {
+        "price_ariary": 500,
+        "validity": {
+            "value": "invalide",
+            "unit": "jours",
+        },
+        "channel": "   ",
+        "activation_code": "*123#",
+    }
+
+    signature = sync_module.commercial_signature_from_data(offer_data)
+
+    assert signature[0] == Decimal("500")
+    assert signature[1] == "Ar"
+    assert signature[2] is None
+    assert signature[3] == "jours"
+    assert signature[4] is None
+    assert signature[5] == "*123#"
+    assert signature[6] == ()
+
+def test_commercial_signature_from_version_uses_observation_activation_code():
+    """Le code d'activation est récupéré depuis l'observation si nécessaire."""
+
+    observation = SimpleNamespace(
+        raw_payload={
+            "activation_code": "*123#",
+        }
+    )
+
+    version = SimpleNamespace(
+        rights=[],
+        activation_code=None,
+        observation=observation,
+        price=500,
+        currency="Ar",
+        validity_value=7,
+        validity_unit="jours",
+        channel="USSD",
+    )
+
+    signature = sync_module.commercial_signature_from_version(version)
+
+    assert signature[0] == Decimal("500")
+    assert signature[1] == "Ar"
+    assert signature[2] == Decimal("7")
+    assert signature[3] == "jours"
+    assert signature[4] == "USSD"
+    assert signature[5] == "*123#"
+    assert signature[6] == ()
+
+def test_commercial_signature_from_version_keeps_activation_code_without_observation():
+    """Le code d'activation de la version est conservé sans observation."""
+
+    version = SimpleNamespace(
+        rights=[],
+        activation_code="*456#",
+        observation=None,
+        price=1000,
+        currency="Ar",
+        validity_value=30,
+        validity_unit="jours",
+        channel="USSD",
+    )
+
+    signature = sync_module.commercial_signature_from_version(version)
+
+    assert signature[5] == "*456#"
+
+def test_import_offers_rejects_unknown_operator(monkeypatch):
+    """Un opérateur inconnu doit être refusé avant l'import."""
+
+    offers = [
+        {
+            "operator": "UNKNOWN",
+            "name": "Offre de test",
+        }
+    ]
+
+    monkeypatch.setattr(
+        sync_module,
+        "load_offers",
+        lambda: offers,
+    )
+    monkeypatch.setattr(
+        sync_module,
+        "validate_pipeline_statuses",
+        lambda _offers: None,
+    )
+
+    with pytest.raises(ValueError, match="Opérateur inconnu"):
+        sync_module.import_offers()
+
+
+def test_import_offers_rejects_offer_without_name(monkeypatch):
+    """Une offre sans nom doit être refusée avant l'import."""
+
+    offers = [
+        {
+            "operator": "YAS",
+            "name": "",
+        }
+    ]
+
+    monkeypatch.setattr(
+        sync_module,
+        "load_offers",
+        lambda: offers,
+    )
+    monkeypatch.setattr(
+        sync_module,
+        "validate_pipeline_statuses",
+        lambda _offers: None,
+    )
+
+    with pytest.raises(ValueError, match="ne possède pas de nom"):
+        sync_module.import_offers()

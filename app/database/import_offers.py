@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
+
 from sqlalchemy import select, func, desc
 from sqlalchemy.orm import Session, selectinload
 
@@ -161,7 +162,21 @@ def validate_pipeline_statuses(offers):
                         f"{collection.get('source_name')}"
                     )
 
-                collection_count += collection.get("offers_found", 0)
+            # Vérification du nombre d'offres de la sous-collecte
+            subcollection_count = collection.get("offers_found")
+
+            if (
+                not isinstance(subcollection_count, int)
+                or isinstance(subcollection_count, bool)
+                or subcollection_count < 0
+            ):
+                raise ValueError(
+                    f"Nombre d'offres invalide dans une "
+                    f"sous-collecte YAS : "
+                    f"{collection.get('source_name')}."
+                )
+
+            collection_count += subcollection_count
 
         else:
             collection_count = collection_data.get("offers_found")
@@ -193,15 +208,33 @@ def validate_pipeline_statuses(offers):
                 f"{processing_count} traitées."
             )
 
+        # Vérification de la présence des dates
+        if not collection_data.get("collected_at"):
+            raise ValueError(
+                f"Date de collecte absente pour {operator}."
+            )
+
+        if not processing_data.get("collected_at"):
+            raise ValueError(
+                f"Date de traitement absente pour {operator}."
+            )
+
         # Vérification de la fraîcheur des données
-        collection_date = datetime.fromisoformat(
-            collection_data["collected_at"]
-        )
+        try:
+            collection_date = datetime.fromisoformat(
+                collection_data["collected_at"]
+            )
 
-        processing_date = datetime.fromisoformat(
-            processing_data["collected_at"]
-        )
+            processing_date = datetime.fromisoformat(
+                processing_data["collected_at"]
+            )
 
+        except (TypeError, ValueError) as error:
+            raise ValueError(
+                f"Date de statut invalide pour {operator}."
+            ) from error
+
+        # Vérification de l'ordre chronologique
         if processing_date < collection_date:
             raise ValueError(
                 f"Le traitement {operator} est antérieur à sa collecte."
@@ -1025,7 +1058,7 @@ def import_offers():
 
 
 
-if __name__ == "__main__":
+if __name__ == "__main__": # pragma: no cover
     try:
         import_offers()
 
