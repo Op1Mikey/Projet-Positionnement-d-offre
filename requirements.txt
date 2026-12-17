@@ -6,3 +6,6 @@ sqlalchemy
 psycopg[binary]
 python-dotenv
 httpx2
+
+streamlit
+plotly

@@ -1,0 +1,73 @@
+
+import pandas as pd
+import plotly.express as px
+
+
+def create_operator_chart(offers):
+    """Crée un graphique comparant les offres par opérateur."""
+
+    df = pd.DataFrame(offers)
+
+    if df.empty or "operator" not in df.columns:
+        return None
+
+    operator_counts = (
+        df.groupby("operator")
+        .size()
+        .reset_index(name="Nombre d'offres")
+    )
+
+    operator_order = ["YAS", "AIRTEL", "ORANGE"]
+
+    operator_counts["operator"] = pd.Categorical(
+        operator_counts["operator"],
+        categories=operator_order,
+        ordered=True
+    )
+
+    operator_counts = operator_counts.sort_values("operator")
+
+    fig = px.bar(
+        operator_counts,
+        x="operator",
+        y="Nombre d'offres",
+        title="Nombre d'offres par opérateur",
+        text="Nombre d'offres",
+        labels={
+            "operator": "Opérateur",
+            "Nombre d'offres": "Nombre d'offres"
+        }
+    )
+
+    fig.update_layout(
+        xaxis_title=None,
+        yaxis_title="Nombre d'offres",
+        showlegend=False
+    )
+
+    return fig
+
+
+def create_category_chart(offers):
+    """Crée un graphique circulaire des catégories."""
+
+    df = pd.DataFrame(offers)
+
+    if df.empty or "category" not in df.columns:
+        return None
+
+    category_counts = (
+        df.groupby("category")
+        .size()
+        .reset_index(name="Nombre d'offres")
+    )
+
+    fig = px.pie(
+        category_counts,
+        names="category",
+        values="Nombre d'offres",
+        title="Répartition des offres par catégorie",
+        hole=0.45
+    )
+
+    return fig
