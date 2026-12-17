@@ -566,5 +566,5 @@ def process_airtel_offers():
 # EXECUTION
 # ==========================================================
 
-if __name__ == "__main__":
+if __name__ == "__main__": # pragma: no cover
     process_airtel_offers()

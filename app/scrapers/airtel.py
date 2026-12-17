@@ -174,5 +174,5 @@ def scrape_airtel_call_offers():
     return save_collection_status(collection)
 
 
-if __name__ == "__main__":
+if __name__ == "__main__":  # pragma: no cover
     scrape_airtel_call_offers()

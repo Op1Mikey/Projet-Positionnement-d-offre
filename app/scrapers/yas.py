@@ -215,6 +215,8 @@ def main():
                 offers_found=len(offers),
             )
 
+            collection_result.validate()
+
         except Exception as error:
             print(f"\nÉchec de la collecte {category} : {error}")
 
@@ -225,7 +227,8 @@ def main():
                 error_message=str(error),
             )
 
-        collection_result.validate()
+            collection_result.validate()
+
         collection_results.append(collection_result)
 
         print(
@@ -321,5 +324,5 @@ def main():
     }
 
 
-if __name__ == "__main__":
+if __name__ == "__main__": # pragma: no cover
     main()

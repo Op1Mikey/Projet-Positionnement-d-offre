@@ -1,8 +1,16 @@
 
 import pytest
+from types import SimpleNamespace
+from unittest.mock import MagicMock
+
 from fastapi.testclient import TestClient
 
-from app.api.main import app
+from app.api.main import (
+    app,
+    json_number,
+    serialize_offer,
+)
+from app.database.connection import get_db
 
 client = TestClient(app)
 
@@ -160,6 +168,7 @@ def test_compare_returns_sorted_offers():
 
     assert values == sorted(values)
 
+
 def test_home():
     """Vérifie la page d'accueil de l'API."""
     response = client.get("/")
@@ -232,3 +241,72 @@ def test_get_unknown_operator():
     response = client.get("/operators/INCONNU/offers")
 
     assert response.status_code == 404
+
+
+# ============================================================
+# TESTS SUPPLEMENTAIRES POUR ATTEINDRE 100 % DE COUVERTURE
+# ============================================================
+
+def test_json_number_returns_non_decimal_value():
+    """Vérifie qu'une valeur non Decimal est retournée telle quelle."""
+
+    value = "valeur_test"
+
+    result = json_number(value)
+
+    assert result == value
+
+
+def test_serialize_offer_without_versions():
+    """Vérifie qu'une offre sans version retourne None."""
+
+    offer = SimpleNamespace(versions=[])
+
+    result = serialize_offer(offer)
+
+    assert result is None
+
+
+def test_get_offer_without_version_returns_404():
+    """Vérifie l'erreur 404 lorsqu'une offre ne possède aucune version."""
+
+    mock_db = MagicMock()
+    mock_query = MagicMock()
+
+    mock_db.query.return_value = mock_query
+    mock_query.options.return_value = mock_query
+    mock_query.filter.return_value = mock_query
+    mock_query.first.return_value = SimpleNamespace(versions=[])
+
+    def override_get_db():
+        yield mock_db
+
+    app.dependency_overrides[get_db] = override_get_db
+
+    try:
+        response = client.get("/offers/123456")
+    finally:
+        app.dependency_overrides.pop(get_db, None)
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == (
+        "Aucune version disponible pour cette offre."
+    )
+
+
+def test_compare_by_category():
+    """Vérifie la comparaison des offres filtrées par catégorie."""
+
+    response = client.get(
+        "/compare",
+        params={
+            "category": "internet",
+            "metric": "price_per_go_ariary"
+        }
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["category"] == "internet"

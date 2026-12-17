@@ -143,19 +143,21 @@ def calculate_metrics(offer):
     # Nombre de SMS explicitement renseignés
     sms = offer.get("sms") or {}
 
-    if isinstance(sms, dict):
-        sms_fields = [
-            "same_network",
-            "other_networks",
-            "all_networks",
-            "unspecified",
-        ]
-
-    known_sms = [
-        sms[field]
-        for field in sms_fields
-        if is_valid_number(sms.get(field))
+    sms_fields = [
+        "same_network",
+        "other_networks",
+        "all_networks",
+        "unspecified",
     ]
+
+    if isinstance(sms, dict):
+        known_sms = [
+            sms[field]
+            for field in sms_fields
+            if is_valid_number(sms.get(field))
+        ]
+    else:
+        known_sms = []
 
     if known_sms:
         sms_count = sum(known_sms)
@@ -236,5 +238,5 @@ def consolidate_offers():
     print("\n========== CONSOLIDATION TERMINÉE ==========")
 
 
-if __name__ == "__main__":
+if __name__ == "__main__": # pragma: no cover
     consolidate_offers()

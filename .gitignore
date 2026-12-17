@@ -25,3 +25,7 @@ __pycqche__/
 # Fichier système
 .DS_Store
 Thumbs.db
+
+# Couverture des tests
+.coverage
+htmlcov/

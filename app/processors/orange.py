@@ -465,5 +465,5 @@ def main():
         return save_processing_status(processing)
 
 
-if __name__ == "__main__":
+if __name__ == "__main__": # pragma: no cover
     main()

@@ -186,7 +186,7 @@ def display_product(product_key, product_config):
 # ==========================================
 
 
-if __name__ == "__main__":
+if __name__ == "__main__": # pragma: no cover
     print("\n========== SCRAPER ORANGE MADAGASCAR ==========")
 
     collection_results = []

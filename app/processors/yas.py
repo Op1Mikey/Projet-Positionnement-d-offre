@@ -174,12 +174,10 @@ def extract_call_credit(benefits):
 
 
 def extract_calls_minutes(benefits):
-    """Extrait les minutes d'appels nationaux lorsqu'elles sont explicites."""
-
     for benefit in benefits:
         text = benefit.lower()
 
-        if "international" in text:
+        if "international" in text or "internationaux" in text:
             continue
 
         match = re.search(
@@ -336,10 +334,7 @@ def main():
             )
 
         # Normalisation.
-        processed_offers = [
-            normalize_offer(offer)
-            for offer in all_offers
-        ]
+        processed_offers = normalize_offers(all_offers)
 
         # Vérification des résultats.
         if not processed_offers:
@@ -437,6 +432,13 @@ def main():
 
     return processing
 
+def normalize_offers(offers):
+    """Normalise une liste d'offres YAS."""
 
-if __name__ == "__main__":
+    return [
+        normalize_offer(offer)
+        for offer in offers
+    ]
+
+if __name__ == "__main__": # pragma: no cover
     main()
