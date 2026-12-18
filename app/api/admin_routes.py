@@ -75,11 +75,17 @@ def validate_override_values(values: dict[str, Any]) -> None:
         "subcategory": 100,
     }
     for field, limit in text_limits.items():
-        if field in values and values[field] is not None and len(values[field]) > limit:
-            raise HTTPException(
-                status_code=422,
-                detail=f"Le champ {field} dépasse {limit} caractères.",
-            )
+        if field in values and values[field] is not None:
+            if not isinstance(values[field], str):
+                raise HTTPException(
+                    status_code=422,
+                    detail=f"Le champ {field} doit être un texte.",
+                )
+            if len(values[field]) > limit:
+                raise HTTPException(
+                    status_code=422,
+                    detail=f"Le champ {field} dépasse {limit} caractères.",
+                )
 
     if "category" in values and values["category"] not in ALLOWED_CATEGORIES:
         raise HTTPException(status_code=422, detail="Catégorie non autorisée.")
