@@ -2565,8 +2565,9 @@ try:
                         use_container_width=True
                     )
 
+
                 if submitted:
-                    override_values = {
+                    override_candidates = {
                         "name": name,
                         "description": description,
                         "price_ariary": price,
@@ -2597,21 +2598,58 @@ try:
                         "conditions": conditions or None
                     }
 
-                    try:
-                        save_offer_override(
-                            selected_offer_id,
-                            override_values,
-                            reason or None,
-                            st.session_state.admin_token
-                        )
-                        load_dashboard_data.clear()
-                        st.success(
-                            "Les corrections ont été enregistrées et "
-                            "sont désormais prioritaires."
-                        )
-                        st.rerun()
-                    except APIError as error:
-                        st.error(str(error))
+                    original_values = {
+                        "name": selected_offer.get("name") or "",
+                        "description": selected_offer.get("description") or "",
+                        "price_ariary": selected_offer.get("price_ariary"),
+                        "currency": selected_offer.get("currency") or "Ar",
+                        "category": current_category,
+                        "family": current_family,
+                        "subcategory": selected_offer.get("subcategory") or None,
+                        "validity": {
+                            "value": validity.get("value"),
+                            "unit": current_unit
+                        },
+                        "activation_code": selected_offer.get("activation_code") or None,
+                        "channel": selected_offer.get("channel") or None,
+                        "internet_mb": selected_offer.get("internet_mb"),
+                        "calls_minutes": selected_offer.get("calls_minutes"),
+                        "call_credit_ariary": selected_offer.get("call_credit_ariary"),
+                        "sms": {
+                            "same_network": sms_data.get("same_network"),
+                            "other_networks": sms_data.get("other_networks"),
+                            "all_networks": sms_data.get("all_networks"),
+                            "unspecified": sms_data.get("unspecified")
+                        },
+                        "benefits": selected_offer.get("benefits") or [],
+                        "conditions": selected_offer.get("conditions") or None
+                    }
+
+                    override_values = {
+                        field: value
+                        for field, value in override_candidates.items()
+                        if value != original_values[field]
+                    }
+
+                    if not override_values:
+                        st.info("Aucune modification détectée. Rien à enregistrer.")
+                    else:
+                        try:
+                            save_offer_override(
+                                selected_offer_id,
+                                override_values,
+                                reason or None,
+                                st.session_state.admin_token
+                            )
+                            load_dashboard_data.clear()
+                            st.success(
+                                "Les corrections ont été enregistrées et "
+                                "sont désormais prioritaires."
+                            )
+                            st.rerun()
+                        except APIError as error:
+                            st.error(str(error))
+
 
                 st.divider()
                 admin_section(
