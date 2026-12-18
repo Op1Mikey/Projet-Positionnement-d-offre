@@ -150,6 +150,9 @@ class Offer(Base):
         "OfferSourceTracking",
         back_populates="offer"
     )
+    manual_override = relationship(
+        "OfferManualOverride", back_populates="offer", uselist=False
+    )
     __table_args__ = (
         CheckConstraint(
             "operator IN ('YAS', 'ORANGE', 'AIRTEL')",
@@ -338,14 +341,14 @@ class OfferManualOverride(Base):
         nullable=False,
         unique=True,
     )
-    values: Mapped[dict] = mapped_column(JSONB, nullable=False, default=dict)
+    override_values: Mapped[dict] = mapped_column("values", JSONB, nullable=False, default=dict)
     updated_by: Mapped[str] = mapped_column(String(100), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
     reason: Mapped[str | None] = mapped_column(Text)
 
-    offer = relationship("Offer")
+    offer = relationship("Offer", back_populates="manual_override")
 
 
 class OfferManualOverrideHistory(Base):
