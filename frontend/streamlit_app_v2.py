@@ -31,7 +31,7 @@ from frontend.components.charts_v2 import (
 
 st.set_page_config(
     page_title="Veille Télécom Madagascar",
-    page_icon="📡",
+    page_icon="frontend/assets/yas.logo.png",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -652,6 +652,7 @@ st.markdown(
     section[data-testid="stSidebar"] .st-key-nav_0 button::before { content: "\\f200"; }
     section[data-testid="stSidebar"] .st-key-nav_1 button::before { content: "\\f00b"; }
     section[data-testid="stSidebar"] .st-key-nav_2 button::before { content: "\\f24e"; }
+    section[data-testid="stSidebar"] .st-key-nav_3 button::before { content: "\\f505"; }
 
     /* Survol */
 
@@ -887,6 +888,403 @@ st.markdown(
     margin-right: 8px;
 }
 
+
+    /* =========================================================
+       ESPACE ADMINISTRATEUR : DESIGN (présentation uniquement)
+       Tout est limité au conteneur  .st-key-admin_space
+       -> aucune autre page n'est touchée.
+    ========================================================= */
+
+    @keyframes admFade {
+        from { opacity: 0; transform: translateY(14px); }
+        to   { opacity: 1; transform: none; }
+    }
+
+    .st-key-admin_space {
+        color: var(--text);
+        animation: admFade 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+
+    /* ---------- 1. En-tête de page ---------- */
+
+    .adm-hero {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 22px 26px;
+        margin-bottom: 22px;
+        background: linear-gradient(135deg, #FFFFFF 0%, #F6F9FE 100%);
+        border: 1px solid var(--border);
+        border-left: 6px solid var(--yellow);
+        border-radius: 16px;
+        box-shadow: 0 3px 12px rgba(16, 43, 92, 0.07);
+    }
+
+    .adm-hero-icon {
+        width: 54px;
+        height: 54px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        background: var(--navy);
+        color: var(--yellow);
+        font-size: 22px;
+        box-shadow: 0 6px 14px rgba(16, 43, 92, 0.22);
+    }
+
+    .adm-hero-title {
+        color: var(--navy);
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 1.2;
+    }
+
+    .adm-hero-text {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+        margin-top: 4px;
+    }
+
+    /* ---------- 2. Titres de section ---------- */
+
+    .adm-section {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 30px 0 14px 0;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #E3E8F0;
+    }
+
+    .adm-section-icon {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: rgba(36, 74, 131, 0.10);
+        color: var(--blue);
+        font-size: 14px;
+    }
+
+    .adm-section-title {
+        color: var(--navy);
+        font-size: 16px;
+        font-weight: 750;
+        line-height: 1.2;
+    }
+
+    .adm-section-sub {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 2px;
+    }
+
+    /* Variante discrète (sous-titre à l'intérieur d'un formulaire) */
+
+    .adm-section-small {
+        margin: 18px 0 6px 0;
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+
+    .adm-section-small .adm-section-icon {
+        width: 26px;
+        height: 26px;
+        font-size: 11px;
+        border-radius: 8px;
+    }
+
+    .adm-section-small .adm-section-title { font-size: 13.5px; }
+
+    /* ---------- 3. Fiche récapitulative de l'offre ---------- */
+
+    .adm-offer-card {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding: 16px 20px;
+        margin: 6px 0 4px 0;
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        box-shadow: 0 3px 12px rgba(16, 43, 92, 0.06);
+    }
+
+    .adm-badge {
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .adm-offer-main { flex: 1; min-width: 200px; }
+
+    .adm-offer-name {
+        color: var(--navy);
+        font-size: 16px;
+        font-weight: 750;
+    }
+
+    .adm-offer-meta {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 2px;
+    }
+
+    .adm-lock {
+        color: #8995A7;
+        font-size: 11.5px;
+    }
+
+    .adm-lock i { margin-right: 6px; }
+
+    /* ---------- 4. Carte de connexion ---------- */
+
+    .adm-login-head {
+        text-align: center;
+        margin-bottom: 6px;
+    }
+
+    .adm-login-icon {
+        width: 58px;
+        height: 58px;
+        margin: 0 auto 12px auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px;
+        background: var(--navy);
+        color: var(--yellow);
+        font-size: 22px;
+        box-shadow: 0 8px 18px rgba(16, 43, 92, 0.25);
+    }
+
+    .adm-login-title {
+        color: var(--navy);
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .adm-login-sub {
+        color: var(--muted);
+        font-size: 12.5px;
+        margin-top: 3px;
+    }
+
+    /* ---------- 5. Formulaires : carte blanche ---------- */
+
+    .st-key-admin_space [data-testid="stForm"] {
+        background: white;
+        border: 1px solid var(--border);
+        border-top: 5px solid var(--yellow);
+        border-radius: 16px;
+        padding: 26px 30px 24px 30px;
+        box-shadow: 0 6px 18px rgba(16, 43, 92, 0.08);
+    }
+
+    /* Le formulaire de connexion (celui qui contient le mot de passe) est centré et étroit */
+
+    .st-key-admin_space [data-testid="stForm"]:has(input[type="password"]),
+    .st-key-admin_space [data-testid="stForm"]:has(input[aria-label="Mot de passe"]) {
+        max-width: 460px;
+        margin: 26px auto 10px auto;
+        box-shadow: 0 10px 28px rgba(16, 43, 92, 0.12);
+    }
+
+    /* ---------- 6. Champs de saisie ---------- */
+
+    .st-key-admin_space [data-testid="stWidgetLabel"] p {
+        color: var(--navy) !important;
+        font-size: 13px;
+        font-weight: 650;
+    }
+
+    .st-key-admin_space [data-baseweb="input"],
+    .st-key-admin_space [data-baseweb="textarea"],
+    .st-key-admin_space [data-baseweb="select"] > div {
+        background: #FFFFFF !important;
+        border: 1px solid #C9D5E8 !important;
+        border-radius: 10px !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .st-key-admin_space [data-baseweb="input"]:hover,
+    .st-key-admin_space [data-baseweb="textarea"]:hover,
+    .st-key-admin_space [data-baseweb="select"] > div:hover {
+        border-color: #8BA9D6 !important;
+    }
+
+    .st-key-admin_space [data-baseweb="input"]:focus-within,
+    .st-key-admin_space [data-baseweb="textarea"]:focus-within,
+    .st-key-admin_space [data-baseweb="select"] > div:focus-within {
+        border-color: var(--blue) !important;
+        box-shadow: 0 0 0 3px rgba(36, 74, 131, 0.15);
+    }
+
+    .st-key-admin_space [data-baseweb="input"] input,
+    .st-key-admin_space [data-baseweb="textarea"] textarea {
+        background: transparent !important;
+        color: var(--navy) !important;
+        font-weight: 550;
+    }
+
+    .st-key-admin_space [data-baseweb="select"] * {
+        color: var(--navy) !important;
+        font-weight: 550;
+    }
+
+    .st-key-admin_space input::placeholder,
+    .st-key-admin_space textarea::placeholder {
+        color: #8995A7 !important;
+        font-weight: 400;
+    }
+
+    .st-key-admin_space [data-testid="stNumberInputStepUp"],
+    .st-key-admin_space [data-testid="stNumberInputStepDown"] {
+        background: #EEF3FA;
+        color: var(--navy);
+    }
+
+    .st-key-admin_space [data-testid="stNumberInputStepUp"]:hover,
+    .st-key-admin_space [data-testid="stNumberInputStepDown"]:hover {
+        background: var(--yellow);
+    }
+
+    /* ---------- 7. Boutons ---------- */
+
+    /* Boutons secondaires (Déconnexion, Retirer les corrections...) */
+
+    .st-key-admin_space .stButton > button {
+        background: white;
+        color: var(--navy);
+        border: 1.5px solid var(--navy);
+        border-radius: 10px;
+        min-height: 42px;
+        font-weight: 650;
+    }
+
+    .st-key-admin_space .stButton > button:hover {
+        background: var(--navy);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(16, 43, 92, 0.18);
+    }
+
+    /* Action de restauration : ton orange pour signaler une action sensible */
+
+    .st-key-admin_space [class*="st-key-restore_"] .stButton > button {
+        border-color: #D9822B;
+        color: #B45F06;
+    }
+
+    .st-key-admin_space [class*="st-key-restore_"] .stButton > button:hover {
+        background: #F28C28;
+        border-color: #F28C28;
+        color: white;
+        box-shadow: 0 6px 14px rgba(242, 140, 40, 0.30);
+    }
+
+    /* Boutons d'envoi de formulaire (Se connecter / Enregistrer) : jaune YAS */
+
+    .st-key-admin_space button[kind$="FormSubmit"],
+    .st-key-admin_space button[data-testid$="FormSubmit"] {
+        background: var(--yellow);
+        color: var(--navy);
+        border: 0;
+        border-radius: 12px;
+        min-height: 48px;
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 0.3px;
+        box-shadow: 0 6px 16px rgba(255, 213, 42, 0.35);
+        transition: all 0.22s ease;
+    }
+
+    .st-key-admin_space button[kind$="FormSubmit"]:hover,
+    .st-key-admin_space button[data-testid$="FormSubmit"]:hover {
+        background: #FFE477;
+        color: var(--navy);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(255, 213, 42, 0.45);
+    }
+
+    .st-key-admin_space button[kind$="FormSubmit"]:active,
+    .st-key-admin_space button[data-testid$="FormSubmit"]:active {
+        transform: scale(0.97);
+    }
+
+    /* ---------- 8. Messages, historique, séparateurs ---------- */
+
+    .st-key-admin_space [data-testid="stAlert"] {
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(16, 43, 92, 0.05);
+        font-size: 13.5px;
+    }
+
+    .st-key-admin_space [data-testid="stCaptionContainer"] p {
+        color: var(--muted) !important;
+    }
+
+    .st-key-admin_space [data-testid="stExpander"] {
+        background: white;
+        border: 1px solid var(--border) !important;
+        border-radius: 12px !important;
+        box-shadow: 0 2px 8px rgba(16, 43, 92, 0.05);
+        overflow: hidden;
+        margin-bottom: 8px;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .st-key-admin_space [data-testid="stExpander"]:hover {
+        border-color: #C9D5E8 !important;
+        box-shadow: 0 6px 16px rgba(16, 43, 92, 0.09);
+    }
+
+    .st-key-admin_space [data-testid="stExpander"] summary {
+        padding: 12px 16px;
+        transition: background 0.2s ease;
+    }
+
+    .st-key-admin_space [data-testid="stExpander"] summary:hover {
+        background: #F6F9FE;
+    }
+
+    .st-key-admin_space [data-testid="stExpander"] summary p {
+        color: var(--navy) !important;
+        font-size: 13.5px;
+        font-weight: 650;
+    }
+
+    .st-key-admin_space [data-testid="stExpander"] [data-testid="stMarkdownContainer"] p {
+        color: var(--text);
+        font-weight: 650;
+    }
+
+    .st-key-admin_space [data-testid="stJson"] {
+        background: #F6F9FE;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+    }
+
+    .st-key-admin_space hr {
+        border: 0;
+        border-top: 2px dashed #DCE4EF;
+        margin: 34px 0 6px 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .st-key-admin_space { animation: none; }
+    }
+
     </style>
     """,
     unsafe_allow_html=True
@@ -908,6 +1306,287 @@ if "admin_token" not in st.session_state:
 
 if "admin_username" not in st.session_state:
     st.session_state.admin_username = None
+
+if "dark_mode" not in st.session_state:
+    st.session_state.dark_mode = False
+
+
+# ==================================================
+# THÈME SOMBRE : COUCHE CSS COMPLÉMENTAIRE
+# ==================================================
+
+st.markdown(
+    """
+    <style>
+
+    /* Bouton lune / soleil dans le bandeau supérieur */
+
+    .st-key-topbar {
+        position: relative;
+    }
+
+    .st-key-topbar .st-key-theme_toggle {
+        position: fixed;
+        top: 20px;
+        right: 25px;
+        z-index: 999999;
+    }
+
+    .st-key-topbar .st-key-theme_toggle button {
+        width: 42px;
+        height: 42px;
+        min-height: 42px;
+        min-width: 42px;
+        padding: 0;
+        border-radius: 50%;
+        border-color: #FFD52A !important;
+        background-color: #1B2638 !important;
+        color: #FFD52A !important;
+        font-size: 21px;
+        transition: all 0.25s ease;
+    }
+
+    .st-key-topbar .st-key-theme_toggle button:hover {
+        background: #FFD52A !important;
+        color: #102B5C !important;
+        transform: rotate(18deg) scale(1.08);
+    }
+
+    .welcome {
+        margin-right: 55px;
+    }
+
+    /* Activation du thème sombre */
+
+    .stApp:has(.theme-dark-marker) {
+        --page: #101827;
+        --surface: #1B2638;
+        --text: #F1F5F9;
+        --muted: #A8B5C7;
+        --border: #334155;
+        --navy: #102B5C;
+        --blue: #244A83;
+        --table-head: #263449;
+
+        background: var(--page) !important;
+        color: var(--text) !important;
+    }
+
+    /* Fond général */
+
+    .stApp:has(.theme-dark-marker) .main,
+    .stApp:has(.theme-dark-marker) .block-container {
+        background: var(--page) !important;
+    }
+
+    .stApp:has(.theme-dark-marker) [data-testid="stMarkdownContainer"],
+    .stApp:has(.theme-dark-marker) [data-testid="stText"],
+    .stApp:has(.theme-dark-marker) p,
+    .stApp:has(.theme-dark-marker) label,
+    .stApp:has(.theme-dark-marker) li {
+        color: var(--text);
+    }
+
+    /* Panneaux et cartes */
+
+    .stApp:has(.theme-dark-marker) [class*="st-key-panel_"],
+    .stApp:has(.theme-dark-marker) .kpi,
+    .stApp:has(.theme-dark-marker) .adm-offer-card,
+    .stApp:has(.theme-dark-marker) .st-key-admin_space [data-testid="stForm"],
+    .stApp:has(.theme-dark-marker) .st-key-admin_space [data-testid="stExpander"] {
+        background: var(--surface) !important;
+        border-color: var(--border) !important;
+        color: var(--text) !important;
+        box-shadow: 0 5px 16px rgba(0,0,0,0.20);
+    }
+
+    .stApp:has(.theme-dark-marker) .panel-title,
+    .stApp:has(.theme-dark-marker) .adm-hero-title,
+    .stApp:has(.theme-dark-marker) .adm-section-title,
+    .stApp:has(.theme-dark-marker) .adm-offer-name,
+    .stApp:has(.theme-dark-marker) .adm-login-title {
+        color: #F1F5F9 !important;
+    }
+
+    .stApp:has(.theme-dark-marker) .panel-sub,
+    .stApp:has(.theme-dark-marker) .adm-hero-text,
+    .stApp:has(.theme-dark-marker) .adm-section-sub,
+    .stApp:has(.theme-dark-marker) .adm-offer-meta,
+    .stApp:has(.theme-dark-marker) .adm-login-sub {
+        color: #A8B5C7 !important;
+    }
+
+    /* En-tête de l'espace administrateur */
+
+    .stApp:has(.theme-dark-marker) .adm-hero {
+        background: linear-gradient(135deg, #1B2638, #263449);
+        border-color: var(--border);
+    }
+
+    .stApp:has(.theme-dark-marker) .adm-section {
+        border-bottom-color: var(--border);
+    }
+
+    /* Tableaux HTML */
+
+    .stApp:has(.theme-dark-marker) table.dash {
+        color: #F1F5F9;
+    }
+
+    .stApp:has(.theme-dark-marker) table.dash td {
+        background: #1B2638;
+        color: #F1F5F9;
+        border-color: #334155;
+    }
+
+    .stApp:has(.theme-dark-marker) table.dash tr:nth-child(even) td {
+        background: #263449;
+    }
+
+    .stApp:has(.theme-dark-marker) table.dash tbody tr:not(.total):hover td {
+        background: #34445D;
+    }
+
+    .stApp:has(.theme-dark-marker) table.dash tr.total td {
+        background: #FFD52A;
+        color: #102B5C;
+    }
+
+    .stApp:has(.theme-dark-marker) .tbl-wrap {
+        border-color: var(--border);
+    }
+
+    /* Champs de saisie et menus */
+
+    .stApp:has(.theme-dark-marker) [data-baseweb="input"],
+    .stApp:has(.theme-dark-marker) [data-baseweb="textarea"],
+    .stApp:has(.theme-dark-marker) [data-baseweb="select"] > div {
+        background: #263449 !important;
+        border-color: #475569 !important;
+    }
+
+    .stApp:has(.theme-dark-marker) input,
+    .stApp:has(.theme-dark-marker) textarea {
+        color: #F1F5F9 !important;
+        background: transparent !important;
+    }
+
+    .stApp:has(.theme-dark-marker) [data-baseweb="select"] *,
+    .stApp:has(.theme-dark-marker) [data-testid="stWidgetLabel"] p {
+        color: #F1F5F9 !important;
+    }
+
+    .stApp:has(.theme-dark-marker) input::placeholder,
+    .stApp:has(.theme-dark-marker) textarea::placeholder {
+        color: #94A3B8 !important;
+    }
+
+    .stApp:has(.theme-dark-marker) [data-baseweb="popover"],
+    .stApp:has(.theme-dark-marker) [role="listbox"],
+    .stApp:has(.theme-dark-marker) [role="option"],
+    .stApp:has(.theme-dark-marker) [data-baseweb="menu"] {
+        background: #1B2638 !important;
+        color: #F1F5F9 !important;
+    }
+
+    .stApp:has(.theme-dark-marker) [role="option"]:hover {
+        background: #34445D !important;
+    }
+
+    /* Boutons secondaires de l'administration */
+
+    .stApp:has(.theme-dark-marker) .st-key-admin_space .stButton > button {
+        background: #263449 !important;
+        color: #F1F5F9 !important;
+        border-color: #64748B !important;
+    }
+
+    .stApp:has(.theme-dark-marker) .st-key-admin_space .stButton > button:hover {
+        background: #3B506D !important;
+        color: white !important;
+    }
+
+    /* Boutons principaux : jaune YAS conservé */
+
+    .stApp:has(.theme-dark-marker) .st-key-admin_space button[kind$="FormSubmit"],
+    .stApp:has(.theme-dark-marker) .st-key-admin_space button[data-testid$="FormSubmit"] {
+        background: #FFD52A !important;
+        color: #102B5C !important;
+    }
+
+    /* Historique et JSON */
+
+    .stApp:has(.theme-dark-marker) .st-key-admin_space [data-testid="stExpander"] summary p {
+        color: #F1F5F9 !important;
+    }
+
+    .stApp:has(.theme-dark-marker) .st-key-admin_space [data-testid="stExpander"] summary:hover {
+        background: #263449;
+    }
+
+    .stApp:has(.theme-dark-marker) .st-key-admin_space [data-testid="stJson"] {
+        background: #263449;
+        border-color: var(--border);
+    }
+
+    .stApp:has(.theme-dark-marker) .st-key-admin_space hr {
+        border-top-color: #475569;
+    }
+
+    /* Cartes KPI : texte inférieur */
+
+    .stApp:has(.theme-dark-marker) .kpi-bottom {
+        color: #F1F5F9;
+    }
+
+    .stApp:has(.theme-dark-marker) .kpi-bottom span {
+        color: #A8B5C7;
+    }
+
+    /* Pied de page */
+
+    .stApp:has(.theme-dark-marker) .footer-note {
+        color: #F1F5F9;
+    }
+
+    /* Messages */
+
+    .stApp:has(.theme-dark-marker) [data-testid="stAlert"] {
+        background: #1B2638;
+        border-color: #334155;
+        color: #F1F5F9;
+    }
+
+    /* Animation douce du changement de thème */
+
+    .stApp,
+    .stApp .block-container,
+    .stApp [class*="st-key-panel_"],
+    .stApp .kpi {
+        transition: background-color 0.3s ease,
+                    color 0.3s ease,
+                    border-color 0.3s ease;
+    }
+
+    /* Texte du champ Autres avantages - mode clair */
+    .stApp:not(:has(.theme-dark-marker))
+    textarea[aria-label="Autres avantages (un par ligne)"] {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        caret-color: #FFFFFF !important;
+}
+
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
+# Marqueur permettant d'activer les couleurs sombres
+if st.session_state.dark_mode:
+    st.markdown(
+        '<div class="theme-dark-marker"></div>',
+        unsafe_allow_html=True
+    )
 
 
 # ==================================================
@@ -1115,8 +1794,116 @@ def panel_title(title, subtitle=None):
         )
 
 
+# ==================================================
+# ESPACE ADMINISTRATEUR : COMPOSANTS VISUELS
+# (HTML uniquement, aucune logique métier)
+# ==================================================
+
+ADMIN_OPERATOR_COLORS = {
+    "YAS": "#FFD52A",
+    "AIRTEL": "#1E4FC2",
+    "ORANGE": "#F28C28",
+}
+
+
+def admin_section(title, icon, subtitle=None, small=False):
+    """Titre de section de l'espace administrateur (icône + titre)."""
+
+    css_class = "adm-section adm-section-small" if small else "adm-section"
+
+    subtitle_html = (
+        f'<div class="adm-section-sub">{html.escape(subtitle)}</div>'
+        if subtitle else ""
+    )
+
+    st.markdown(
+        f'<div class="{css_class}">'
+        f'<span class="adm-section-icon"><i class="fa-solid {icon}"></i></span>'
+        f'<div><div class="adm-section-title">{html.escape(title)}</div>'
+        f'{subtitle_html}</div>'
+        f'</div>',
+        unsafe_allow_html=True
+    )
+
+
+def admin_offer_summary(offer):
+    """Fiche récapitulative (lecture seule) de l'offre sélectionnée."""
+
+    operator = str(offer.get("operator") or "").upper()
+    badge_bg = ADMIN_OPERATOR_COLORS.get(operator, "#718096")
+    badge_fg = "#102B5C" if operator == "YAS" else "#FFFFFF"
+
+    price = offer.get("price_ariary")
+    price_text = f"{fmt(price)} Ar" if price is not None else "Prix non précisé"
+
+    st.markdown(
+        '<div class="adm-offer-card">'
+        f'<span class="adm-badge" style="background:{badge_bg};color:{badge_fg}">'
+        f'{html.escape(operator or "–")}</span>'
+        '<div class="adm-offer-main">'
+        f'<div class="adm-offer-name">{html.escape(str(offer.get("name") or "Offre sans nom"))}</div>'
+        f'<div class="adm-offer-meta">ID {html.escape(str(offer.get("id")))} · '
+        f'{html.escape(str(offer.get("category") or "–"))} · '
+        f'{html.escape(price_text)}</div>'
+        '</div>'
+        '<span class="adm-lock"><i class="fa-solid fa-lock"></i>'
+        'Opérateur et identifiant externe non modifiables</span>'
+        '</div>',
+        unsafe_allow_html=True
+    )
+
+
+
 def show_chart(fig, empty_message):
     if fig is not None:
+        dark = st.session_state.dark_mode
+
+        if dark:
+            text_color = "#F1F5F9"
+            grid_color = "#334155"
+            background_color = "#1B2638"
+
+            fig.update_layout(
+                paper_bgcolor=background_color,
+                plot_bgcolor=background_color,
+                font=dict(color=text_color),
+                title_font=dict(color=text_color),
+                legend=dict(
+                    font=dict(color=text_color),
+                    title_font=dict(color=text_color)
+                )
+            )
+
+            # Axes horizontaux
+            fig.update_xaxes(
+                color=text_color,
+                tickfont=dict(color=text_color),
+                title_font=dict(color=text_color),
+                gridcolor=grid_color,
+                zerolinecolor="#475569",
+                linecolor="#475569"
+            )
+
+            # Axes verticaux
+            fig.update_yaxes(
+                color=text_color,
+                tickfont=dict(color=text_color),
+                title_font=dict(color=text_color),
+                gridcolor=grid_color,
+                zerolinecolor="#475569",
+                linecolor="#475569"
+            )
+
+            # Annotations et textes complémentaires
+            fig.update_annotations(
+                font=dict(color=text_color)
+            )
+
+            # Textes affichés directement sur les graphiques
+            fig.update_traces(
+                textfont=dict(color=text_color)
+            )
+
         st.plotly_chart(
             fig,
             use_container_width=True,
@@ -1206,6 +1993,15 @@ with top:
         unsafe_allow_html=True
     )
 
+    # ---------- Bouton de changement de thème ----------
+
+    if st.button(
+        "☀️" if st.session_state.dark_mode else "🌙",
+        key="theme_toggle",
+        help="Changer de thème"
+    ):
+        st.session_state.dark_mode = not st.session_state.dark_mode
+        st.rerun()
 
 # ==================================================
 # CHARGEMENT DES DONNÉES ET FILTRES
@@ -1506,333 +2302,374 @@ try:
 
     elif page == "Administration":
 
-        st.subheader("Espace administrateur")
-        st.caption(
-            "Les corrections enregistrées restent prioritaires sur les "
-            "prochaines collectes automatiques. L'opérateur et l'identifiant "
-            "externe ne sont pas modifiables."
-        )
+        with st.container(key="admin_space"):
 
-        if not st.session_state.admin_token:
+            st.markdown(
+                '<div class="adm-hero">'
+                '<div class="adm-hero-icon"><i class="fa-solid fa-user-shield"></i></div>'
+                '<div>'
+                '<div class="adm-hero-title">Espace administrateur</div>'
+                '<div class="adm-hero-text">'
+                'Les corrections enregistrées restent prioritaires sur les '
+                'prochaines collectes automatiques. L\'opérateur et l\'identifiant '
+                'externe ne sont pas modifiables.'
+                '</div>'
+                '</div>'
+                '</div>',
+                unsafe_allow_html=True
+            )
 
-            with st.form("admin_login_form"):
-                st.markdown("### Connexion administrateur")
-                username = st.text_input("Identifiant")
-                password = st.text_input("Mot de passe", type="password")
-                login_submitted = st.form_submit_button(
-                    "Se connecter",
-                    use_container_width=True
+            if not st.session_state.admin_token:
+
+                with st.form("admin_login_form"):
+                    st.markdown(
+                        '<div class="adm-login-head">'
+                        '<div class="adm-login-icon"><i class="fa-solid fa-lock"></i></div>'
+                        '<div class="adm-login-title">Connexion administrateur</div>'
+                        '<div class="adm-login-sub">Accès réservé à la gestion des offres</div>'
+                        '</div>',
+                        unsafe_allow_html=True
+                    )
+                    username = st.text_input("Identifiant")
+                    password = st.text_input("Mot de passe", type="password")
+                    login_submitted = st.form_submit_button(
+                        "Se connecter",
+                        use_container_width=True
+                    )
+
+                if login_submitted:
+                    try:
+                        session = admin_login(username, password)
+                        st.session_state.admin_token = session["access_token"]
+                        st.session_state.admin_username = session["username"]
+                        st.success("Connexion administrateur réussie.")
+                        st.rerun()
+                    except APIError as error:
+                        st.error(str(error))
+
+            else:
+
+                head_left, head_right = st.columns([4, 1])
+                with head_left:
+                    st.success(
+                        f"Connecté en tant que "
+                        f"{st.session_state.admin_username}"
+                    )
+                with head_right:
+                    if st.button("Déconnexion", use_container_width=True):
+                        st.session_state.admin_token = None
+                        st.session_state.admin_username = None
+                        st.rerun()
+
+                admin_section(
+                    "Sélection de l'offre",
+                    "fa-list-check",
+                    "Choisissez l'offre dont vous souhaitez corriger les données."
                 )
 
-            if login_submitted:
+                offer_choices = sorted(
+                    offers,
+                    key=lambda item: (
+                        item.get("operator", ""),
+                        item.get("name", "")
+                    )
+                )
+                offer_ids = [item["id"] for item in offer_choices]
+                selected_offer_id = st.selectbox(
+                    "Choisir une offre à modifier",
+                    offer_ids,
+                    format_func=lambda offer_id: next(
+                        (
+                            f'{item.get("operator")} · {item.get("name")} '
+                            f'(ID {offer_id})'
+                            for item in offer_choices
+                            if item["id"] == offer_id
+                        ),
+                        str(offer_id)
+                    )
+                )
+                selected_offer = next(
+                    item for item in offer_choices
+                    if item["id"] == selected_offer_id
+                )
+
+                admin_offer_summary(selected_offer)
+
+                admin_section(
+                    "Informations commerciales",
+                    "fa-tags",
+                    "Nom, prix, catégorie, validité et canal de souscription"
+                )
+                with st.form(f"offer_edit_form_{selected_offer_id}"):
+
+                    name = st.text_input(
+                        "Nom de l'offre",
+                        value=selected_offer.get("name") or ""
+                    )
+                    description = st.text_area(
+                        "Description",
+                        value=selected_offer.get("description") or ""
+                    )
+
+                    col_price, col_currency = st.columns(2)
+                    with col_price:
+                        price = st.number_input(
+                            "Prix",
+                            min_value=0.0,
+                            value=(float(selected_offer["price_ariary"]) if selected_offer.get("price_ariary") is not None else None),
+                            step=100.0
+                        )
+                    with col_currency:
+                        currency = st.text_input(
+                            "Devise",
+                            value=selected_offer.get("currency") or "Ar"
+                        )
+
+                    col_category, col_family, col_subcategory = st.columns(3)
+                    categories_allowed = ["internet", "appels", "sms", "mixte"]
+                    families_allowed = ["data", "voix_sms", "mixte"]
+                    current_category = selected_offer.get("category") or "internet"
+                    current_family = selected_offer.get("family") or "data"
+
+                    with col_category:
+                        category = st.selectbox(
+                            "Catégorie",
+                            categories_allowed,
+                            index=(
+                                categories_allowed.index(current_category)
+                                if current_category in categories_allowed else 0
+                            )
+                        )
+                    with col_family:
+                        family = st.selectbox(
+                            "Famille",
+                            families_allowed,
+                            index=(
+                                families_allowed.index(current_family)
+                                if current_family in families_allowed else 0
+                            )
+                        )
+                    with col_subcategory:
+                        subcategory = st.text_input(
+                            "Sous-catégorie",
+                            value=selected_offer.get("subcategory") or ""
+                        )
+
+                    validity = selected_offer.get("validity") or {}
+                    col_validity, col_unit = st.columns(2)
+                    with col_validity:
+                        validity_value = st.number_input(
+                            "Durée de validité",
+                            min_value=0.0,
+                            value=(float(validity["value"]) if validity.get("value") is not None else None),
+                            step=1.0
+                        )
+                    validity_units = [
+                        "jour", "jours", "heure", "heures", "semaine", "mois"
+                    ]
+                    current_unit = validity.get("unit") or "jour"
+                    with col_unit:
+                        validity_unit = st.selectbox(
+                            "Unité de validité",
+                            validity_units,
+                            index=(
+                                validity_units.index(current_unit)
+                                if current_unit in validity_units else 0
+                            )
+                        )
+
+                    activation_code = st.text_input(
+                        "Code d'activation",
+                        value=selected_offer.get("activation_code") or ""
+                    )
+                    channel = st.text_input(
+                        "Canal de souscription",
+                        value=selected_offer.get("channel") or ""
+                    )
+
+                    admin_section(
+                        "Avantages et consommations",
+                        "fa-gift",
+                        "Internet, appels, crédit, SMS et conditions"
+                    )
+                    col_internet, col_calls, col_credit = st.columns(3)
+                    with col_internet:
+                        internet_mb = st.number_input(
+                            "Internet (Mo)",
+                            min_value=0.0,
+                            value=(float(selected_offer["internet_mb"]) if selected_offer.get("internet_mb") is not None else None),
+                            step=100.0
+                        )
+                    with col_calls:
+                        calls_minutes = st.number_input(
+                            "Appels (minutes)",
+                            min_value=0.0,
+                            value=(float(selected_offer["calls_minutes"]) if selected_offer.get("calls_minutes") is not None else None),
+                            step=1.0
+                        )
+                    with col_credit:
+                        call_credit = st.number_input(
+                            "Crédit d'appel (Ar)",
+                            min_value=0.0,
+                            value=(float(selected_offer["call_credit_ariary"]) if selected_offer.get("call_credit_ariary") is not None else None),
+                            step=100.0
+                        )
+
+                    sms_data = selected_offer.get("sms") or {}
+                    admin_section("SMS", "fa-message", small=True)
+                    sms1, sms2, sms3, sms4 = st.columns(4)
+                    with sms1:
+                        sms_same = st.number_input(
+                            "Même réseau",
+                            min_value=0.0,
+                            value=(float(sms_data["same_network"]) if sms_data.get("same_network") is not None else None),
+                            step=1.0
+                        )
+                    with sms2:
+                        sms_other = st.number_input(
+                            "Autres réseaux",
+                            min_value=0.0,
+                            value=(float(sms_data["other_networks"]) if sms_data.get("other_networks") is not None else None),
+                            step=1.0
+                        )
+                    with sms3:
+                        sms_all = st.number_input(
+                            "Tous réseaux",
+                            min_value=0.0,
+                            value=(float(sms_data["all_networks"]) if sms_data.get("all_networks") is not None else None),
+                            step=1.0
+                        )
+                    with sms4:
+                        sms_unspecified = st.number_input(
+                            "Non précisés",
+                            min_value=0.0,
+                            value=(float(sms_data["unspecified"]) if sms_data.get("unspecified") is not None else None),
+                            step=1.0
+                        )
+
+                    benefits = st.text_area(
+                        "Autres avantages (un par ligne)",
+                        value="\n".join(selected_offer.get("benefits") or [])
+                    )
+                    conditions = st.text_area(
+                        "Conditions et précisions",
+                        value=selected_offer.get("conditions") or ""
+                    )
+                    reason = st.text_input(
+                        "Motif de la correction (facultatif)"
+                    )
+
+                    submitted = st.form_submit_button(
+                        "Enregistrer les corrections",
+                        type="primary",
+                        use_container_width=True
+                    )
+
+                if submitted:
+                    override_values = {
+                        "name": name,
+                        "description": description,
+                        "price_ariary": price,
+                        "currency": currency,
+                        "category": category,
+                        "family": family,
+                        "subcategory": subcategory or None,
+                        "validity": {
+                            "value": validity_value,
+                            "unit": validity_unit
+                        },
+                        "activation_code": activation_code or None,
+                        "channel": channel or None,
+                        "internet_mb": internet_mb,
+                        "calls_minutes": calls_minutes,
+                        "call_credit_ariary": call_credit,
+                        "sms": {
+                            "same_network": sms_same,
+                            "other_networks": sms_other,
+                            "all_networks": sms_all,
+                            "unspecified": sms_unspecified
+                        },
+                        "benefits": [
+                            line.strip()
+                            for line in benefits.splitlines()
+                            if line.strip()
+                        ],
+                        "conditions": conditions or None
+                    }
+
+                    try:
+                        save_offer_override(
+                            selected_offer_id,
+                            override_values,
+                            reason or None,
+                            st.session_state.admin_token
+                        )
+                        load_dashboard_data.clear()
+                        st.success(
+                            "Les corrections ont été enregistrées et "
+                            "sont désormais prioritaires."
+                        )
+                        st.rerun()
+                    except APIError as error:
+                        st.error(str(error))
+
+                st.divider()
+                admin_section(
+                    "Historique des corrections",
+                    "fa-clock-rotate-left",
+                    "Chaque modification est tracée avec son auteur et sa date"
+                )
                 try:
-                    session = admin_login(username, password)
-                    st.session_state.admin_token = session["access_token"]
-                    st.session_state.admin_username = session["username"]
-                    st.success("Connexion administrateur réussie.")
-                    st.rerun()
-                except APIError as error:
-                    st.error(str(error))
-
-        else:
-
-            head_left, head_right = st.columns([4, 1])
-            with head_left:
-                st.success(
-                    f"Connecté en tant que "
-                    f"{st.session_state.admin_username}"
-                )
-            with head_right:
-                if st.button("Déconnexion", use_container_width=True):
-                    st.session_state.admin_token = None
-                    st.session_state.admin_username = None
-                    st.rerun()
-
-            offer_choices = sorted(
-                offers,
-                key=lambda item: (
-                    item.get("operator", ""),
-                    item.get("name", "")
-                )
-            )
-            offer_ids = [item["id"] for item in offer_choices]
-            selected_offer_id = st.selectbox(
-                "Choisir une offre à modifier",
-                offer_ids,
-                format_func=lambda offer_id: next(
-                    (
-                        f'{item.get("operator")} · {item.get("name")} '
-                        f'(ID {offer_id})'
-                        for item in offer_choices
-                        if item["id"] == offer_id
-                    ),
-                    str(offer_id)
-                )
-            )
-            selected_offer = next(
-                item for item in offer_choices
-                if item["id"] == selected_offer_id
-            )
-
-            st.markdown("#### Informations commerciales")
-            with st.form(f"offer_edit_form_{selected_offer_id}"):
-
-                name = st.text_input(
-                    "Nom de l'offre",
-                    value=selected_offer.get("name") or ""
-                )
-                description = st.text_area(
-                    "Description",
-                    value=selected_offer.get("description") or ""
-                )
-
-                col_price, col_currency = st.columns(2)
-                with col_price:
-                    price = st.number_input(
-                        "Prix",
-                        min_value=0.0,
-                        value=(float(selected_offer["price_ariary"]) if selected_offer.get("price_ariary") is not None else None),
-                        step=100.0
-                    )
-                with col_currency:
-                    currency = st.text_input(
-                        "Devise",
-                        value=selected_offer.get("currency") or "Ar"
-                    )
-
-                col_category, col_family, col_subcategory = st.columns(3)
-                categories_allowed = ["internet", "appels", "sms", "mixte"]
-                families_allowed = ["data", "voix_sms", "mixte"]
-                current_category = selected_offer.get("category") or "internet"
-                current_family = selected_offer.get("family") or "data"
-
-                with col_category:
-                    category = st.selectbox(
-                        "Catégorie",
-                        categories_allowed,
-                        index=(
-                            categories_allowed.index(current_category)
-                            if current_category in categories_allowed else 0
-                        )
-                    )
-                with col_family:
-                    family = st.selectbox(
-                        "Famille",
-                        families_allowed,
-                        index=(
-                            families_allowed.index(current_family)
-                            if current_family in families_allowed else 0
-                        )
-                    )
-                with col_subcategory:
-                    subcategory = st.text_input(
-                        "Sous-catégorie",
-                        value=selected_offer.get("subcategory") or ""
-                    )
-
-                validity = selected_offer.get("validity") or {}
-                col_validity, col_unit = st.columns(2)
-                with col_validity:
-                    validity_value = st.number_input(
-                        "Durée de validité",
-                        min_value=0.0,
-                        value=(float(validity["value"]) if validity.get("value") is not None else None),
-                        step=1.0
-                    )
-                validity_units = [
-                    "jour", "jours", "heure", "heures", "semaine", "mois"
-                ]
-                current_unit = validity.get("unit") or "jour"
-                with col_unit:
-                    validity_unit = st.selectbox(
-                        "Unité de validité",
-                        validity_units,
-                        index=(
-                            validity_units.index(current_unit)
-                            if current_unit in validity_units else 0
-                        )
-                    )
-
-                activation_code = st.text_input(
-                    "Code d'activation",
-                    value=selected_offer.get("activation_code") or ""
-                )
-                channel = st.text_input(
-                    "Canal de souscription",
-                    value=selected_offer.get("channel") or ""
-                )
-
-                st.markdown("#### Avantages et consommations")
-                col_internet, col_calls, col_credit = st.columns(3)
-                with col_internet:
-                    internet_mb = st.number_input(
-                        "Internet (Mo)",
-                        min_value=0.0,
-                        value=(float(selected_offer["internet_mb"]) if selected_offer.get("internet_mb") is not None else None),
-                        step=100.0
-                    )
-                with col_calls:
-                    calls_minutes = st.number_input(
-                        "Appels (minutes)",
-                        min_value=0.0,
-                        value=(float(selected_offer["calls_minutes"]) if selected_offer.get("calls_minutes") is not None else None),
-                        step=1.0
-                    )
-                with col_credit:
-                    call_credit = st.number_input(
-                        "Crédit d'appel (Ar)",
-                        min_value=0.0,
-                        value=(float(selected_offer["call_credit_ariary"]) if selected_offer.get("call_credit_ariary") is not None else None),
-                        step=100.0
-                    )
-
-                sms_data = selected_offer.get("sms") or {}
-                st.markdown("**SMS**")
-                sms1, sms2, sms3, sms4 = st.columns(4)
-                with sms1:
-                    sms_same = st.number_input(
-                        "Même réseau",
-                        min_value=0.0,
-                        value=(float(sms_data["same_network"]) if sms_data.get("same_network") is not None else None),
-                        step=1.0
-                    )
-                with sms2:
-                    sms_other = st.number_input(
-                        "Autres réseaux",
-                        min_value=0.0,
-                        value=(float(sms_data["other_networks"]) if sms_data.get("other_networks") is not None else None),
-                        step=1.0
-                    )
-                with sms3:
-                    sms_all = st.number_input(
-                        "Tous réseaux",
-                        min_value=0.0,
-                        value=(float(sms_data["all_networks"]) if sms_data.get("all_networks") is not None else None),
-                        step=1.0
-                    )
-                with sms4:
-                    sms_unspecified = st.number_input(
-                        "Non précisés",
-                        min_value=0.0,
-                        value=(float(sms_data["unspecified"]) if sms_data.get("unspecified") is not None else None),
-                        step=1.0
-                    )
-
-                benefits = st.text_area(
-                    "Autres avantages (un par ligne)",
-                    value="\n".join(selected_offer.get("benefits") or [])
-                )
-                conditions = st.text_area(
-                    "Conditions et précisions",
-                    value=selected_offer.get("conditions") or ""
-                )
-                reason = st.text_input(
-                    "Motif de la correction (facultatif)"
-                )
-
-                submitted = st.form_submit_button(
-                    "Enregistrer les corrections",
-                    type="primary",
-                    use_container_width=True
-                )
-
-            if submitted:
-                override_values = {
-                    "name": name,
-                    "description": description,
-                    "price_ariary": price,
-                    "currency": currency,
-                    "category": category,
-                    "family": family,
-                    "subcategory": subcategory or None,
-                    "validity": {
-                        "value": validity_value,
-                        "unit": validity_unit
-                    },
-                    "activation_code": activation_code or None,
-                    "channel": channel or None,
-                    "internet_mb": internet_mb,
-                    "calls_minutes": calls_minutes,
-                    "call_credit_ariary": call_credit,
-                    "sms": {
-                        "same_network": sms_same,
-                        "other_networks": sms_other,
-                        "all_networks": sms_all,
-                        "unspecified": sms_unspecified
-                    },
-                    "benefits": [
-                        line.strip()
-                        for line in benefits.splitlines()
-                        if line.strip()
-                    ],
-                    "conditions": conditions or None
-                }
-
-                try:
-                    save_offer_override(
+                    history = get_offer_override_history(
                         selected_offer_id,
-                        override_values,
-                        reason or None,
                         st.session_state.admin_token
                     )
-                    load_dashboard_data.clear()
-                    st.success(
-                        "Les corrections ont été enregistrées et "
-                        "sont désormais prioritaires."
-                    )
-                    st.rerun()
+                    if history.get("history"):
+                        for entry in history["history"]:
+                            with st.expander(
+                                f'{entry["action"].capitalize()} · '
+                                f'{entry["changed_by"]} · {entry["changed_at"]}'
+                            ):
+                                st.write("Anciennes valeurs")
+                                st.json(entry["old_values"])
+                                st.write("Nouvelles valeurs")
+                                st.json(entry["new_values"])
+                                if entry.get("reason"):
+                                    st.caption(f'Motif : {entry["reason"]}')
+                    else:
+                        st.info("Aucune correction enregistrée pour cette offre.")
                 except APIError as error:
                     st.error(str(error))
 
-            st.divider()
-            st.markdown("#### Historique des corrections")
-            try:
-                history = get_offer_override_history(
-                    selected_offer_id,
-                    st.session_state.admin_token
+                st.divider()
+                admin_section(
+                    "Restaurer les données collectées",
+                    "fa-rotate-left",
+                    "Retire les corrections manuelles et réutilise les données des collectes"
                 )
-                if history.get("history"):
-                    for entry in history["history"]:
-                        with st.expander(
-                            f'{entry["action"].capitalize()} · '
-                            f'{entry["changed_by"]} · {entry["changed_at"]}'
-                        ):
-                            st.write("Anciennes valeurs")
-                            st.json(entry["old_values"])
-                            st.write("Nouvelles valeurs")
-                            st.json(entry["new_values"])
-                            if entry.get("reason"):
-                                st.caption(f'Motif : {entry["reason"]}')
-                else:
-                    st.info("Aucune correction enregistrée pour cette offre.")
-            except APIError as error:
-                st.error(str(error))
-
-            st.divider()
-            st.markdown("#### Restaurer les données collectées")
-            restore_reason = st.text_input(
-                "Motif de restauration",
-                key=f"restore_reason_{selected_offer_id}"
-            )
-            if st.button(
-                "Retirer les corrections manuelles",
-                type="secondary",
-                key=f"restore_{selected_offer_id}"
-            ):
-                try:
-                    restore_offer(
-                        selected_offer_id,
-                        restore_reason or None,
-                        st.session_state.admin_token
-                    )
-                    load_dashboard_data.clear()
-                    st.success(
-                        "Les données issues des collectes sont de nouveau "
-                        "utilisées."
-                    )
-                    st.rerun()
-                except APIError as error:
-                    st.error(str(error))
+                restore_reason = st.text_input(
+                    "Motif de restauration",
+                    key=f"restore_reason_{selected_offer_id}"
+                )
+                if st.button(
+                    "Retirer les corrections manuelles",
+                    type="secondary",
+                    key=f"restore_{selected_offer_id}"
+                ):
+                    try:
+                        restore_offer(
+                            selected_offer_id,
+                            restore_reason or None,
+                            st.session_state.admin_token
+                        )
+                        load_dashboard_data.clear()
+                        st.success(
+                            "Les données issues des collectes sont de nouveau "
+                            "utilisées."
+                        )
+                        st.rerun()
+                    except APIError as error:
+                        st.error(str(error))
 
     # ---------- Chargement du logo YAS ----------
 
