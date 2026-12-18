@@ -1,4 +1,3 @@
-
 import os
 from pathlib import Path
 
@@ -34,20 +33,25 @@ class APIError(Exception):
 # CLIENT API
 # ==================================================
 
-def api_get(endpoint):
-    """Effectue une requête GET vers l'API FastAPI."""
+def api_request(method, endpoint, *, json=None, token=None):
+    """Effectue une requête HTTP vers l'API FastAPI."""
 
     url = f"{API_BASE_URL.rstrip('/')}/{endpoint.lstrip('/')}"
+    headers = {}
+
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
 
     try:
-        response = requests.get(
+        response = requests.request(
+            method,
             url,
+            json=json,
+            headers=headers,
             timeout=TIMEOUT
         )
-
         response.raise_for_status()
-
-        return response.json()
+        return response.json() if response.content else {}
 
     except requests.exceptions.ConnectionError as exc:
         raise APIError(
@@ -56,19 +60,35 @@ def api_get(endpoint):
         ) from exc
 
     except requests.exceptions.Timeout as exc:
-        raise APIError(
-            "Le serveur met trop de temps à répondre."
-        ) from exc
+        raise APIError("Le serveur met trop de temps à répondre.") from exc
 
     except requests.exceptions.HTTPError as exc:
+        response = exc.response
+        try:
+            detail = response.json().get("detail", response.text)
+        except ValueError:
+            detail = response.text
         raise APIError(
-            f"Erreur HTTP : {exc.response.status_code}"
+            f"Erreur HTTP {response.status_code} : {detail}"
         ) from exc
 
     except requests.exceptions.RequestException as exc:
-        raise APIError(
-            f"Erreur de communication : {exc}"
-        ) from exc
+        raise APIError(f"Erreur de communication : {exc}") from exc
+
+
+def api_get(endpoint, token=None):
+    """Effectue une requête GET vers l'API FastAPI."""
+    return api_request("GET", endpoint, token=token)
+
+
+def api_post(endpoint, payload=None, token=None):
+    """Effectue une requête POST vers l'API FastAPI."""
+    return api_request("POST", endpoint, json=payload, token=token)
+
+
+def api_put(endpoint, payload=None, token=None):
+    """Effectue une requête PUT vers l'API FastAPI."""
+    return api_request("PUT", endpoint, json=payload, token=token)
 
 
 # ==================================================
@@ -77,17 +97,48 @@ def api_get(endpoint):
 
 def check_api_health():
     """Vérifie que l'API est opérationnelle."""
-
     return api_get("/health")
 
 
 def get_offers():
     """Récupère toutes les offres actives."""
-
     return api_get("/offers")
 
 
 def get_categories():
     """Récupère les catégories et familles disponibles."""
-
     return api_get("/categories")
+
+
+def admin_login(username, password):
+    """Ouvre une session administrateur."""
+    return api_post(
+        "/auth/login",
+        {"username": username, "password": password}
+    )
+
+
+def save_offer_override(offer_id, values, reason, token):
+    """Enregistre les corrections manuelles d'une offre."""
+    return api_put(
+        f"/admin/offers/{offer_id}/override",
+        {"values": values, "reason": reason},
+        token
+    )
+
+
+def get_offer_override_history(offer_id, token):
+    """Récupère le journal des corrections d'une offre."""
+    return api_get(
+        f"/admin/offers/{offer_id}/override/history",
+        token
+    )
+
+
+def restore_offer(offer_id, reason, token):
+    """Retire les corrections manuelles d'une offre."""
+    return api_post(
+        f"/admin/offers/{offer_id}/override/restore",
+        {"reason": reason},
+        token
+    )
