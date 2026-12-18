@@ -1591,7 +1591,7 @@ try:
                     price = st.number_input(
                         "Prix",
                         min_value=0.0,
-                        value=float(selected_offer.get("price_ariary") or 0),
+                        value=(float(selected_offer["price_ariary"]) if selected_offer.get("price_ariary") is not None else None),
                         step=100.0
                     )
                 with col_currency:
@@ -1636,7 +1636,7 @@ try:
                     validity_value = st.number_input(
                         "Durée de validité",
                         min_value=0.0,
-                        value=float(validity.get("value") or 0),
+                        value=(float(validity["value"]) if validity.get("value") is not None else None),
                         step=1.0
                     )
                 validity_units = [
@@ -1668,21 +1668,21 @@ try:
                     internet_mb = st.number_input(
                         "Internet (Mo)",
                         min_value=0.0,
-                        value=float(selected_offer.get("internet_mb") or 0),
+                        value=(float(selected_offer["internet_mb"]) if selected_offer.get("internet_mb") is not None else None),
                         step=100.0
                     )
                 with col_calls:
                     calls_minutes = st.number_input(
                         "Appels (minutes)",
                         min_value=0.0,
-                        value=float(selected_offer.get("calls_minutes") or 0),
+                        value=(float(selected_offer["calls_minutes"]) if selected_offer.get("calls_minutes") is not None else None),
                         step=1.0
                     )
                 with col_credit:
                     call_credit = st.number_input(
                         "Crédit d'appel (Ar)",
                         min_value=0.0,
-                        value=float(selected_offer.get("call_credit_ariary") or 0),
+                        value=(float(selected_offer["call_credit_ariary"]) if selected_offer.get("call_credit_ariary") is not None else None),
                         step=100.0
                     )
 
@@ -1693,28 +1693,28 @@ try:
                     sms_same = st.number_input(
                         "Même réseau",
                         min_value=0.0,
-                        value=float(sms_data.get("same_network") or 0),
+                        value=(float(sms_data["same_network"]) if sms_data.get("same_network") is not None else None),
                         step=1.0
                     )
                 with sms2:
                     sms_other = st.number_input(
                         "Autres réseaux",
                         min_value=0.0,
-                        value=float(sms_data.get("other_networks") or 0),
+                        value=(float(sms_data["other_networks"]) if sms_data.get("other_networks") is not None else None),
                         step=1.0
                     )
                 with sms3:
                     sms_all = st.number_input(
                         "Tous réseaux",
                         min_value=0.0,
-                        value=float(sms_data.get("all_networks") or 0),
+                        value=(float(sms_data["all_networks"]) if sms_data.get("all_networks") is not None else None),
                         step=1.0
                     )
                 with sms4:
                     sms_unspecified = st.number_input(
                         "Non précisés",
                         min_value=0.0,
-                        value=float(sms_data.get("unspecified") or 0),
+                        value=(float(sms_data["unspecified"]) if sms_data.get("unspecified") is not None else None),
                         step=1.0
                     )
 
