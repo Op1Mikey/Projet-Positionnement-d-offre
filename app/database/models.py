@@ -321,3 +321,59 @@ Index("idx_observations_collected_at", Observation.collected_at)
 Index("idx_offers_operator", Offer.operator)
 Index("idx_offer_versions_offer", OfferVersion.offer_id)
 Index("idx_offer_rights_version", OfferRight.offer_version_id)
+
+# =====================================================
+# 8. CORRECTIONS MANUELLES DES OFFRES
+# =====================================================
+
+class OfferManualOverride(Base):
+    """Valeurs administrateur prioritaires sur les données collectées."""
+
+    __tablename__ = "offer_manual_overrides"
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(), primary_key=True)
+    offer_id: Mapped[int] = mapped_column(
+        BigInteger,
+        ForeignKey("offers.id", ondelete="CASCADE"),
+        nullable=False,
+        unique=True,
+    )
+    values: Mapped[dict] = mapped_column(JSONB, nullable=False, default=dict)
+    updated_by: Mapped[str] = mapped_column(String(100), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+    reason: Mapped[str | None] = mapped_column(Text)
+
+    offer = relationship("Offer")
+
+
+class OfferManualOverrideHistory(Base):
+    """Journal immuable des corrections et restaurations administrateur."""
+
+    __tablename__ = "offer_manual_override_history"
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(), primary_key=True)
+    offer_id: Mapped[int] = mapped_column(
+        BigInteger,
+        ForeignKey("offers.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    action: Mapped[str] = mapped_column(String(20), nullable=False)
+    old_values: Mapped[dict] = mapped_column(JSONB, nullable=False, default=dict)
+    new_values: Mapped[dict] = mapped_column(JSONB, nullable=False, default=dict)
+    changed_by: Mapped[str] = mapped_column(String(100), nullable=False)
+    changed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+    reason: Mapped[str | None] = mapped_column(Text)
+
+    offer = relationship("Offer")
+
+    __table_args__ = (
+        CheckConstraint(
+            "action IN ('create', 'update', 'restore')",
+            name="chk_manual_override_action",
+        ),
+        Index("idx_manual_override_history_offer", "offer_id", "changed_at"),
+    )
