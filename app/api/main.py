@@ -4,6 +4,9 @@ from fastapi import Depends, FastAPI, HTTPException, Query
 from sqlalchemy.orm import Session, selectinload
 from app.database.connection import get_db
 from app.database.models import Offer, OfferVersion
+from app.api.admin_auth import router as auth_router
+from app.api.admin_routes import router as admin_router
+from app.processors.consolidation import calculate_metrics
 from decimal import Decimal
 
 # Initialisation de l'API
@@ -12,6 +15,9 @@ app = FastAPI(
     description="API permettant de consulter et comparer les offres Airtel, YAS et Orange à Madagascar.",
     version="1.0.0"
 )
+
+app.include_router(auth_router)
+app.include_router(admin_router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -147,6 +153,13 @@ def serialize_offer(offer):
     result["benefits"] = benefits
     result["description"] = version.description
 
+    # Les corrections administrateur restent prioritaires sur les collectes.
+    if offer.manual_override is not None:
+        result.update(offer.manual_override.override_values)
+
+    # Les indicateurs doivent refléter les valeurs réellement affichées.
+    result["calculated_metrics"] = calculate_metrics(result)
+
     return result
 
 @app.get("/offers")
@@ -175,17 +188,6 @@ def get_offers(
             Offer.operator == operator.strip().upper()
         )
 
-    # Filtrage par catégorie
-    if category and category.strip():
-        query = query.filter(
-            Offer.category == category.strip().lower()
-        )
-    # Filtrage par famille
-    if family and family.strip():
-        query = query.filter(
-            Offer.family == family.strip().lower()
-        )
-
     # Récupération des offres
     db_offers = query.order_by(
         Offer.operator,
@@ -200,10 +202,14 @@ def get_offers(
     ]
 
     # Suppression des éventuelles offres sans version
-    offers = [
-        offer for offer in offers
-        if offer is not None
-    ]
+    offers = [offer for offer in offers if offer is not None]
+
+    # Les filtres de catégorie/famille portent sur les valeurs effectives,
+    # après application des corrections manuelles.
+    if category and category.strip():
+        offers = [o for o in offers if o.get("category") == category.strip().lower()]
+    if family and family.strip():
+        offers = [o for o in offers if o.get("family") == family.strip().lower()]
 
     return {
         "total": len(offers),
@@ -298,26 +304,28 @@ def get_offers_by_operator(
 
 @app.get("/categories")
 def get_categories(db: Session = Depends(get_db)):
-    """Retourne les catégories et familles disponibles."""
+    """Retourne les catégories et familles effectives des offres actives."""
 
-    category_results = (
-        db.query(Offer.category)
+    offers = (
+        db.query(Offer)
+        .options(
+            selectinload(Offer.versions).selectinload(OfferVersion.observation),
+            selectinload(Offer.versions).selectinload(OfferVersion.rights),
+            selectinload(Offer.manual_override),
+        )
         .filter(Offer.is_active.is_(True))
-        .distinct()
-        .order_by(Offer.category)
         .all()
     )
 
-    family_results = (
-        db.query(Offer.family)
-        .filter(Offer.is_active.is_(True))        
-        .distinct()
-        .order_by(Offer.family)
-        .all()
-    )
-
-    categories = [row[0] for row in category_results]
-    families = [row[0] for row in family_results]
+    serialized = [serialize_offer(offer) for offer in offers]
+    categories = sorted({
+        item["category"] for item in serialized
+        if item is not None and item.get("category")
+    })
+    families = sorted({
+        item["family"] for item in serialized
+        if item is not None and item.get("family")
+    })
 
     return {
         "total": len(categories),
@@ -369,16 +377,6 @@ def compare_offers(
         .filter(Offer.is_active.is_(True))
     )
 
-    if category and category.strip():
-        query = query.filter(
-            Offer.category == category.strip().lower()
-        )
-
-    if family and family.strip():
-        query = query.filter(
-            Offer.family == family.strip().lower()
-        )
-
     db_offers = query.all()
 
     offers = [
@@ -386,10 +384,16 @@ def compare_offers(
         for offer in db_offers
     ]
 
+    offers = [offer for offer in offers if offer is not None]
+
+    if category and category.strip():
+        offers = [o for o in offers if o.get("category") == category.strip().lower()]
+    if family and family.strip():
+        offers = [o for o in offers if o.get("family") == family.strip().lower()]
+
     offers = [
         offer for offer in offers
-        if offer is not None
-        and offer.get("calculated_metrics", {}).get(metric) is not None
+        if offer.get("calculated_metrics", {}).get(metric) is not None
     ]
 
     offers.sort(
