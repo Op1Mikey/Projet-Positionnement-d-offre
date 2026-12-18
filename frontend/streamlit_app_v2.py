@@ -1317,7 +1317,7 @@ try:
         unsafe_allow_html=True
     )
 
-    if not filtered_offers:
+    if not filtered_offers and page != "Administration":
         st.warning("Aucune offre ne correspond aux filtres.")
         st.stop()
 
