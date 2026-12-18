@@ -10,7 +10,7 @@ Chaque création, modification ou restauration est inscrite dans `offer_manual_o
 
 ## Configuration du compte administrateur
 
-1. Copier `.env.example` vers `.env`.
+1. Conserver le `.env` actuel du projet et y ajouter les trois variables administrateur ci-dessous. Si aucun `.env` n’existe encore, partir de `.env.example`, puis renseigner les paramètres réels de la base de données.
 2. Installer les dépendances avec `py -m pip install -r requirements.txt`.
 3. Générer un hash Argon2 pour le mot de passe choisi :
 
