@@ -178,8 +178,8 @@ def get_offers(
         ),
         selectinload(Offer.versions).selectinload(
             OfferVersion.rights
-        )
-        ,selectinload(Offer.manual_override)
+        ),
+        selectinload(Offer.manual_override)
     ).filter(
         Offer.is_active.is_(True)
     )
@@ -233,7 +233,8 @@ def get_offer(
             ),
             selectinload(Offer.versions).selectinload(
                 OfferVersion.rights
-            )
+            ),
+            selectinload(Offer.manual_override)
         )
         .filter(
             Offer.id == offer_id,
