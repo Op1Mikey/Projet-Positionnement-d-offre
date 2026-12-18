@@ -8,7 +8,11 @@ from frontend.services.api import (
     APIError,
     check_api_health,
     get_offers,
-    get_categories
+    get_categories,
+    admin_login,
+    save_offer_override,
+    get_offer_override_history,
+    restore_offer
 )
 
 from frontend.components.charts_v2 import (
@@ -899,6 +903,12 @@ if "page" not in st.session_state:
 if "refresh_count" not in st.session_state:
     st.session_state.refresh_count = 0
 
+if "admin_token" not in st.session_state:
+    st.session_state.admin_token = None
+
+if "admin_username" not in st.session_state:
+    st.session_state.admin_username = None
+
 
 # ==================================================
 # FONCTIONS UTILITAIRES
@@ -1125,6 +1135,7 @@ PAGES = {
     "Vue générale": "fa-chart-pie",
     "Offres": "fa-table-list",
     "Comparaison": "fa-scale-balanced",
+    "Administration": "fa-user-shield",
 }
 
 with st.sidebar:
@@ -1488,6 +1499,341 @@ try:
                     create_top_internet_chart(filtered_offers),
                     "Aucun volume Internet disponible."
                 )
+
+    # ==================================================
+    # PAGE : ADMINISTRATION DES OFFRES
+    # ==================================================
+
+    elif page == "Administration":
+
+        st.subheader("Espace administrateur")
+        st.caption(
+            "Les corrections enregistrées restent prioritaires sur les "
+            "prochaines collectes automatiques. L'opérateur et l'identifiant "
+            "externe ne sont pas modifiables."
+        )
+
+        if not st.session_state.admin_token:
+
+            with st.form("admin_login_form"):
+                st.markdown("### Connexion administrateur")
+                username = st.text_input("Identifiant")
+                password = st.text_input("Mot de passe", type="password")
+                login_submitted = st.form_submit_button(
+                    "Se connecter",
+                    use_container_width=True
+                )
+
+            if login_submitted:
+                try:
+                    session = admin_login(username, password)
+                    st.session_state.admin_token = session["access_token"]
+                    st.session_state.admin_username = session["username"]
+                    st.success("Connexion administrateur réussie.")
+                    st.rerun()
+                except APIError as error:
+                    st.error(str(error))
+
+        else:
+
+            head_left, head_right = st.columns([4, 1])
+            with head_left:
+                st.success(
+                    f"Connecté en tant que "
+                    f"{st.session_state.admin_username}"
+                )
+            with head_right:
+                if st.button("Déconnexion", use_container_width=True):
+                    st.session_state.admin_token = None
+                    st.session_state.admin_username = None
+                    st.rerun()
+
+            offer_choices = sorted(
+                offers,
+                key=lambda item: (
+                    item.get("operator", ""),
+                    item.get("name", "")
+                )
+            )
+            offer_ids = [item["id"] for item in offer_choices]
+            selected_offer_id = st.selectbox(
+                "Choisir une offre à modifier",
+                offer_ids,
+                format_func=lambda offer_id: next(
+                    (
+                        f'{item.get("operator")} · {item.get("name")} '
+                        f'(ID {offer_id})'
+                        for item in offer_choices
+                        if item["id"] == offer_id
+                    ),
+                    str(offer_id)
+                )
+            )
+            selected_offer = next(
+                item for item in offer_choices
+                if item["id"] == selected_offer_id
+            )
+
+            st.markdown("#### Informations commerciales")
+            with st.form(f"offer_edit_form_{selected_offer_id}"):
+
+                name = st.text_input(
+                    "Nom de l'offre",
+                    value=selected_offer.get("name") or ""
+                )
+                description = st.text_area(
+                    "Description",
+                    value=selected_offer.get("description") or ""
+                )
+
+                col_price, col_currency = st.columns(2)
+                with col_price:
+                    price = st.number_input(
+                        "Prix",
+                        min_value=0.0,
+                        value=float(selected_offer.get("price_ariary") or 0),
+                        step=100.0
+                    )
+                with col_currency:
+                    currency = st.text_input(
+                        "Devise",
+                        value=selected_offer.get("currency") or "Ar"
+                    )
+
+                col_category, col_family, col_subcategory = st.columns(3)
+                categories_allowed = ["internet", "appels", "sms", "mixte"]
+                families_allowed = ["data", "voix_sms", "mixte"]
+                current_category = selected_offer.get("category") or "internet"
+                current_family = selected_offer.get("family") or "data"
+
+                with col_category:
+                    category = st.selectbox(
+                        "Catégorie",
+                        categories_allowed,
+                        index=(
+                            categories_allowed.index(current_category)
+                            if current_category in categories_allowed else 0
+                        )
+                    )
+                with col_family:
+                    family = st.selectbox(
+                        "Famille",
+                        families_allowed,
+                        index=(
+                            families_allowed.index(current_family)
+                            if current_family in families_allowed else 0
+                        )
+                    )
+                with col_subcategory:
+                    subcategory = st.text_input(
+                        "Sous-catégorie",
+                        value=selected_offer.get("subcategory") or ""
+                    )
+
+                validity = selected_offer.get("validity") or {}
+                col_validity, col_unit = st.columns(2)
+                with col_validity:
+                    validity_value = st.number_input(
+                        "Durée de validité",
+                        min_value=0.0,
+                        value=float(validity.get("value") or 0),
+                        step=1.0
+                    )
+                validity_units = [
+                    "jour", "jours", "heure", "heures", "semaine", "mois"
+                ]
+                current_unit = validity.get("unit") or "jour"
+                with col_unit:
+                    validity_unit = st.selectbox(
+                        "Unité de validité",
+                        validity_units,
+                        index=(
+                            validity_units.index(current_unit)
+                            if current_unit in validity_units else 0
+                        )
+                    )
+
+                activation_code = st.text_input(
+                    "Code d'activation",
+                    value=selected_offer.get("activation_code") or ""
+                )
+                channel = st.text_input(
+                    "Canal de souscription",
+                    value=selected_offer.get("channel") or ""
+                )
+
+                st.markdown("#### Avantages et consommations")
+                col_internet, col_calls, col_credit = st.columns(3)
+                with col_internet:
+                    internet_mb = st.number_input(
+                        "Internet (Mo)",
+                        min_value=0.0,
+                        value=float(selected_offer.get("internet_mb") or 0),
+                        step=100.0
+                    )
+                with col_calls:
+                    calls_minutes = st.number_input(
+                        "Appels (minutes)",
+                        min_value=0.0,
+                        value=float(selected_offer.get("calls_minutes") or 0),
+                        step=1.0
+                    )
+                with col_credit:
+                    call_credit = st.number_input(
+                        "Crédit d'appel (Ar)",
+                        min_value=0.0,
+                        value=float(selected_offer.get("call_credit_ariary") or 0),
+                        step=100.0
+                    )
+
+                sms_data = selected_offer.get("sms") or {}
+                st.markdown("**SMS**")
+                sms1, sms2, sms3, sms4 = st.columns(4)
+                with sms1:
+                    sms_same = st.number_input(
+                        "Même réseau",
+                        min_value=0.0,
+                        value=float(sms_data.get("same_network") or 0),
+                        step=1.0
+                    )
+                with sms2:
+                    sms_other = st.number_input(
+                        "Autres réseaux",
+                        min_value=0.0,
+                        value=float(sms_data.get("other_networks") or 0),
+                        step=1.0
+                    )
+                with sms3:
+                    sms_all = st.number_input(
+                        "Tous réseaux",
+                        min_value=0.0,
+                        value=float(sms_data.get("all_networks") or 0),
+                        step=1.0
+                    )
+                with sms4:
+                    sms_unspecified = st.number_input(
+                        "Non précisés",
+                        min_value=0.0,
+                        value=float(sms_data.get("unspecified") or 0),
+                        step=1.0
+                    )
+
+                benefits = st.text_area(
+                    "Autres avantages (un par ligne)",
+                    value="\n".join(selected_offer.get("benefits") or [])
+                )
+                conditions = st.text_area(
+                    "Conditions et précisions",
+                    value=selected_offer.get("conditions") or ""
+                )
+                reason = st.text_input(
+                    "Motif de la correction (facultatif)"
+                )
+
+                submitted = st.form_submit_button(
+                    "Enregistrer les corrections",
+                    type="primary",
+                    use_container_width=True
+                )
+
+            if submitted:
+                override_values = {
+                    "name": name,
+                    "description": description,
+                    "price_ariary": price,
+                    "currency": currency,
+                    "category": category,
+                    "family": family,
+                    "subcategory": subcategory or None,
+                    "validity": {
+                        "value": validity_value,
+                        "unit": validity_unit
+                    },
+                    "activation_code": activation_code or None,
+                    "channel": channel or None,
+                    "internet_mb": internet_mb,
+                    "calls_minutes": calls_minutes,
+                    "call_credit_ariary": call_credit,
+                    "sms": {
+                        "same_network": sms_same,
+                        "other_networks": sms_other,
+                        "all_networks": sms_all,
+                        "unspecified": sms_unspecified
+                    },
+                    "benefits": [
+                        line.strip()
+                        for line in benefits.splitlines()
+                        if line.strip()
+                    ],
+                    "conditions": conditions or None
+                }
+
+                try:
+                    save_offer_override(
+                        selected_offer_id,
+                        override_values,
+                        reason or None,
+                        st.session_state.admin_token
+                    )
+                    load_dashboard_data.clear()
+                    st.success(
+                        "Les corrections ont été enregistrées et "
+                        "sont désormais prioritaires."
+                    )
+                    st.rerun()
+                except APIError as error:
+                    st.error(str(error))
+
+            st.divider()
+            st.markdown("#### Historique des corrections")
+            try:
+                history = get_offer_override_history(
+                    selected_offer_id,
+                    st.session_state.admin_token
+                )
+                if history.get("history"):
+                    for entry in history["history"]:
+                        with st.expander(
+                            f'{entry["action"].capitalize()} · '
+                            f'{entry["changed_by"]} · {entry["changed_at"]}'
+                        ):
+                            st.write("Anciennes valeurs")
+                            st.json(entry["old_values"])
+                            st.write("Nouvelles valeurs")
+                            st.json(entry["new_values"])
+                            if entry.get("reason"):
+                                st.caption(f'Motif : {entry["reason"]}')
+                else:
+                    st.info("Aucune correction enregistrée pour cette offre.")
+            except APIError as error:
+                st.error(str(error))
+
+            st.divider()
+            st.markdown("#### Restaurer les données collectées")
+            restore_reason = st.text_input(
+                "Motif de restauration",
+                key=f"restore_reason_{selected_offer_id}"
+            )
+            if st.button(
+                "Retirer les corrections manuelles",
+                type="secondary",
+                key=f"restore_{selected_offer_id}"
+            ):
+                try:
+                    restore_offer(
+                        selected_offer_id,
+                        restore_reason or None,
+                        st.session_state.admin_token
+                    )
+                    load_dashboard_data.clear()
+                    st.success(
+                        "Les données issues des collectes sont de nouveau "
+                        "utilisées."
+                    )
+                    st.rerun()
+                except APIError as error:
+                    st.error(str(error))
+
     # ---------- Chargement du logo YAS ----------
 
     logo_path = "frontend/assets/yas.logo.png"
