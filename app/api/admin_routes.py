@@ -1,5 +1,6 @@
 """Routes protégées de correction et d'audit des offres."""
 
+import math
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -42,6 +43,18 @@ ALLOWED_FAMILIES = {"data", "voix_sms", "mixte"}
 class OverrideRequest(BaseModel):
     values: dict[str, Any] = Field(min_length=1)
     reason: str | None = Field(default=None, max_length=1000)
+
+
+def is_valid_non_negative_number(value: Any) -> bool:
+    """Vérifie qu'une valeur numérique est finie et positive ou nulle."""
+
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+
+    if isinstance(value, float) and not math.isfinite(value):
+        return False
+
+    return value >= 0
 
 
 class RestoreRequest(BaseModel):
@@ -101,11 +114,7 @@ def validate_override_values(values: dict[str, Any]) -> None:
     ):
         if field in values:
             value = values[field]
-            if value is not None and (
-                isinstance(value, bool)
-                or not isinstance(value, (int, float))
-                or value < 0
-            ):
+            if value is not None and not is_valid_non_negative_number(value):
                 raise HTTPException(
                     status_code=422,
                     detail=f"Le champ {field} doit être un nombre positif ou nul.",
@@ -113,12 +122,22 @@ def validate_override_values(values: dict[str, Any]) -> None:
 
     if "validity" in values:
         validity = values["validity"]
+
         if not isinstance(validity, dict) or set(validity) - {"value", "unit"}:
             raise HTTPException(
                 status_code=422,
-                detail="Le champ validity doit contenir value et unit.",
+                detail="Le champ validity doit contenir uniquement value et unit.",
             )
+
+        value = validity.get("value")
         unit = validity.get("unit")
+
+        if value is not None and not is_valid_non_negative_number(value):
+            raise HTTPException(
+                status_code=422,
+                detail="La valeur de validité doit être un nombre positif ou nul.",
+            )
+
         if unit is not None and not isinstance(unit, str):
             raise HTTPException(
                 status_code=422,
@@ -143,11 +162,7 @@ def validate_override_values(values: dict[str, Any]) -> None:
         if not isinstance(sms, dict) or set(sms) - allowed_sms:
             raise HTTPException(status_code=422, detail="Structure SMS invalide.")
         for quantity in sms.values():
-            if quantity is not None and (
-                isinstance(quantity, bool)
-                or not isinstance(quantity, (int, float))
-                or quantity < 0
-            ):
+            if quantity is not None and not is_valid_non_negative_number(quantity):
                 raise HTTPException(
                     status_code=422,
                     detail="Les quantités SMS doivent être positives ou nulles.",
