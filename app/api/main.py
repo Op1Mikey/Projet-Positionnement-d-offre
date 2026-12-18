@@ -94,7 +94,7 @@ def serialize_offer(offer):
         "name": version.offer_name,
         "price_ariary": json_number(version.price),
         "currency": getattr(version, "currency", "Ar") or "Ar",
-        "channel": getattr(version, "channel", None),
+        "channel": getattr(version, "channel", None) or payload.get("channel"),
         "validity": {
             "value": json_number(version.validity_value),
             "unit": version.validity_unit
@@ -157,7 +157,10 @@ def serialize_offer(offer):
 
     result["sms"] = sms
     result["benefits"] = benefits
-    result["conditions"] = " ; ".join(dict.fromkeys(conditions)) or None
+    result["conditions"] = (
+        " ; ".join(dict.fromkeys(conditions))
+        or payload.get("conditions")
+    )
     result["description"] = version.description
 
     # Les corrections administrateur restent prioritaires sur les collectes.
