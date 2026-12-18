@@ -154,8 +154,9 @@ def serialize_offer(offer):
     result["description"] = version.description
 
     # Les corrections administrateur restent prioritaires sur les collectes.
-    if offer.manual_override is not None:
-        result.update(offer.manual_override.override_values)
+    manual_override = getattr(offer, "manual_override", None)
+    if manual_override is not None:
+        result.update(manual_override.override_values)
 
     # Les indicateurs doivent refléter les valeurs réellement affichées.
     result["calculated_metrics"] = calculate_metrics(result)
