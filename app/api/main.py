@@ -274,8 +274,8 @@ def get_offers_by_operator(
         ),
         selectinload(Offer.versions).selectinload(
             OfferVersion.rights
-        )
-        ,selectinload(Offer.manual_override)
+        ),
+        selectinload(Offer.manual_override)
     )
 
     db_offers = query.filter(
@@ -376,7 +376,8 @@ def compare_offers(
             ),
             selectinload(Offer.versions).selectinload(
                 OfferVersion.rights
-            )
+            ),
+            selectinload(Offer.manual_override)
         )
         .filter(Offer.is_active.is_(True))
     )
