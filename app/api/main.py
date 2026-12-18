@@ -93,6 +93,8 @@ def serialize_offer(offer):
         "subcategory": offer.subcategory,
         "name": version.offer_name,
         "price_ariary": json_number(version.price),
+        "currency": getattr(version, "currency", "Ar") or "Ar",
+        "channel": getattr(version, "channel", None),
         "validity": {
             "value": json_number(version.validity_value),
             "unit": version.validity_unit
@@ -128,6 +130,7 @@ def serialize_offer(offer):
     sms = {field: None for field in sms_fields.values()}
 
     benefits = []
+    conditions = []
 
     for right in rights:
 
@@ -146,11 +149,15 @@ def serialize_offer(offer):
             if field:
                 sms[field] = json_number(right.quantity)
 
-        elif right.right_type == "other" and right.description:
+        elif right.right_type in ("other", "social") and right.description:
             benefits.append(right.description)
+
+        if getattr(right, "conditions", None):
+            conditions.append(right.conditions)
 
     result["sms"] = sms
     result["benefits"] = benefits
+    result["conditions"] = " ; ".join(dict.fromkeys(conditions)) or None
     result["description"] = version.description
 
     # Les corrections administrateur restent prioritaires sur les collectes.
