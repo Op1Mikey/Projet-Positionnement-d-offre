@@ -44,6 +44,10 @@ class OverrideRequest(BaseModel):
     reason: str | None = Field(default=None, max_length=1000)
 
 
+class RestoreRequest(BaseModel):
+    reason: str | None = Field(default=None, max_length=1000)
+
+
 def validate_override_values(values: dict[str, Any]) -> None:
     unknown = set(values) - ALLOWED_FIELDS
     if unknown:
@@ -246,7 +250,7 @@ def get_offer_override_history(
 @router.post("/offers/{offer_id}/override/restore")
 def restore_scraped_offer(
     offer_id: int,
-    reason: str | None = None,
+    payload: RestoreRequest,
     db: Session = Depends(get_db),
     admin: str = Depends(require_admin),
 ):
@@ -270,7 +274,7 @@ def restore_scraped_offer(
             old_values=old_values,
             new_values={},
             changed_by=admin,
-            reason=reason,
+            reason=payload.reason,
         )
     )
     db.delete(override)
