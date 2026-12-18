@@ -1,10 +1,11 @@
 import pytest
+from types import SimpleNamespace
 from fastapi.testclient import TestClient
 from fastapi import HTTPException
 from fastapi.security import HTTPAuthorizationCredentials
 from pwdlib import PasswordHash
 
-from app.api.main import app
+from app.api.main import app, serialize_offer
 from app.api.admin_auth import require_admin
 from app.api.admin_routes import validate_override_values
 
@@ -132,3 +133,51 @@ def test_override_validation_rejects_invalid_fields(values):
         validate_override_values(values)
 
     assert error.value.status_code == 422
+
+
+
+def test_restore_endpoint_requires_authentication():
+    response = client.post(
+        "/admin/offers/1/override/restore",
+        json={"reason": "Test"},
+    )
+
+    assert response.status_code == 401
+
+
+def test_serialize_offer_applies_manual_values_and_recalculates_metrics():
+    version = SimpleNamespace(
+        version_number=1,
+        id=1,
+        observation=None,
+        offer_name="Nom collecté",
+        price=1000,
+        validity_value=7,
+        validity_unit="jours",
+        activation_code=None,
+        description="Description collectée",
+        rights=[],
+    )
+    offer = SimpleNamespace(
+        id=10,
+        operator="YAS",
+        category="internet",
+        family="data",
+        subcategory=None,
+        versions=[version],
+        manual_override=SimpleNamespace(
+            override_values={
+                "name": "Nom corrigé",
+                "price_ariary": 2000,
+                "internet_mb": 1000,
+                "category": "mixte",
+            }
+        ),
+    )
+
+    result = serialize_offer(offer)
+
+    assert result["name"] == "Nom corrigé"
+    assert result["category"] == "mixte"
+    assert result["price_ariary"] == 2000
+    assert result["calculated_metrics"]["price_per_go_ariary"] == 2000
