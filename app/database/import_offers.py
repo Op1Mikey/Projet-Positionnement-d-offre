@@ -162,21 +162,21 @@ def validate_pipeline_statuses(offers):
                         f"{collection.get('source_name')}"
                     )
 
-            # Vérification du nombre d'offres de la sous-collecte
-            subcollection_count = collection.get("offers_found")
+                # Vérification du nombre d'offres de la sous-collecte
+                subcollection_count = collection.get("offers_found")
 
-            if (
-                not isinstance(subcollection_count, int)
-                or isinstance(subcollection_count, bool)
-                or subcollection_count < 0
-            ):
-                raise ValueError(
-                    f"Nombre d'offres invalide dans une "
-                    f"sous-collecte YAS : "
-                    f"{collection.get('source_name')}."
-                )
+                if (
+                    not isinstance(subcollection_count, int)
+                    or isinstance(subcollection_count, bool)
+                    or subcollection_count < 0
+                ):
+                    raise ValueError(
+                        f"Nombre d'offres invalide dans une "
+                        f"sous-collecte YAS : "
+                        f"{collection.get('source_name')}."
+                    )
 
-            collection_count += subcollection_count
+                collection_count += subcollection_count
 
         else:
             collection_count = collection_data.get("offers_found")

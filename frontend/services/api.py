@@ -142,3 +142,8 @@ def restore_offer(offer_id, reason, token):
         {"reason": reason},
         token
     )
+
+def get_new_offers():
+    """Récupère les offres découvertes aujourd'hui."""
+
+    return api_get("/stats/new-offers")

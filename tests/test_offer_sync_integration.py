@@ -8,7 +8,10 @@ from decimal import Decimal
 import app.database.import_offers as sync_module
 from app.database.import_offers import generate_hash
 from app.database.connection import engine
-from app.api.main import serialize_offer
+from app.api.main import (
+    serialize_offer,
+    get_new_offers
+)
 from app.database.import_offers import (
     extract_external_id,
     find_existing_offer,
@@ -1334,3 +1337,32 @@ def test_manual_override_remains_prioritary_after_sync(
             result["calculated_metrics"]["price_per_go_ariary"]
             == 122.07
         )
+
+def test_new_offers_are_counted_once(sync_environment, monkeypatch):
+    """Ni le premier import ni les re-collectes ne gonflent le compteur."""
+
+    first = {
+        **TEST_OFFER,
+        "name": "TEST - Offre initiale",
+        "source_url": "https://example.test/nouvelles-offres",
+    }
+    second = {**first, "name": "TEST - Offre suivante"}
+
+    def new_ids():
+        with SQLAlchemySession(
+            bind=sync_environment,
+            join_transaction_mode="create_savepoint",
+        ) as db:
+            return {item["id"] for item in get_new_offers(db)["offers"]}
+
+    before = new_ids()
+
+    run_sync(monkeypatch, [first])
+    assert new_ids() == before
+
+    run_sync(monkeypatch, [first, second])
+    after = new_ids()
+    assert len(after - before) == 1
+
+    run_sync(monkeypatch, [first, second])
+    assert new_ids() == after

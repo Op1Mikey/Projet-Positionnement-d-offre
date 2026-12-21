@@ -12,9 +12,12 @@ from frontend.services.api import (
     admin_login,
     save_offer_override,
     get_offer_override_history,
+    get_new_offers,
     restore_offer
 )
 
+from frontend.components.comparison import build_comparison_table
+from frontend.components.offers_table import offers_table
 from frontend.components.charts_v2 import (
     create_operator_chart,
     create_category_chart,
@@ -1599,8 +1602,9 @@ def load_dashboard_data():
 
     offers_data = get_offers()
     categories_data = get_categories()
+    new_offers_data = get_new_offers()
 
-    return offers_data, categories_data
+    return offers_data, categories_data, new_offers_data
 
 
 def format_validity(validity):
@@ -1913,6 +1917,32 @@ def show_chart(fig, empty_message):
     else:
         st.info(empty_message)
 
+@st.dialog("Comparaison des offres", width="large")
+def show_comparison(offers):
+    """Fenêtre de comparaison des offres sélectionnées."""
+
+    st.markdown(
+        html_table(build_comparison_table(offers), max_height=480),
+        unsafe_allow_html=True
+    )
+
+    if st.button("← Retour à la liste"):
+        st.rerun()
+
+
+def offers_selection_table(offers, offers_df):
+    """Tableau à sélection multiple, cohérent avec les filtres."""
+
+    selected = offers_table(
+        ids=[offer["id"] for offer in offers],
+        columns=list(offers_df.columns),
+        rows=[
+            [fmt(value) for value in row]
+            for row in offers_df.itertuples(index=False)
+        ]
+    )
+
+    return [offer for offer in offers if offer["id"] in selected]
 
 # ==================================================
 # SIDEBAR DE NAVIGATION
@@ -2015,7 +2045,7 @@ try:
         st.error("Le backend n'est pas opérationnel.")
         st.stop()
 
-    offers_data, categories_data = load_dashboard_data()
+    offers_data, categories_data, new_offers_data = load_dashboard_data()
 
     offers = offers_data.get("offers", [])
     total_offers = offers_data.get("total", len(offers))
@@ -2125,7 +2155,6 @@ try:
 
     if page == "Vue générale":
 
-        prices = df["price_ariary"]
         internet = df["internet_mb"]
         calls = df["calls_minutes"]
 
@@ -2145,14 +2174,17 @@ try:
             unsafe_allow_html=True
         )
 
+        new_ids = {o["id"] for o in new_offers_data.get("offers", [])}
+        new_df = df[df["id"].isin(new_ids)]
+
         k2.markdown(
             kpi_card(
-                "Prix moyen (Ar)",
-                fmt(round(prices.mean(), 0)),
+                "Nouvelles offres",
+                fmt(len(new_df)),
                 [
-                    ("Min", fmt(prices.min())),
-                    ("Médiane", fmt(round(prices.median(), 0))),
-                    ("Max", fmt(prices.max())),
+                    ("YAS", fmt((new_df["operator"] == "YAS").sum())),
+                    ("Airtel", fmt((new_df["operator"] == "AIRTEL").sum())),
+                    ("Orange", fmt((new_df["operator"] == "ORANGE").sum())),
                 ],
                 "blue"
             ),
@@ -2224,10 +2256,19 @@ try:
                 "Liste détaillée des offres",
                 f"{len(offers_df)} offre(s)"
             )
-            st.markdown(
-                html_table(offers_df, max_height=520),
-                unsafe_allow_html=True
+            selected = offers_selection_table(filtered_offers, offers_df)
+
+            st.caption(
+                f"{len(selected)} offre(s) sélectionnée(s). "
+                "Cochez-en au moins deux pour comparer."
             )
+
+            if st.button(
+                "Comparer la sélection",
+                type="primary",
+                disabled=len(selected) < 2
+            ):
+                show_comparison(selected)
 
         st.write("")
 

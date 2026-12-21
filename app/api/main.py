@@ -3,11 +3,16 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi import Depends, FastAPI, HTTPException, Query
 from sqlalchemy.orm import Session, selectinload
 from app.database.connection import get_db
-from app.database.models import Offer, OfferVersion
+from app.database.models import CollectionRun, Observation, Offer, OfferVersion
 from app.api.admin_auth import router as auth_router
 from app.api.admin_routes import router as admin_router
 from app.processors.consolidation import calculate_metrics
 from decimal import Decimal
+from datetime import datetime, timedelta, timezone
+from sqlalchemy import func, select
+
+# Madagascar est en UTC+3 toute l'année
+MADAGASCAR_TZ = timezone(timedelta(hours=3))
 
 # Initialisation de l'API
 app = FastAPI(
@@ -226,6 +231,49 @@ def get_offers(
     return {
         "total": len(offers),
         "offers": offers
+    }
+
+@app.get("/stats/new-offers")
+def get_new_offers(db: Session = Depends(get_db)):
+    """Retourne les offres actives découvertes aujourd'hui."""
+
+    start = datetime.now(MADAGASCAR_TZ).replace(
+        hour=0, minute=0, second=0, microsecond=0
+    )
+
+    # Le premier import d'une source sert de référence
+    first_runs = select(func.min(CollectionRun.id)).group_by(
+        CollectionRun.source_id
+    )
+
+    initial_offer_ids = (
+        select(OfferVersion.offer_id)
+        .join(Observation, Observation.id == OfferVersion.observation_id)
+        .where(
+            OfferVersion.version_number == 1,
+            Observation.collection_run_id.in_(first_runs)
+        )
+    )
+
+    rows = (
+        db.query(Offer.id, Offer.operator)
+        .filter(
+            Offer.is_active.is_(True),
+            Offer.created_at >= start,
+            Offer.created_at < start + timedelta(days=1),
+            Offer.id.not_in(initial_offer_ids)
+        )
+        .order_by(Offer.id)
+        .all()
+    )
+
+    return {
+        "date": start.date().isoformat(),
+        "total": len(rows),
+        "offers": [
+            {"id": row.id, "operator": row.operator}
+            for row in rows
+        ]
     }
 
 @app.get("/offers/{offer_id}")
