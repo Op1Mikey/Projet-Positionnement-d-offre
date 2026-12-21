@@ -2,12 +2,13 @@ from copy import deepcopy
 
 import pytest
 from sqlalchemy import func, select, update
-from sqlalchemy.orm import Session as SQLAlchemySession
+from sqlalchemy.orm import Session as SQLAlchemySession, selectinload
 from decimal import Decimal
 
 import app.database.import_offers as sync_module
 from app.database.import_offers import generate_hash
 from app.database.connection import engine
+from app.api.main import serialize_offer
 from app.database.import_offers import (
     extract_external_id,
     find_existing_offer,
@@ -20,6 +21,7 @@ from app.database.models import (
     Source,
     Observation,
     OfferSourceTracking,
+    OfferManualOverride,
 )
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -1230,3 +1232,105 @@ def test_import_offers_rejects_offer_without_name(monkeypatch):
 
     with pytest.raises(ValueError, match="ne possède pas de nom"):
         sync_module.import_offers()
+
+
+def test_manual_override_remains_prioritary_after_sync(
+    sync_environment, monkeypatch
+):
+    """Une correction manuelle reste prioritaire après une nouvelle collecte."""
+
+    first_offer = deepcopy(TEST_OFFER)
+
+    modified_offer = deepcopy(TEST_OFFER)
+    modified_offer["price_ariary"] = 200
+    modified_offer["internet_mb"] = 2048
+
+    # 1. Première synchronisation.
+    run_sync(monkeypatch, [first_offer])
+
+    # 2. Création d'une correction manuelle.
+    with SQLAlchemySession(
+        bind=sync_environment,
+        join_transaction_mode="create_savepoint",
+    ) as db:
+        offer = db.scalar(
+            select(Offer)
+            .join(Offer.versions)
+            .where(
+                Offer.operator == "YAS",
+                OfferVersion.offer_name == TEST_OFFER["name"],
+            )
+            .distinct()
+        )
+
+        assert offer is not None
+
+        offer.manual_override = OfferManualOverride(
+            override_values={
+                "price_ariary": 500,
+                "internet_mb": 4096,
+            },
+            updated_by="admin",
+            reason="Test de priorité après synchronisation",
+        )
+
+        db.commit()
+
+    # 3. Nouvelle collecte avec des données commerciales différentes.
+    run_sync(monkeypatch, [modified_offer])
+
+    # 4. Vérification de la persistance et de la sérialisation.
+    with SQLAlchemySession(
+        bind=sync_environment,
+        join_transaction_mode="create_savepoint",
+    ) as db:
+        offer = db.scalar(
+            select(Offer)
+            .options(
+                selectinload(Offer.versions).selectinload(
+                    OfferVersion.observation
+                ),
+                selectinload(Offer.versions).selectinload(
+                    OfferVersion.rights
+                ),
+                selectinload(Offer.manual_override),
+            )
+            .join(Offer.versions)
+            .where(
+                Offer.operator == "YAS",
+                OfferVersion.offer_name == TEST_OFFER["name"],
+            )
+            .distinct()
+        )
+
+        assert offer is not None
+        assert offer.manual_override is not None
+
+        # La nouvelle version collectée doit bien exister.
+        assert len(offer.versions) == 2
+
+        latest_version = max(
+            offer.versions,
+            key=lambda version: version.version_number,
+        )
+
+        assert float(latest_version.price) == 200.0
+        assert float(latest_version.rights[0].quantity) == 2048.0
+
+        # La correction manuelle doit rester enregistrée.
+        assert offer.manual_override.override_values == {
+            "price_ariary": 500,
+            "internet_mb": 4096,
+        }
+
+        # Les valeurs affichées doivent rester celles de la correction.
+        result = serialize_offer(offer)
+
+        assert result["price_ariary"] == 500
+        assert result["internet_mb"] == 4096
+
+        # Les métriques doivent être recalculées avec les valeurs corrigées.
+        assert (
+            result["calculated_metrics"]["price_per_go_ariary"]
+            == 122.07
+        )
