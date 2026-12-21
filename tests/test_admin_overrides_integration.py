@@ -275,3 +275,69 @@ def test_admin_override_complete_lifecycle(admin_api_environment):
     assert restore_entry["reason"] == (
         "Restauration des données collectées"
     )
+
+
+def test_admin_override_rejects_inactive_offer(admin_api_environment):
+    """Une offre inactive ne peut pas recevoir de correction."""
+
+    client = admin_api_environment["client"]
+    offer_id = admin_api_environment["offer_id"]
+    headers = admin_api_environment["headers"]
+    connection = admin_api_environment["connection"]
+
+    connection.execute(
+        Offer.__table__.update()
+        .where(Offer.id == offer_id)
+        .values(is_active=False)
+    )
+
+    response = client.put(
+        f"/admin/offers/{offer_id}/override",
+        headers=headers,
+        json={
+            "values": {"price_ariary": 2000},
+            "reason": "Test offre inactive",
+        },
+    )
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Offre active introuvable."
+
+
+def test_restore_without_active_override_returns_404(admin_api_environment):
+    """Une restauration sans correction active est refusée."""
+
+    client = admin_api_environment["client"]
+    offer_id = admin_api_environment["offer_id"]
+    headers = admin_api_environment["headers"]
+
+    response = client.post(
+        f"/admin/offers/{offer_id}/override/restore",
+        headers=headers,
+        json={"reason": "Test restauration sans correction"},
+    )
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == (
+        "Aucune correction manuelle active pour cette offre."
+    )
+
+
+def test_override_history_for_unknown_offer_returns_404(
+    admin_api_environment,
+):
+    """L'historique d'une offre inexistante est refusé."""
+
+    client = admin_api_environment["client"]
+    offer_id = admin_api_environment["offer_id"]
+    headers = admin_api_environment["headers"]
+
+    unknown_offer_id = offer_id + 10_000_000
+
+    response = client.get(
+        f"/admin/offers/{unknown_offer_id}/override/history",
+        headers=headers,
+    )
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Offre introuvable."
