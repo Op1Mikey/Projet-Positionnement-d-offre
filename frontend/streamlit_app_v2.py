@@ -1313,7 +1313,6 @@ if "admin_username" not in st.session_state:
 if "dark_mode" not in st.session_state:
     st.session_state.dark_mode = False
 
-
 # ==================================================
 # THÈME SOMBRE : COUCHE CSS COMPLÉMENTAIRE
 # ==================================================
@@ -1991,6 +1990,12 @@ with st.sidebar:
             type="primary" if is_active else "secondary",
             use_container_width=True
         ):
+            if (
+                page_name == "Administration"
+                and st.session_state.page != "Administration"
+            ):
+                load_dashboard_data.clear()
+
             st.session_state.page = page_name
             st.rerun()
 
@@ -2396,6 +2401,14 @@ try:
                         f"Connecté en tant que "
                         f"{st.session_state.admin_username}"
                     )
+                if st.session_state.pop(
+                    "admin_restore_success",
+                    False
+                ):
+                    st.success(
+                        "Les données issues des collectes sont de nouveau "
+                        "utilisées."
+                    )
                 with head_right:
                     if st.button("Déconnexion", use_container_width=True):
                         st.session_state.admin_token = None
@@ -2415,10 +2428,29 @@ try:
                         item.get("name", "")
                     )
                 )
+
                 offer_ids = [item["id"] for item in offer_choices]
+
+                restore_selected_id = st.session_state.pop(
+                    "admin_restore_selected_offer_id",
+                    None
+                )
+
+                saved_selected_id = st.session_state.get(
+                    "admin_selected_offer_id"
+                )
+
+                if restore_selected_id in offer_ids:
+                    default_selected_id = restore_selected_id
+                elif saved_selected_id in offer_ids:
+                    default_selected_id = saved_selected_id
+                else:
+                    default_selected_id = offer_ids[0]
+
                 selected_offer_id = st.selectbox(
                     "Choisir une offre à modifier",
                     offer_ids,
+                    index=offer_ids.index(default_selected_id),
                     format_func=lambda offer_id: next(
                         (
                             f'{item.get("operator")} · {item.get("name")} '
@@ -2429,6 +2461,11 @@ try:
                         str(offer_id)
                     )
                 )
+
+                st.session_state["admin_selected_offer_id"] = (
+                    selected_offer_id
+                )
+
                 selected_offer = next(
                     item for item in offer_choices
                     if item["id"] == selected_offer_id
@@ -2441,11 +2478,18 @@ try:
                     "fa-tags",
                     "Nom, prix, catégorie, validité et canal de souscription"
                 )
+                name_key = f"admin_offer_name_{selected_offer_id}"
+
+                if name_key not in st.session_state:
+                    st.session_state[name_key] = (
+                        selected_offer.get("name") or ""
+                    )
+
                 with st.form(f"offer_edit_form_{selected_offer_id}"):
 
                     name = st.text_input(
                         "Nom de l'offre",
-                        value=selected_offer.get("name") or ""
+                        key=name_key
                     )
                     description = st.text_area(
                         "Description",
@@ -2597,7 +2641,8 @@ try:
                         value=selected_offer.get("conditions") or ""
                     )
                     reason = st.text_input(
-                        "Motif de la correction (facultatif)"
+                        "Motif de la correction (facultatif)",
+                        key=f"admin_offer_reason_{selected_offer_id}"
                     )
 
                     submitted = st.form_submit_button(
@@ -2730,10 +2775,11 @@ try:
                     "Motif de restauration",
                     key=f"restore_reason_{selected_offer_id}"
                 )
+
                 if st.button(
                     "Retirer les corrections manuelles",
                     type="secondary",
-                    key=f"restore_{selected_offer_id}"
+                    key="admin_restore_offer_button"
                 ):
                     try:
                         restore_offer(
@@ -2741,14 +2787,23 @@ try:
                             restore_reason or None,
                             st.session_state.admin_token
                         )
-                        load_dashboard_data.clear()
-                        st.success(
-                            "Les données issues des collectes sont de nouveau "
-                            "utilisées."
+
+                        st.session_state.admin_restore_success = True
+                        st.session_state.admin_restore_selected_offer_id = (
+                            selected_offer_id
                         )
+
+                        load_dashboard_data.clear()
                         st.rerun()
+
                     except APIError as error:
                         st.error(str(error))
+
+                    except Exception:
+                        st.error(
+                            "Une erreur inattendue est survenue "
+                            "lors de la restauration."
+                        )
 
     # ---------- Chargement du logo YAS ----------
 
