@@ -139,6 +139,16 @@ def extract_internet_mb(variant_name):
 def extract_calls_minutes(text):
     import re
 
+    if not text:
+        return None
+
+    if re.search(
+        r"\b(?:international(?:e|es)?|internationaux)\b",
+        text,
+        re.IGNORECASE
+    ):
+        return None
+
     match = re.search(
         r"(\d+(?:[.,]\d+)?)\s*min(?:ute)?s?\b",
         text,

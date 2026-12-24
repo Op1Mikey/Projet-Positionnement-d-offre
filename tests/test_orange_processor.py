@@ -146,6 +146,17 @@ def test_extract_calls_minutes_is_case_insensitive():
 def test_extract_calls_minutes_returns_none_without_duration():
     assert extract_calls_minutes("Forfait Internet et SMS") is None
 
+def test_extract_calls_minutes_excludes_international_calls():
+    assert extract_calls_minutes(
+        "120 minutes d'appels internationaux"
+    ) is None
+
+
+def test_extract_calls_minutes_accepts_national_calls():
+    assert extract_calls_minutes(
+        "120 minutes d'appels nationaux"
+    ) == 120.0
+
 def test_extract_sms_count_returns_integer():
     assert extract_sms_count("100 SMS") == 100
 
