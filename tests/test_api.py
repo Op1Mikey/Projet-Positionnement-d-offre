@@ -94,7 +94,7 @@ def test_filter_by_category():
         ),
         (
             {"family": "mixte", "metric": "price_per_sms_known_ariary"},
-            24
+            21
         ),
     ],
 )

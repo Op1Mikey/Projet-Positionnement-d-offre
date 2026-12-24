@@ -253,7 +253,8 @@ def test_extract_sms_same_network():
     assert result == {
         "same_network": 100,
         "other_networks": None,
-        "all_networks": None
+        "all_networks": None,
+        "unspecified": None
     }
 
 
@@ -267,7 +268,8 @@ def test_extract_sms_other_networks():
     assert result == {
         "same_network": None,
         "other_networks": 50,
-        "all_networks": None
+        "all_networks": None,
+        "unspecified": None
     }
 
 
@@ -281,12 +283,13 @@ def test_extract_sms_all_networks():
     assert result == {
         "same_network": None,
         "other_networks": None,
-        "all_networks": 200
+        "all_networks": 200,
+        "unspecified": None
     }
 
 
 def test_extract_sms_unspecified_network():
-    """Vérifie que les SMS sans réseau précisé sont classés dans tous les réseaux."""
+    """Vérifie que les SMS sans réseau précisé restent non classés"""
 
     result = extract_sms([
         "75 SMS inclus"
@@ -295,7 +298,8 @@ def test_extract_sms_unspecified_network():
     assert result == {
         "same_network": None,
         "other_networks": None,
-        "all_networks": 75
+        "all_networks": None,
+        "unspecified": 75
     }
 
 
@@ -309,7 +313,8 @@ def test_extract_sms_ambiguous_benefit():
     assert result == {
         "same_network": None,
         "other_networks": None,
-        "all_networks": None
+        "all_networks": None,
+        "unspecified": None
     }
 
 

@@ -112,13 +112,15 @@ def extract_internet_mb(benefits):
     return total_mb
 
 
+
 def extract_sms(benefits):
     """Extrait les SMS en distinguant les réseaux."""
 
     sms = {
         "same_network": None,
         "other_networks": None,
-        "all_networks": None
+        "all_networks": None,
+        "unspecified": None
     }
 
     for benefit in benefits:
@@ -145,10 +147,11 @@ def extract_sms(benefits):
             sms["all_networks"] = quantity
 
         else:
-            # Le réseau n'est pas précisé dans la description.
-            sms["all_networks"] = quantity
+            # La destination n'est pas précisée.
+            sms["unspecified"] = quantity
 
     return sms
+
 
 
 def extract_call_credit(benefits):

@@ -143,19 +143,17 @@ def calculate_metrics(offer):
     # Nombre de SMS explicitement renseignés
     sms = offer.get("sms") or {}
 
-    sms_fields = [
-        "same_network",
-        "other_networks",
-        "all_networks",
-        "unspecified",
-    ]
-
     if isinstance(sms, dict):
-        known_sms = [
-            sms[field]
-            for field in sms_fields
-            if is_valid_number(sms.get(field))
-        ]
+        all_networks = sms.get("all_networks")
+
+        if is_valid_number(all_networks) and all_networks > 0:
+            known_sms = [all_networks]
+        else:
+            known_sms = [
+                sms[field]
+                for field in ["same_network", "other_networks"]
+                if is_valid_number(sms.get(field))
+            ]
     else:
         known_sms = []
 
