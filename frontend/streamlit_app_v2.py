@@ -2294,8 +2294,16 @@ try:
     elif page == "Comparaison":
 
         with panel("trend"):
+            limit = st.radio(
+                "Nombre d'offres affichées",
+                [15, 30, 50, None],
+                format_func=lambda n: "Toutes les offres" if n is None else f"{n} offres",
+                horizontal=True,
+                key="comparison_chart_limit"
+            )
+
             show_chart(
-                create_price_trend_chart(filtered_offers),
+                create_price_trend_chart(filtered_offers, limit=limit),
                 "Aucune donnée prix / Internet à afficher."
             )
 

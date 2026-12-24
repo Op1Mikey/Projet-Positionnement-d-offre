@@ -200,8 +200,12 @@ def _unique_labels(df):
     return names, labels
 
 
-def create_price_trend_chart(offers):
-    """Barres horizontales : prix des offres Internet, triées par prix croissant."""
+def create_price_trend_chart(offers, limit=15):
+    """Barres horizontales : prix des offres Internet, triées par prix croissant.
+
+    Seules les ``limit`` offres les moins chères sont affichées
+    (``None`` pour les afficher toutes).
+    """
 
     df = _to_df(offers)
 
@@ -218,6 +222,9 @@ def create_price_trend_chart(offers):
         return None
 
     df = df.sort_values("price_ariary", kind="stable").reset_index(drop=True)
+    if limit is not None:
+        df = df.head(limit)
+
     names, labels = _unique_labels(df)
     df = df.assign(full_name=names, label=labels)
 
@@ -253,14 +260,6 @@ def create_price_trend_chart(offers):
     fig.update_layout(
         barmode="overlay",
         bargap=0.3,
-        legend=dict(
-            orientation="h",
-            yanchor="bottom",
-            y=1.0,
-            xanchor="right",
-            x=1,
-            font=dict(size=11),
-        ),
         xaxis=dict(
             title="Prix (Ar)",
             gridcolor="#E8EDF4",
@@ -275,12 +274,29 @@ def create_price_trend_chart(offers):
         ),
     )
 
+    height = max(360, 28 * len(df) + 130)
+
     fig = style_chart(
         fig,
         "Comparaison des prix des offres Internet",
-        height=max(360, 28 * len(df) + 130),
+        height=height,
     )
-    fig.update_layout(margin=dict(l=20, r=80, t=80, b=40))
+
+    # Légende repérée par rapport à toute la figure : elle reste sur une ligne,
+    # sous le titre, même sur un écran étroit.
+    fig.update_layout(
+        margin=dict(l=20, r=80, t=80, b=40),
+        legend=dict(
+            orientation="h",
+            xref="container",
+            x=0.02,
+            xanchor="left",
+            yref="container",
+            y=1 - 42 / height,
+            yanchor="top",
+            font=dict(size=11),
+        ),
+    )
 
     return fig
 
