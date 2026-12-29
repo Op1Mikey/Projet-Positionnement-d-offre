@@ -35,6 +35,50 @@ def test_table_contains_only_selected_offers():
     ]
     assert "Appels (min)" in set(table["Caractéristique"])
 
+def test_table_displays_voice_sms_unit_prices():
+    offers = [
+        {
+            **offer(1, "YAS", "Forfait Voix"),
+            "family": "voix_sms",
+            "calls_minutes": 100,
+            "sms": {
+                "same_network": 50,
+                "other_networks": 50,
+            },
+            "calculated_metrics": {
+                "price_per_minute_ariary": 10,
+                "price_per_sms_known_ariary": 6.6667,
+            },
+        }
+    ]
+
+    table = build_comparison_table(offers)
+
+    rows = table.set_index("Caractéristique")
+
+    assert rows.loc["Prix par minute (Ar/min)", "1. YAS · Forfait Voix"] == "10"
+    assert rows.loc["Prix par SMS connu (Ar/SMS)", "1. YAS · Forfait Voix"] == "6,6667"
+
+
+def test_table_hides_unavailable_voice_sms_unit_prices():
+    offers = [
+        {
+            **offer(1, "YAS", "Forfait Voix"),
+            "family": "voix_sms",
+            "calculated_metrics": {
+                "price_per_minute_ariary": None,
+                "price_per_sms_known_ariary": None,
+            },
+        }
+    ]
+
+    table = build_comparison_table(offers)
+
+    rows = set(table["Caractéristique"])
+
+    assert "Prix par minute (Ar/min)" not in rows
+    assert "Prix par SMS connu (Ar/SMS)" not in rows
+
 
 @pytest.fixture
 def app(monkeypatch):

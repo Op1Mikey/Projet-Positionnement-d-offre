@@ -22,10 +22,21 @@ def _text(value):
         return f"{value:,.1f}".replace(",", " ").replace(".", ",")
     return str(value)
 
+def _unit_price_text(value):
+    if value is None or value == "":
+        return "–"
+
+    if isinstance(value, (int, float)):
+        formatted = f"{value:,.4f}".rstrip("0").rstrip(".")
+        return formatted.replace(",", " ").replace(".", ",")
+
+    return str(value)
+
 
 def _details(offer):
     validity = offer.get("validity") or {}
     sms = offer.get("sms") or {}
+    metrics = offer.get("calculated_metrics") or {}
     duration = None
 
     if validity.get("value") is not None:
@@ -40,6 +51,12 @@ def _details(offer):
         "Prix (Ar)": offer.get("price_ariary"),
         "Internet (Mo)": offer.get("internet_mb"),
         "Appels (min)": offer.get("calls_minutes"),
+        "Prix par minute (Ar/min)": metrics.get(
+            "price_per_minute_ariary"
+        ),
+        "Prix par SMS connu (Ar/SMS)": metrics.get(
+            "price_per_sms_known_ariary"
+        ),
         "Crédit d'appel (Ar)": offer.get("call_credit_ariary"),
         **{label: sms.get(field) for field, label in SMS_LABELS.items()},
         "Validité": duration,
@@ -56,7 +73,17 @@ def build_comparison_table(offers):
     for number, offer in enumerate(offers, start=1):
         details = _details(offer)
         header = f"{number}. {offer.get('operator')} · {offer.get('name')}"
-        columns[header] = {key: _text(v) for key, v in details.items()}
+        columns[header] = {
+            key: (
+                _unit_price_text(value)
+                if key in {
+                    "Prix par minute (Ar/min)",
+                    "Prix par SMS connu (Ar/SMS)"
+                }
+                else _text(value)
+            )
+            for key, value in details.items()
+        }
 
     table = pd.DataFrame(columns)
 
