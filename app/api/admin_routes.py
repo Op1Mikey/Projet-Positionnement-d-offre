@@ -18,6 +18,7 @@ from app.database.models import (
     OfferRight,
     OfferManualOverride,
     OfferManualOverrideHistory,
+    OfferSourceTracking,
 )
 from app.database.import_offers import create_rights
 
@@ -91,6 +92,10 @@ class ManualOfferCreateRequest(BaseModel):
     activation_code: str | None = None
     channel: str | None = None
     conditions: str | None = None
+
+class ManualOfferDeleteRequest(BaseModel):
+    offer_ids: list[int] = Field(min_length=1)
+
 
 def validate_override_values(values: dict[str, Any]) -> None:
     unknown = set(values) - ALLOWED_FIELDS
@@ -582,47 +587,103 @@ def create_manual_offer(
     }
 
 @router.get("/offers/manual")
-def get_manual_offers_count(
+def get_manual_offers(
     db: Session = Depends(get_db),
     admin: str = Depends(require_admin),
 ):
-    """Retourne le nombre d'offres créées manuellement."""
+    """Liste les offres créées manuellement (corrections comprises)."""
 
-    total = (
+    manual_offers = (
         db.query(Offer)
         .filter(Offer.created_manually.is_(True))
-        .count()
+        .order_by(Offer.created_at.desc(), Offer.id.desc())
+        .all()
     )
 
-    return {"total": total}
+    offers = []
+    for offer in manual_offers:
+        latest = max(
+            offer.versions,
+            key=lambda version: version.version_number,
+            default=None,
+        )
+        values = {
+            "name": latest.offer_name if latest else offer.offer_key,
+            "category": offer.category,
+            "price_ariary": (
+                float(latest.price)
+                if latest and latest.price is not None
+                else None
+            ),
+        }
+        if offer.manual_override is not None:
+            overrides = offer.manual_override.override_values
+            values.update(
+                {key: overrides[key] for key in values if key in overrides}
+            )
+
+        offers.append({
+            "id": offer.id,
+            "operator": offer.operator,
+            "created_at": (
+                offer.created_at.isoformat() if offer.created_at else None
+            ),
+            **values,
+        })
+
+    return {"total": len(offers), "offers": offers}
 
 
-@router.delete("/offers/manual")
+@router.post("/offers/manual/delete")
 def delete_manual_offers(
+    payload: ManualOfferDeleteRequest,
     db: Session = Depends(get_db),
     admin: str = Depends(require_admin),
 ):
-    """Supprime toutes les offres créées manuellement."""
+    """Supprime les offres manuelles sélectionnées (tout ou rien)."""
+
+    offer_ids = set(payload.offer_ids)
 
     try:
-        manual_offers = (
+        offers = (
             db.query(Offer)
-            .filter(Offer.created_manually.is_(True))
+            .filter(Offer.id.in_(offer_ids))
+            .order_by(Offer.id)
+            .with_for_update()
             .all()
         )
 
-        deleted_count = len(manual_offers)
-
-        for offer in manual_offers:
-            versions = (
-                db.query(OfferVersion)
-                .filter(OfferVersion.offer_id == offer.id)
-                .all()
+        missing = sorted(offer_ids - {offer.id for offer in offers})
+        if missing:
+            raise HTTPException(
+                status_code=404,
+                detail=f"Offres introuvables : {missing}",
             )
 
-            for version in versions:
-                db.delete(version)
+        collected = [o.id for o in offers if not o.created_manually]
+        if collected:
+            raise HTTPException(
+                status_code=409,
+                detail=f"Offres non créées manuellement : {collected}",
+            )
 
+        for model in (
+            OfferManualOverride,
+            OfferManualOverrideHistory,
+            OfferSourceTracking,
+        ):
+            db.query(model).filter(model.offer_id.in_(offer_ids)).delete(
+                synchronize_session=False
+            )
+
+        # La suppression ORM des versions supprime aussi leurs droits.
+        for version in db.query(OfferVersion).filter(
+            OfferVersion.offer_id.in_(offer_ids)
+        ):
+            db.delete(version)
+        db.flush()
+
+        for offer in offers:
             db.delete(offer)
 
         db.commit()
@@ -632,6 +693,6 @@ def delete_manual_offers(
         raise
 
     return {
-        "message": "Les offres créées manuellement ont été supprimées.",
-        "deleted_count": deleted_count,
+        "message": "Les offres sélectionnées ont été supprimées.",
+        "deleted_count": len(offers),
     }

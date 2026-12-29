@@ -15,13 +15,12 @@ from frontend.services.api import (
     get_offer_override_history,
     get_new_offers,
     restore_offer,
-    get_manual_offers_count,
-    delete_manual_offers,
     get_family_comparison
 )
 
 from frontend.components.comparison import build_comparison_table
 from frontend.components.offers_table import offers_table
+from frontend.components.manual_offers import render_manual_offers
 from frontend.components.charts_v2 import (
     create_operator_chart,
     create_category_chart,
@@ -2522,70 +2521,15 @@ try:
                 )
 
                 admin_section(
-                    "Supprimer les offres manuelles",
+                    "Gestion des offres créées manuellement",
                     "fa-trash-can",
-                    "Supprime uniquement les offres créées manuellement."
+                    "Sélectionnez les offres manuelles à supprimer."
                 )
 
-                if st.session_state.pop(
-                    "reset_manual_delete_confirmation",
-                    False
-                ):
-                    st.session_state["confirm_delete_manual_offers"] = False
-
-                try:
-                    manual_count_data = get_manual_offers_count(
-                        st.session_state.admin_token
-                    )
-                    manual_count = manual_count_data.get("total", 0)
-
-                    st.metric(
-                        "Offres créées manuellement",
-                        manual_count
-                    )
-
-                    if manual_count > 0:
-                        confirmed = st.checkbox(
-                            "Je confirme vouloir supprimer toutes les offres manuelles.",
-                            key="confirm_delete_manual_offers"
-                        )
-
-                        if st.button(
-                            "Supprimer toutes les offres manuelles",
-                            type="secondary",
-                            disabled=not confirmed,
-                            key="delete_manual_offers_button"
-                        ):
-                            result = delete_manual_offers(
-                                st.session_state.admin_token
-                            )
-
-                            st.session_state["manual_delete_success"] = (
-                                result.get("deleted_count", 0)
-                            )
-                            st.session_state[
-                                "reset_manual_delete_confirmation"
-                            ] = True
-
-                            load_dashboard_data.clear()
-                            st.rerun()
-                    else:
-                        st.info(
-                            "Aucune offre créée manuellement à supprimer."
-                        )
-
-                except APIError as exc:
-                    st.error(
-                        f"Impossible de récupérer les offres manuelles : {exc}"
-                    )
-
-                if "manual_delete_success" in st.session_state:
-                    deleted_count = st.session_state.pop(
-                        "manual_delete_success"
-                    )
-                    st.success(
-                        f"{deleted_count} offre(s) manuelle(s) supprimée(s)."
-                    )
+                render_manual_offers(
+                    st.session_state.admin_token,
+                    on_deleted=load_dashboard_data.clear
+                )
 
                 st.divider()
 

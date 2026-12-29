@@ -189,11 +189,15 @@ def get_new_offers():
 
     return api_get("/stats/new-offers")
 
-def get_manual_offers_count(token):
-    """Récupère le nombre d'offres créées manuellement."""
+def get_manual_offers(token):
+    """Récupère la liste des offres créées manuellement."""
     return api_get("/admin/offers/manual", token)
 
 
-def delete_manual_offers(token):
-    """Supprime toutes les offres créées manuellement."""
-    return api_delete("/admin/offers/manual", token)
+def delete_manual_offers(offer_ids, token):
+    """Supprime les offres manuelles sélectionnées."""
+    return api_post(
+        "/admin/offers/manual/delete",
+        {"offer_ids": offer_ids},
+        token
+    )
