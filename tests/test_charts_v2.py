@@ -44,20 +44,44 @@ def test_offers_sorted_by_ascending_price():
         "Pack C · ORANGE",
         "Pack D · YAS",
     ]
-    assert fig.layout.yaxis.autorange == "reversed"
+    assert fig.layout.yaxis.autorange is True
 
 
 def test_hover_contains_name_operator_and_volume():
     airtel = create_price_trend_chart(OFFERS).data[1]
 
     assert list(airtel.customdata[0]) == ["Pack B", "AIRTEL", 1024]
-    assert "%{customdata[2]:,.0f} Mo" in airtel.hovertemplate
+    assert "%{customdata[2]} Mo" in airtel.hovertemplate
+
+def test_offers_without_internet_volume_are_displayed():
+    offers = [
+        offer("Ye’low 100", "YAS", 100, None),
+        offer("Pack A", "YAS", 1000, 500),
+    ]
+
+    fig = create_price_trend_chart(offers)
+
+    assert list(fig.layout.yaxis.categoryarray) == [
+        "Ye’low 100 · YAS",
+        "Pack A · YAS",
+    ]
+
+    assert list(fig.data[0].x) == [100, 1000]
+    assert fig.data[0].customdata[0][2] == "Non renseigné"
 
 
 @pytest.mark.parametrize("value", [None, 0, -5, "abc", float("inf")])
-@pytest.mark.parametrize("field", ["price_ariary", "internet_mb"])
+@pytest.mark.parametrize("field", ["price_ariary"])
 def test_invalid_values_are_excluded(field, value):
     invalid = offer("Invalide", "AIRTEL", 2000, 1024) | {field: value}
+
+    fig = create_price_trend_chart([OFFERS[1], invalid])
+
+    assert list(fig.layout.yaxis.categoryarray) == ["Pack A · YAS"]
+
+@pytest.mark.parametrize("value", [0, -5, "abc", float("inf")])
+def test_invalid_internet_volumes_are_excluded(value):
+    invalid = offer("Invalide", "AIRTEL", 2000, value)
 
     fig = create_price_trend_chart([OFFERS[1], invalid])
 

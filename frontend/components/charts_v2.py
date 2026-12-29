@@ -207,16 +207,54 @@ def create_price_trend_chart(offers, limit=15):
     (``None`` pour les afficher toutes).
     """
 
-    df = _to_df(offers)
+    raw_df = pd.DataFrame(offers)
 
     needed = {"operator", "price_ariary", "internet_mb"}
 
-    if df.empty or not needed.issubset(df.columns):
+    if raw_df.empty or not needed.issubset(raw_df.columns):
         return None
 
-    columns = ["price_ariary", "internet_mb"]
-    valid = df[columns].gt(0).all(axis=1) & df[columns].lt(float("inf")).all(axis=1)
-    df = df[valid & df["operator"].isin(OPERATOR_ORDER)]
+    invalid_volume = (
+        raw_df["internet_mb"].notna()
+        & pd.to_numeric(
+            raw_df["internet_mb"],
+            errors="coerce",
+        ).isna()
+    )
+
+    df = _to_df(offers)
+
+    valid_price = (
+        df["price_ariary"].gt(0)
+        & df["price_ariary"].lt(float("inf"))
+    )
+
+    volume_missing = (
+        df["internet_mb"].isna()
+        & ~invalid_volume
+    )
+
+    numeric_volume = pd.to_numeric(
+        df["internet_mb"],
+        errors="coerce",
+    )
+
+    valid_volume = (
+        volume_missing
+        | (
+            numeric_volume.notna()
+            & numeric_volume.gt(0)
+            & numeric_volume.lt(float("inf"))
+        )
+    )
+
+    valid = (
+        valid_price
+        & valid_volume
+        & df["operator"].isin(OPERATOR_ORDER)
+    )
+
+    df = df[valid].copy()
 
     if df.empty:
         return None
@@ -236,6 +274,15 @@ def create_price_trend_chart(offers, limit=15):
         if part.empty:
             continue
 
+        customdata = part[
+            ["full_name", "operator", "internet_mb"]
+        ].astype(object)
+
+        customdata["internet_mb"] = customdata["internet_mb"].where(
+            customdata["internet_mb"].notna(),
+            "Non renseigné",
+        )
+
         fig.add_trace(
             go.Bar(
                 x=part["price_ariary"],
@@ -247,12 +294,12 @@ def create_price_trend_chart(offers, limit=15):
                 textposition="outside",
                 textfont=dict(size=11),
                 cliponaxis=False,
-                customdata=part[["full_name", "operator", "internet_mb"]],
+                customdata=customdata,
                 hovertemplate=(
                     "<b>%{customdata[0]}</b><br>"
                     "Opérateur : %{customdata[1]}<br>"
                     "Prix : %{x:,.0f} Ar<br>"
-                    "Internet : %{customdata[2]:,.0f} Mo<extra></extra>"
+                    "Internet : %{customdata[2]} Mo<extra></extra>"
                 ),
             )
         )
@@ -268,7 +315,7 @@ def create_price_trend_chart(offers, limit=15):
         yaxis=dict(
             categoryorder="array",
             categoryarray=df["label"].tolist(),
-            autorange="reversed",
+            autorange=True,
             automargin=True,
             tickfont=dict(size=10),
         ),
