@@ -636,3 +636,165 @@ def test_manual_offer_creation_accepts_confirmed_similar_name(
     assert second_response.json()["name"] == (
         "TEST F03 - Internet 1000 Mo Plus"
     )
+
+def test_get_manual_offers_count(
+    monkeypatch,
+    admin_db_environment,
+):
+    """Retourne le nombre d'offres créées manuellement."""
+
+    headers = get_admin_headers(monkeypatch)
+
+    initial_response = client.get(
+        "/admin/offers/manual",
+        headers=headers,
+        )
+    assert initial_response.status_code == 200
+    initial_count = initial_response.json()["total"]
+
+    create_response = client.post(
+        "/admin/offers",
+        json={
+            "operator": "YAS",
+            "name": "TEST F03 - Comptage manuel",
+            "category": "internet",
+            "price_ariary": 1500,
+            "validity": {
+                "value": 7,
+                "unit": "days",
+            },
+            "internet_mb": 2048,
+        },
+        headers=headers,
+    )
+
+    assert create_response.status_code == 201, create_response.json()
+
+    response = client.get(
+        "/admin/offers/manual",
+        headers=headers,
+    )
+
+    assert response.status_code == 200
+    assert response.json()["total"] == initial_count + 1
+
+
+def test_delete_manual_offers(
+    monkeypatch,
+    admin_db_environment,
+):
+    """Supprime les offres manuelles et leurs versions."""
+
+    headers = get_admin_headers(monkeypatch)
+    initial_response = client.get(
+        "/admin/offers/manual",
+        headers=headers,
+    )
+    assert initial_response.status_code == 200
+    initial_count = initial_response.json()["total"]
+
+    create_response = client.post(
+        "/admin/offers",
+        json={
+            "operator": "YAS",
+            "name": "TEST F03 - Suppression manuelle",
+            "category": "internet",
+            "price_ariary": 1500,
+            "validity": {
+                "value": 7,
+                "unit": "days",
+            },
+            "internet_mb": 2048,
+        },
+        headers=headers,
+    )
+
+    assert create_response.status_code == 201, create_response.json()
+    offer_id = create_response.json()["offer_id"]
+
+    response = client.delete(
+        "/admin/offers/manual",
+        headers=headers,
+    )
+
+    assert response.status_code == 200
+    assert response.json()["deleted_count"] == initial_count + 1
+
+    db = SQLAlchemySession(
+        bind=admin_db_environment,
+        join_transaction_mode="create_savepoint",
+    )
+
+    try:
+        offer = db.query(Offer).filter(
+            Offer.id == offer_id
+        ).one_or_none()
+
+        version = db.query(OfferVersion).filter(
+            OfferVersion.offer_id == offer_id
+        ).one_or_none()
+
+        assert offer is None
+        assert version is None
+
+    finally:
+        db.close()
+
+
+def test_delete_manual_offers_preserves_collected_offers(
+    monkeypatch,
+    admin_db_environment,
+):
+    """La suppression ne touche pas aux offres collectées."""
+
+    headers = get_admin_headers(monkeypatch)
+
+    db = SQLAlchemySession(
+        bind=admin_db_environment,
+        join_transaction_mode="create_savepoint",
+    )
+
+    try:
+        collected_offer = db.query(Offer).filter(
+            Offer.created_manually.is_(False)
+        ).first()
+
+        if collected_offer is None:
+            pytest.skip("Aucune offre collectée disponible pour ce test.")
+
+        collected_offer_id = collected_offer.id
+
+    finally:
+        db.close()
+
+    response = client.delete(
+        "/admin/offers/manual",
+        headers=headers,
+    )
+
+    assert response.status_code == 200
+
+    db = SQLAlchemySession(
+        bind=admin_db_environment,
+        join_transaction_mode="create_savepoint",
+    )
+
+    try:
+        collected_offer = db.query(Offer).filter(
+            Offer.id == collected_offer_id
+        ).one_or_none()
+
+        assert collected_offer is not None
+        assert collected_offer.created_manually is False
+
+    finally:
+        db.close()
+
+def test_get_manual_offers_count_requires_admin():
+    response = client.get("/admin/offers/manual")
+    assert response.status_code == 401
+
+
+def test_delete_manual_offers_requires_admin():
+    response = client.delete("/admin/offers/manual")
+    assert response.status_code == 401

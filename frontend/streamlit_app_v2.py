@@ -14,7 +14,10 @@ from frontend.services.api import (
     save_offer_override,
     get_offer_override_history,
     get_new_offers,
-    restore_offer
+    restore_offer,
+    get_manual_offers_count,
+    delete_manual_offers,
+    get_family_comparison
 )
 
 from frontend.components.comparison import build_comparison_table
@@ -2359,7 +2362,84 @@ try:
                     create_top_internet_chart(filtered_offers),
                     "Aucun volume Internet disponible."
                 )
+                
+        # ==================================================
+        # COMPARAISON PAR FAMILLE D'OFFRES
+        # ==================================================
 
+        st.divider()
+
+        st.subheader("Classement des offres par famille")
+
+        family_options = {
+            "Data": "data",
+            "Mixte": "mixte",
+            "Voix-SMS": "voix_sms",
+        }
+
+        selected_family_label = st.selectbox(
+            "Famille d'offres",
+            options=list(family_options.keys()),
+            key="comparison_family"
+        )
+
+        selected_family = family_options[selected_family_label]
+
+        metric_options_by_family = {
+            "data": {
+                "Prix par Go": "price_per_go_ariary",
+            },
+            "mixte": {
+                "Prix par Go": "price_per_go_ariary",
+                "Prix par SMS connu": "price_per_sms_known_ariary",
+            },
+            "voix_sms": {
+                "Prix par minute": "price_per_minute_ariary",
+                "Prix par SMS connu": "price_per_sms_known_ariary",
+            },
+        }
+
+        metric_options = metric_options_by_family[selected_family]
+
+        selected_metric_label = st.selectbox(
+            "Indicateur de comparaison",
+            options=list(metric_options.keys()),
+            key=f"comparison_metric_{selected_family}"
+        )
+
+        selected_metric = metric_options[selected_metric_label]
+
+        try:
+            family_comparison = get_family_comparison(
+                selected_family,
+                selected_metric
+            )
+
+            comparison_offers = family_comparison.get("offers", [])
+
+            if comparison_offers:
+                st.caption(
+                    f"{family_comparison.get('total', len(comparison_offers))} "
+                    "offre(s) disponible(s), classée(s) par prix croissant."
+                )
+
+                comparison_df = pd.DataFrame(comparison_offers)
+
+                st.dataframe(
+                    comparison_df,
+                    use_container_width=True,
+                    hide_index=True
+                )
+            else:
+                st.info(
+                    "Aucune offre ne possède de valeur disponible "
+                    "pour cet indicateur."
+                )
+
+        except APIError as exc:
+            st.error(
+                f"Impossible de charger la comparaison par famille : {exc}"
+            )
     # ==================================================
     # PAGE : ADMINISTRATION DES OFFRES
     # ==================================================
@@ -2440,6 +2520,74 @@ try:
                     "Enregistrez une nouvelle offre qui sera disponible "
                     "dans les comparaisons et les graphiques."
                 )
+
+                admin_section(
+                    "Supprimer les offres manuelles",
+                    "fa-trash-can",
+                    "Supprime uniquement les offres créées manuellement."
+                )
+
+                if st.session_state.pop(
+                    "reset_manual_delete_confirmation",
+                    False
+                ):
+                    st.session_state["confirm_delete_manual_offers"] = False
+
+                try:
+                    manual_count_data = get_manual_offers_count(
+                        st.session_state.admin_token
+                    )
+                    manual_count = manual_count_data.get("total", 0)
+
+                    st.metric(
+                        "Offres créées manuellement",
+                        manual_count
+                    )
+
+                    if manual_count > 0:
+                        confirmed = st.checkbox(
+                            "Je confirme vouloir supprimer toutes les offres manuelles.",
+                            key="confirm_delete_manual_offers"
+                        )
+
+                        if st.button(
+                            "Supprimer toutes les offres manuelles",
+                            type="secondary",
+                            disabled=not confirmed,
+                            key="delete_manual_offers_button"
+                        ):
+                            result = delete_manual_offers(
+                                st.session_state.admin_token
+                            )
+
+                            st.session_state["manual_delete_success"] = (
+                                result.get("deleted_count", 0)
+                            )
+                            st.session_state[
+                                "reset_manual_delete_confirmation"
+                            ] = True
+
+                            load_dashboard_data.clear()
+                            st.rerun()
+                    else:
+                        st.info(
+                            "Aucune offre créée manuellement à supprimer."
+                        )
+
+                except APIError as exc:
+                    st.error(
+                        f"Impossible de récupérer les offres manuelles : {exc}"
+                    )
+
+                if "manual_delete_success" in st.session_state:
+                    deleted_count = st.session_state.pop(
+                        "manual_delete_success"
+                    )
+                    st.success(
+                        f"{deleted_count} offre(s) manuelle(s) supprimée(s)."
+                    )
+
+                st.divider()
 
                 if st.session_state.manual_offer_success:
                     st.success(

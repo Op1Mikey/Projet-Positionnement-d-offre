@@ -580,3 +580,58 @@ def create_manual_offer(
         "created_manually": offer.created_manually,
         "version_number": 1,
     }
+
+@router.get("/offers/manual")
+def get_manual_offers_count(
+    db: Session = Depends(get_db),
+    admin: str = Depends(require_admin),
+):
+    """Retourne le nombre d'offres créées manuellement."""
+
+    total = (
+        db.query(Offer)
+        .filter(Offer.created_manually.is_(True))
+        .count()
+    )
+
+    return {"total": total}
+
+
+@router.delete("/offers/manual")
+def delete_manual_offers(
+    db: Session = Depends(get_db),
+    admin: str = Depends(require_admin),
+):
+    """Supprime toutes les offres créées manuellement."""
+
+    try:
+        manual_offers = (
+            db.query(Offer)
+            .filter(Offer.created_manually.is_(True))
+            .all()
+        )
+
+        deleted_count = len(manual_offers)
+
+        for offer in manual_offers:
+            versions = (
+                db.query(OfferVersion)
+                .filter(OfferVersion.offer_id == offer.id)
+                .all()
+            )
+
+            for version in versions:
+                db.delete(version)
+
+            db.delete(offer)
+
+        db.commit()
+
+    except Exception:
+        db.rollback()
+        raise
+
+    return {
+        "message": "Les offres créées manuellement ont été supprimées.",
+        "deleted_count": deleted_count,
+    }

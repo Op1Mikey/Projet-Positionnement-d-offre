@@ -42,7 +42,7 @@ class APIError(Exception):
 # CLIENT API
 # ==================================================
 
-def api_request(method, endpoint, *, json=None, token=None):
+def api_request(method, endpoint, *, json=None, token=None, params=None):
     """Effectue une requête HTTP vers l'API FastAPI."""
 
     url = f"{API_BASE_URL.rstrip('/')}/{endpoint.lstrip('/')}"
@@ -56,6 +56,7 @@ def api_request(method, endpoint, *, json=None, token=None):
             method,
             url,
             json=json,
+            params=params,
             headers=headers,
             timeout=TIMEOUT
         )
@@ -93,9 +94,14 @@ def api_request(method, endpoint, *, json=None, token=None):
         raise APIError(f"Erreur de communication : {exc}") from exc
 
 
-def api_get(endpoint, token=None):
+def api_get(endpoint, token=None, params=None):
     """Effectue une requête GET vers l'API FastAPI."""
-    return api_request("GET", endpoint, token=token)
+    return api_request(
+        "GET",
+        endpoint,
+        token=token,
+        params=params
+    )
 
 
 def api_post(endpoint, payload=None, token=None):
@@ -107,7 +113,9 @@ def api_put(endpoint, payload=None, token=None):
     """Effectue une requête PUT vers l'API FastAPI."""
     return api_request("PUT", endpoint, json=payload, token=token)
 
-
+def api_delete(endpoint, token=None):
+    """Effectue une requête DELETE vers l'API FastAPI."""
+    return api_request("DELETE", endpoint, token=token)
 # ==================================================
 # FONCTIONS MÉTIER
 # ==================================================
@@ -121,6 +129,15 @@ def get_offers():
     """Récupère toutes les offres actives."""
     return api_get("/offers")
 
+def get_family_comparison(family, metric):
+    """Récupère le classement des offres d'une famille."""
+    return api_get(
+        "/compare",
+        params={
+            "family": family,
+            "metric": metric
+        }
+    )
 
 def get_categories():
     """Récupère les catégories et familles disponibles."""
@@ -171,3 +188,12 @@ def get_new_offers():
     """Récupère les offres découvertes aujourd'hui."""
 
     return api_get("/stats/new-offers")
+
+def get_manual_offers_count(token):
+    """Récupère le nombre d'offres créées manuellement."""
+    return api_get("/admin/offers/manual", token)
+
+
+def delete_manual_offers(token):
+    """Supprime toutes les offres créées manuellement."""
+    return api_delete("/admin/offers/manual", token)

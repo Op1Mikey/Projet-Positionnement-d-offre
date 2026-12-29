@@ -90,6 +90,38 @@ def test_api_request_sends_admin_token(monkeypatch):
         "POST",
         "http://127.0.0.1:8000/admin/offers",
         json={"name": "Yellow200"},
+        params=None,
         headers={"Authorization": "Bearer test-token"},
         timeout=api.TIMEOUT,
+    )
+
+def test_get_family_comparison_sends_family_and_metric(monkeypatch):
+    expected_data = {
+        "family": "data",
+        "metric": "price_per_go_ariary",
+        "total": 2,
+        "offers": [],
+    }
+
+    api_get_mock = Mock(return_value=expected_data)
+
+    monkeypatch.setattr(
+        api,
+        "api_get",
+        api_get_mock,
+    )
+
+    result = api.get_family_comparison(
+        "data",
+        "price_per_go_ariary",
+    )
+
+    assert result == expected_data
+
+    api_get_mock.assert_called_once_with(
+        "/compare",
+        params={
+            "family": "data",
+            "metric": "price_per_go_ariary",
+        },
     )
