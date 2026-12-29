@@ -9,3 +9,7 @@ httpx2
 
 streamlit
 plotly
+fastapi
+uvicorn
+pwdlib[argon2]
+PyJWT

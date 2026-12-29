@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from datetime import datetime, timezone
 from collections import Counter
+import math
 
 
 # Racine du projet
@@ -100,6 +101,7 @@ def load_offers(operator, file_path):
 
     return offers
 
+
 def calculate_metrics(offer):
     """Calcule les indicateurs dérivés d'une offre."""
 
@@ -108,15 +110,21 @@ def calculate_metrics(offer):
     calls_minutes = offer.get("calls_minutes")
 
     def is_valid_number(value):
-        return(
-            isinstance(value, (int, float))
-            and not isinstance(value, bool)
-            and value >= 0
-        )
+        if not isinstance(value, (int, float)):
+            return False
+
+        if isinstance(value, bool):
+            return False
+
+        try:
+            return math.isfinite(value) and value >= 0
+        except OverflowError:
+            return False
 
     metrics = {
         "price_per_mb_ariary": None,
         "price_per_go_ariary": None,
+        "price_per_minute_ariary": None,
         "sms_count_known": None,
         "price_per_sms_known_ariary": None,
     }
@@ -129,7 +137,6 @@ def calculate_metrics(offer):
         metrics["price_per_mb_ariary"] = round(
             price / internet_mb, 4
         )
-
         metrics["price_per_go_ariary"] = round(
             price / (internet_mb / 1000), 2
         )
@@ -143,33 +150,32 @@ def calculate_metrics(offer):
     # Nombre de SMS explicitement renseignés
     sms = offer.get("sms") or {}
 
-    sms_fields = [
-        "same_network",
-        "other_networks",
-        "all_networks",
-        "unspecified",
-    ]
-
     if isinstance(sms, dict):
-        known_sms = [
-            sms[field]
-            for field in sms_fields
-            if is_valid_number(sms.get(field))
-        ]
+        all_networks = sms.get("all_networks")
+
+        if is_valid_number(all_networks) and all_networks > 0:
+            known_sms = [all_networks]
+        else:
+            known_sms = [
+                sms[field]
+                for field in ["same_network", "other_networks"]
+                if is_valid_number(sms.get(field))
+            ]
     else:
         known_sms = []
 
     if known_sms:
         sms_count = sum(known_sms)
-
         metrics["sms_count_known"] = sms_count
 
         if sms_count > 0:
             metrics["price_per_sms_known_ariary"] = round(
                 price / sms_count, 4
             )
+
     return metrics
-    
+
+
 def consolidate_offers():
     """Regroupe les offres des trois opérateurs."""
 
@@ -184,11 +190,11 @@ def consolidate_offers():
     for operator, file_path in SOURCE_FILES.items():
         offers = load_offers(operator, file_path)
         all_offers.extend(offers)
-    
+
     # Calcul des indicateurs pour chaque offre
     for offer in all_offers:
         offer["calculated_metrics"] = calculate_metrics(offer)
-    
+
     # Statistiques
     operator_counts = Counter(
         offer["operator"] for offer in all_offers

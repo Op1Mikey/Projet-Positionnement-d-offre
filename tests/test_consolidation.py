@@ -28,6 +28,32 @@ def test_calculate_metrics_complete_offer():
     assert result["sms_count_known"] == 30
     assert result["price_per_sms_known_ariary"] == 33.3333
 
+def test_calculate_metrics_converts_mb_to_go():
+    offer = {
+        "price_ariary": 5000,
+        "internet_mb": 2500,
+    }
+
+    result = calculate_metrics(offer)
+
+    assert result["price_per_mb_ariary"] == 2
+    assert result["price_per_go_ariary"] == 2000
+
+def test_calculate_metrics_ignores_unspecified_sms():
+    offer = {
+        "price_ariary": 1000,
+        "sms": {
+            "same_network": None,
+            "other_networks": None,
+            "all_networks": None,
+            "unspecified": 100,
+        },
+    }
+
+    result = calculate_metrics(offer)
+
+    assert result["sms_count_known"] is None
+    assert result["price_per_sms_known_ariary"] is None
 
 @pytest.mark.parametrize(
     "price",
@@ -46,9 +72,50 @@ def test_calculate_metrics_invalid_price(price):
     assert result == {
         "price_per_mb_ariary": None,
         "price_per_go_ariary": None,
+        "price_per_minute_ariary": None,
         "sms_count_known": None,
         "price_per_sms_known_ariary": None,
     }
+
+@pytest.mark.parametrize(
+    "price",
+    [float("nan"), float("inf"), float("-inf")],
+)
+def test_calculate_metrics_rejects_non_finite_price(price):
+    offer = {
+        "price_ariary": price,
+        "internet_mb": 500,
+        "calls_minutes": 100,
+        "sms": {"same_network": 10},
+    }
+
+    result = calculate_metrics(offer)
+
+    assert result["price_per_mb_ariary"] is None
+    assert result["price_per_go_ariary"] is None
+    assert result["price_per_minute_ariary"] is None
+    assert result["sms_count_known"] is None
+    assert result["price_per_sms_known_ariary"] is None
+
+@pytest.mark.parametrize(
+    "value",
+    [float("nan"), float("inf"), float("-inf")],
+)
+def test_calculate_metrics_rejects_non_finite_quantities(value):
+    offer = {
+        "price_ariary": 1000,
+        "internet_mb": value,
+        "calls_minutes": value,
+        "sms": {"same_network": value},
+    }
+
+    result = calculate_metrics(offer)
+
+    assert result["price_per_mb_ariary"] is None
+    assert result["price_per_go_ariary"] is None
+    assert result.get("price_per_minute_ariary") is None
+    assert result["sms_count_known"] is None
+    assert result["price_per_sms_known_ariary"] is None
 
 
 @pytest.mark.parametrize(
@@ -519,3 +586,62 @@ def test_consolidate_offers_invalid_status_stops_process(
 
     with pytest.raises(FileNotFoundError):
         consolidation.consolidate_offers()
+
+def test_calculate_metrics_prefers_all_networks_sms():
+    offer = {
+        "price_ariary": 1000,
+        "sms": {
+            "same_network": 100,
+            "other_networks": 50,
+            "all_networks": 150,
+            "unspecified": None,
+        },
+    }
+
+    result = calculate_metrics(offer)
+
+    assert result["sms_count_known"] == 150
+    assert result["price_per_sms_known_ariary"] == 6.6667
+
+
+def test_calculate_metrics_uses_network_sms_when_all_networks_missing():
+    offer = {
+        "price_ariary": 1000,
+        "sms": {
+            "same_network": 100,
+            "other_networks": 50,
+            "all_networks": None,
+            "unspecified": None,
+        },
+    }
+
+    result = calculate_metrics(offer)
+
+    assert result["sms_count_known"] == 150
+    assert result["price_per_sms_known_ariary"] == 6.6667
+
+def test_calculate_metrics_rejects_extremely_large_numbers():
+    offer = {
+        "price_ariary": 10 ** 1000,
+        "internet_mb": 500,
+        "calls_minutes": 100,
+        "sms": {"same_network": 10},
+    }
+
+    result = calculate_metrics(offer)
+
+    assert result["price_per_mb_ariary"] is None
+    assert result["price_per_go_ariary"] is None
+    assert result["price_per_minute_ariary"] is None
+    assert result["sms_count_known"] is None
+    assert result["price_per_sms_known_ariary"] is None
+
+def test_calculate_metrics_calculates_price_per_minute():
+    offer = {
+        "price_ariary": 1000,
+        "calls_minutes": 50,
+    }
+
+    result = calculate_metrics(offer)
+
+    assert result["price_per_minute_ariary"] == 20.0

@@ -3,8 +3,16 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi import Depends, FastAPI, HTTPException, Query
 from sqlalchemy.orm import Session, selectinload
 from app.database.connection import get_db
-from app.database.models import Offer, OfferVersion
+from app.database.models import CollectionRun, Observation, Offer, OfferVersion
+from app.api.admin_auth import router as auth_router
+from app.api.admin_routes import router as admin_router
+from app.processors.consolidation import calculate_metrics
 from decimal import Decimal
+from datetime import datetime, timedelta, timezone
+from sqlalchemy import func, select
+
+# Madagascar est en UTC+3 toute l'année
+MADAGASCAR_TZ = timezone(timedelta(hours=3))
 
 # Initialisation de l'API
 app = FastAPI(
@@ -12,6 +20,9 @@ app = FastAPI(
     description="API permettant de consulter et comparer les offres Airtel, YAS et Orange à Madagascar.",
     version="1.0.0"
 )
+
+app.include_router(auth_router)
+app.include_router(admin_router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -87,6 +98,8 @@ def serialize_offer(offer):
         "subcategory": offer.subcategory,
         "name": version.offer_name,
         "price_ariary": json_number(version.price),
+        "currency": getattr(version, "currency", "Ar") or "Ar",
+        "channel": getattr(version, "channel", None) or payload.get("channel"),
         "validity": {
             "value": json_number(version.validity_value),
             "unit": version.validity_unit
@@ -122,6 +135,7 @@ def serialize_offer(offer):
     sms = {field: None for field in sms_fields.values()}
 
     benefits = []
+    conditions = []
 
     for right in rights:
 
@@ -140,12 +154,27 @@ def serialize_offer(offer):
             if field:
                 sms[field] = json_number(right.quantity)
 
-        elif right.right_type == "other" and right.description:
+        elif right.right_type in ("other", "social") and right.description:
             benefits.append(right.description)
+
+        if getattr(right, "conditions", None):
+            conditions.append(right.conditions)
 
     result["sms"] = sms
     result["benefits"] = benefits
+    result["conditions"] = (
+        " ; ".join(dict.fromkeys(conditions))
+        or payload.get("conditions")
+    )
     result["description"] = version.description
+
+    # Les corrections administrateur restent prioritaires sur les collectes.
+    manual_override = getattr(offer, "manual_override", None)
+    if manual_override is not None:
+        result.update(manual_override.override_values)
+
+    # Les indicateurs doivent refléter les valeurs réellement affichées.
+    result["calculated_metrics"] = calculate_metrics(result)
 
     return result
 
@@ -164,7 +193,8 @@ def get_offers(
         ),
         selectinload(Offer.versions).selectinload(
             OfferVersion.rights
-        )
+        ),
+        selectinload(Offer.manual_override)
     ).filter(
         Offer.is_active.is_(True)
     )
@@ -173,17 +203,6 @@ def get_offers(
     if operator and operator.strip():
         query = query.filter(
             Offer.operator == operator.strip().upper()
-        )
-
-    # Filtrage par catégorie
-    if category and category.strip():
-        query = query.filter(
-            Offer.category == category.strip().lower()
-        )
-    # Filtrage par famille
-    if family and family.strip():
-        query = query.filter(
-            Offer.family == family.strip().lower()
         )
 
     # Récupération des offres
@@ -200,14 +219,61 @@ def get_offers(
     ]
 
     # Suppression des éventuelles offres sans version
-    offers = [
-        offer for offer in offers
-        if offer is not None
-    ]
+    offers = [offer for offer in offers if offer is not None]
+
+    # Les filtres de catégorie/famille portent sur les valeurs effectives,
+    # après application des corrections manuelles.
+    if category and category.strip():
+        offers = [o for o in offers if o.get("category") == category.strip().lower()]
+    if family and family.strip():
+        offers = [o for o in offers if o.get("family") == family.strip().lower()]
 
     return {
         "total": len(offers),
         "offers": offers
+    }
+
+@app.get("/stats/new-offers")
+def get_new_offers(db: Session = Depends(get_db)):
+    """Retourne les offres actives découvertes aujourd'hui."""
+
+    start = datetime.now(MADAGASCAR_TZ).replace(
+        hour=0, minute=0, second=0, microsecond=0
+    )
+
+    # Le premier import d'une source sert de référence
+    first_runs = select(func.min(CollectionRun.id)).group_by(
+        CollectionRun.source_id
+    )
+
+    initial_offer_ids = (
+        select(OfferVersion.offer_id)
+        .join(Observation, Observation.id == OfferVersion.observation_id)
+        .where(
+            OfferVersion.version_number == 1,
+            Observation.collection_run_id.in_(first_runs)
+        )
+    )
+
+    rows = (
+        db.query(Offer.id, Offer.operator)
+        .filter(
+            Offer.is_active.is_(True),
+            Offer.created_at >= start,
+            Offer.created_at < start + timedelta(days=1),
+            Offer.id.not_in(initial_offer_ids)
+        )
+        .order_by(Offer.id)
+        .all()
+    )
+
+    return {
+        "date": start.date().isoformat(),
+        "total": len(rows),
+        "offers": [
+            {"id": row.id, "operator": row.operator}
+            for row in rows
+        ]
     }
 
 @app.get("/offers/{offer_id}")
@@ -225,7 +291,8 @@ def get_offer(
             ),
             selectinload(Offer.versions).selectinload(
                 OfferVersion.rights
-            )
+            ),
+            selectinload(Offer.manual_override)
         )
         .filter(
             Offer.id == offer_id,
@@ -265,7 +332,8 @@ def get_offers_by_operator(
         ),
         selectinload(Offer.versions).selectinload(
             OfferVersion.rights
-        )
+        ),
+        selectinload(Offer.manual_override)
     )
 
     db_offers = query.filter(
@@ -298,26 +366,28 @@ def get_offers_by_operator(
 
 @app.get("/categories")
 def get_categories(db: Session = Depends(get_db)):
-    """Retourne les catégories et familles disponibles."""
+    """Retourne les catégories et familles effectives des offres actives."""
 
-    category_results = (
-        db.query(Offer.category)
+    offers = (
+        db.query(Offer)
+        .options(
+            selectinload(Offer.versions).selectinload(OfferVersion.observation),
+            selectinload(Offer.versions).selectinload(OfferVersion.rights),
+            selectinload(Offer.manual_override),
+        )
         .filter(Offer.is_active.is_(True))
-        .distinct()
-        .order_by(Offer.category)
         .all()
     )
 
-    family_results = (
-        db.query(Offer.family)
-        .filter(Offer.is_active.is_(True))        
-        .distinct()
-        .order_by(Offer.family)
-        .all()
-    )
-
-    categories = [row[0] for row in category_results]
-    families = [row[0] for row in family_results]
+    serialized = [serialize_offer(offer) for offer in offers]
+    categories = sorted({
+        item["category"] for item in serialized
+        if item is not None and item.get("category")
+    })
+    families = sorted({
+        item["family"] for item in serialized
+        if item is not None and item.get("family")
+    })
 
     return {
         "total": len(categories),
@@ -364,20 +434,11 @@ def compare_offers(
             ),
             selectinload(Offer.versions).selectinload(
                 OfferVersion.rights
-            )
+            ),
+            selectinload(Offer.manual_override)
         )
         .filter(Offer.is_active.is_(True))
     )
-
-    if category and category.strip():
-        query = query.filter(
-            Offer.category == category.strip().lower()
-        )
-
-    if family and family.strip():
-        query = query.filter(
-            Offer.family == family.strip().lower()
-        )
 
     db_offers = query.all()
 
@@ -386,10 +447,38 @@ def compare_offers(
         for offer in db_offers
     ]
 
+    offers = [offer for offer in offers if offer is not None]
+
+    if category and category.strip():
+        offers = [o for o in offers if o.get("category") == category.strip().lower()]
+    if family and family.strip():
+        requested_family = family.strip().lower()
+
+        if requested_family == "voix_sms":
+            offers = [
+                offer for offer in offers
+                if offer.get("family") in {"voix_sms", "mixte"}
+            ]
+        else:
+            offers = [
+                offer for offer in offers
+                if offer.get("family") == requested_family
+            ]
+    # Pour la comparaison du prix par SMS dans la famille Voix-SMS,
+    # ne retenir que les offres SMS dédiées.
+    if (
+        family
+        and family.strip().lower() == "voix_sms"
+        and metric == "price_per_sms_known_ariary"
+    ):
+        offers = [
+            offer for offer in offers
+            if offer.get("category") == "sms"
+        ]
+
     offers = [
         offer for offer in offers
-        if offer is not None
-        and offer.get("calculated_metrics", {}).get(metric) is not None
+        if offer.get("calculated_metrics", {}).get(metric) is not None
     ]
 
     offers.sort(

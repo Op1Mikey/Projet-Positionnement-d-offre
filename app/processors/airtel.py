@@ -361,7 +361,8 @@ def process_table(table):
             "sms": {
                 "same_network": sms_same,
                 "other_networks": sms_other,
-                "all_networks": sms_all
+                "all_networks": sms_all,
+                "unspecified": None
             },
 
             "validity": validity,

@@ -178,78 +178,174 @@ def create_category_chart(offers):
 
 
 # ==================================================
-# COURBE DE TENDANCE  (≈ "Trendline Prospect By Day")
+# COMPARAISON DES PRIX  (barres horizontales)
 # ==================================================
 
-def create_price_trend_chart(offers):
-    """Courbes prix / volume Internet pour chaque opérateur."""
+def _unique_labels(df):
+    """Libellés « offre · opérateur » uniques, pour éviter les barres superposées."""
 
-    df = _to_df(offers)
+    names = df["name"] if "name" in df.columns else pd.Series(None, index=df.index)
+    names = names.fillna("").astype(str).str.strip().replace("", "Offre")
+    short = names.where(names.str.len() <= 40, names.str[:39] + "…")
+    labels = short + " · " + df["operator"]
+
+    # Homonymes : on précise le volume, puis un numéro si nécessaire.
+    duplicated = labels.duplicated(keep=False)
+    volumes = df["internet_mb"].map(lambda v: f" ({v:,.0f} Mo)".replace(",", " "))
+    labels = labels.where(~duplicated, labels + volumes)
+
+    rank = labels.groupby(labels).cumcount()
+    labels = labels.where(rank == 0, labels + " #" + (rank + 1).astype(str))
+
+    return names, labels
+
+
+def create_price_trend_chart(offers, limit=15):
+    """Barres horizontales : prix des offres Internet, triées par prix croissant.
+
+    Seules les ``limit`` offres les moins chères sont affichées
+    (``None`` pour les afficher toutes).
+    """
+
+    raw_df = pd.DataFrame(offers)
 
     needed = {"operator", "price_ariary", "internet_mb"}
 
-    if df.empty or not needed.issubset(df.columns):
+    if raw_df.empty or not needed.issubset(raw_df.columns):
         return None
 
-    df = df.dropna(subset=["price_ariary", "internet_mb"])
-    df = df[(df["internet_mb"] > 0) & (df["price_ariary"] > 0)]
+    invalid_volume = (
+        raw_df["internet_mb"].notna()
+        & pd.to_numeric(
+            raw_df["internet_mb"],
+            errors="coerce",
+        ).isna()
+    )
+
+    df = _to_df(offers)
+
+    valid_price = (
+        df["price_ariary"].gt(0)
+        & df["price_ariary"].lt(float("inf"))
+    )
+
+    volume_missing = (
+        df["internet_mb"].isna()
+        & ~invalid_volume
+    )
+
+    numeric_volume = pd.to_numeric(
+        df["internet_mb"],
+        errors="coerce",
+    )
+
+    valid_volume = (
+        volume_missing
+        | (
+            numeric_volume.notna()
+            & numeric_volume.gt(0)
+            & numeric_volume.lt(float("inf"))
+        )
+    )
+
+    valid = (
+        valid_price
+        & valid_volume
+        & df["operator"].isin(OPERATOR_ORDER)
+    )
+
+    df = df[valid].copy()
 
     if df.empty:
         return None
 
+    df = df.sort_values("price_ariary", kind="stable").reset_index(drop=True)
+    if limit is not None:
+        df = df.head(limit)
+
+    names, labels = _unique_labels(df)
+    df = df.assign(full_name=names, label=labels)
+
     fig = go.Figure()
 
     for operator in OPERATOR_ORDER:
-        part = df[df["operator"] == operator].sort_values("internet_mb")
+        part = df[df["operator"] == operator]
 
         if part.empty:
             continue
 
-        color = OPERATOR_COLORS[operator]
+        customdata = part[
+            ["full_name", "operator", "internet_mb"]
+        ].astype(object)
+
+        customdata["internet_mb"] = customdata["internet_mb"].where(
+            customdata["internet_mb"].notna(),
+            "Non renseigné",
+        )
 
         fig.add_trace(
-            go.Scatter(
-                x=part["internet_mb"],
-                y=part["price_ariary"],
-                mode="lines+markers",
+            go.Bar(
+                x=part["price_ariary"],
+                y=part["label"],
+                orientation="h",
                 name=operator,
-                line=dict(color=color, width=2.5),
-                marker=dict(size=7, color=color),
-                customdata=part[["name"]] if "name" in part else None,
+                marker=dict(color=OPERATOR_COLORS[operator]),
+                text=[f"{v:,.0f} Ar".replace(",", " ") for v in part["price_ariary"]],
+                textposition="outside",
+                textfont=dict(size=11),
+                cliponaxis=False,
+                customdata=customdata,
                 hovertemplate=(
                     "<b>%{customdata[0]}</b><br>"
-                    "Internet : %{x:,.0f} Mo<br>"
-                    "Prix : %{y:,.0f} Ar<extra>" + operator + "</extra>"
-                ) if "name" in part else None,
+                    "Opérateur : %{customdata[1]}<br>"
+                    "Prix : %{x:,.0f} Ar<br>"
+                    "Internet : %{customdata[2]} Mo<extra></extra>"
+                ),
             )
         )
 
     fig.update_layout(
-        legend=dict(
-            orientation="h",
-            yanchor="bottom",
-            y=1.02,
-            xanchor="right",
-            x=1,
-            font=dict(size=11),
-        ),
+        barmode="overlay",
+        bargap=0.3,
         xaxis=dict(
-            title="Volume Internet (Mo, échelle logarithmique)",
-            type="log",
-            showgrid=False,
-        ),
-        yaxis=dict(
             title="Prix (Ar)",
             gridcolor="#E8EDF4",
             zeroline=False,
         ),
+        yaxis=dict(
+            categoryorder="array",
+            categoryarray=df["label"].tolist(),
+            autorange=True,
+            automargin=True,
+            tickfont=dict(size=10),
+        ),
     )
 
-    return style_chart(
+    height = max(360, 28 * len(df) + 130)
+
+    fig = style_chart(
         fig,
-        "Tendance : prix selon le volume Internet",
-        height=360,
+        "Comparaison des prix des offres Internet",
+        height=height,
     )
+
+    # Légende repérée par rapport à toute la figure : elle reste sur une ligne,
+    # sous le titre, même sur un écran étroit.
+    fig.update_layout(
+        margin=dict(l=20, r=80, t=80, b=40),
+        legend=dict(
+            orientation="h",
+            xref="container",
+            x=0.02,
+            xanchor="left",
+            yref="container",
+            y=1 - 42 / height,
+            yanchor="top",
+            font=dict(size=11),
+        ),
+    )
+
+    return fig
 
 
 # ==================================================

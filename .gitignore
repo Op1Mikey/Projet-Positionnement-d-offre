@@ -29,3 +29,7 @@ Thumbs.db
 # Couverture des tests
 .coverage
 htmlcov/
+
+# Sauvegardes des bases de données PostgreSQL
+backups/
+backup_*.dump

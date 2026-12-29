@@ -781,3 +781,25 @@ def test_normalize_numeric_returns_none_for_invalid_values(invalid_value):
     """Une valeur non numérique doit retourner None."""
 
     assert sync_module.normalize_numeric(invalid_value) is None
+
+def test_all_yas_subcollections_are_counted(
+    pipeline_status_environment,
+):
+    """Le total YAS doit additionner toutes les sous-collectes."""
+
+    collection_path = pipeline_status_environment["collection_files"]["YAS"]
+    processing_path = pipeline_status_environment["processing_files"]["YAS"]
+
+    data = read_status(collection_path)
+    data["collections"].append(dict(data["collections"][0]))
+    write_status(collection_path, data)
+
+    processing = read_status(processing_path)
+    processing["offers_found"] = 2
+    write_status(processing_path, processing)
+
+    offers = pipeline_status_environment["offers"] + [
+        {"operator": "YAS", "name": "Offre test YAS 2"}
+    ]
+
+    sync_module.validate_pipeline_statuses(offers)
