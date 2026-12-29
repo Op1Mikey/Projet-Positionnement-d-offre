@@ -44,5 +44,5 @@ def test_admin_login_with_invalid_credentials(page: Page):
     page.get_by_role("button", name="Se connecter").click()
 
     expect(
-        page.get_by_text("Erreur HTTP 401 : Identifiants administrateur invalides.")
+        page.get_by_text("Identifiants administrateur invalides.")
     ).to_be_visible(timeout=15000)

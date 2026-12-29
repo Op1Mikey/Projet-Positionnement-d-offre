@@ -132,6 +132,12 @@ class Offer(Base):
     operator: Mapped[str] = mapped_column(String(30), nullable=False)
     offer_key: Mapped[str] = mapped_column(String(150), nullable=False)
     external_id: Mapped[str | None] = mapped_column(String(150))
+    created_manually: Mapped[bool] = mapped_column(
+        Boolean,
+        nullable=False,
+        default=False,
+        server_default=text("FALSE")
+    )
     category: Mapped[str] = mapped_column(String(50), nullable=False)
     family: Mapped[str] = mapped_column(
         String(30),

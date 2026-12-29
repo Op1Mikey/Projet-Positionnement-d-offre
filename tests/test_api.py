@@ -10,10 +10,49 @@ from app.api.main import (
     json_number,
     serialize_offer,
 )
-from app.database.connection import get_db
+from sqlalchemy.orm import Session as SQLAlchemySession
+
+from app.database.connection import engine, get_db
+from app.database.models import Offer
 
 client = TestClient(app)
 
+@pytest.fixture
+def api_db_environment():
+    """Isole les tests API et masque temporairement les offres manuelles."""
+
+    if engine.url.database != "veille_telecom_test":
+        pytest.fail(
+            "Sécurité : les tests API doivent utiliser "
+            "veille_telecom_test."
+        )
+
+    with engine.connect() as connection:
+        transaction = connection.begin()
+
+        def override_get_db():
+            db = SQLAlchemySession(
+                bind=connection,
+                join_transaction_mode="create_savepoint",
+            )
+            try:
+                yield db
+            finally:
+                db.close()
+
+        app.dependency_overrides[get_db] = override_get_db
+
+        try:
+            connection.execute(
+                Offer.__table__.update()
+                .where(Offer.created_manually.is_(True))
+                .values(is_active=False)
+            )
+
+            yield
+        finally:
+            app.dependency_overrides.pop(get_db, None)
+            transaction.rollback()
 
 def test_health():
     """Vérifie que l'API est opérationnelle."""
@@ -23,7 +62,7 @@ def test_health():
     assert response.json()["status"] == "ok"
 
 
-def test_get_all_offers():
+def test_get_all_offers(api_db_environment):
     """Vérifie la récupération des 71 offres."""
     response = client.get("/offers")
 
@@ -42,7 +81,7 @@ def test_get_all_offers():
         ("voix_sms", 10),
     ],
 )
-def test_filter_by_family(family, expected_total):
+def test_filter_by_family(api_db_environment, family, expected_total):
     """Vérifie le filtrage des offres par famille."""
     response = client.get(
         "/offers",
@@ -55,7 +94,7 @@ def test_filter_by_family(family, expected_total):
     assert data["total"] == expected_total
 
 
-def test_filter_by_operator():
+def test_filter_by_operator(api_db_environment):
     """Vérifie le filtrage des offres Airtel."""
     response = client.get(
         "/offers",
@@ -66,7 +105,7 @@ def test_filter_by_operator():
     assert response.json()["total"] == 17
 
 
-def test_filter_by_category():
+def test_filter_by_category(api_db_environment):
     """Vérifie le filtrage des offres Internet."""
     response = client.get(
         "/offers",
@@ -96,9 +135,23 @@ def test_filter_by_category():
             {"family": "mixte", "metric": "price_per_sms_known_ariary"},
             21
         ),
+        (
+            {
+                "family": "voix_sms",
+                "metric": "price_per_minute_ariary"
+            },
+            10
+        ),
+        (
+            {
+                "family": "voix_sms",
+                "metric": "price_per_sms_known_ariary"
+            },
+            6
+        ),
     ],
 )
-def test_compare_offers(params, expected_total):
+def test_compare_offers(api_db_environment, params, expected_total):
     """Vérifie les comparaisons par famille et indicateur."""
     response = client.get("/compare", params=params)
 
@@ -147,7 +200,7 @@ def test_invalid_family_returns_empty_result():
     assert response.json()["total"] == 0
 
 
-def test_compare_returns_sorted_offers():
+def test_compare_returns_sorted_offers(api_db_environment):
     """Vérifie que les offres sont classées par prix croissant."""
     response = client.get(
         "/compare",
@@ -180,7 +233,7 @@ def test_home():
     assert data["documentation"] == "/docs"
 
 
-def test_get_categories():
+def test_get_categories(api_db_environment):
     """Vérifie la récupération des catégories et familles."""
     response = client.get("/categories")
 
@@ -198,7 +251,7 @@ def test_get_categories():
     }
 
 
-def test_get_existing_offer():
+def test_get_existing_offer(api_db_environment):
     """Vérifie la récupération du détail d'une offre existante."""
     offers_response = client.get("/offers")
 
@@ -223,7 +276,7 @@ def test_get_existing_offer():
         ("YAS", 27),
     ],
 )
-def test_get_offers_by_operator(operator, expected_total):
+def test_get_offers_by_operator(api_db_environment, operator, expected_total):
     """Vérifie la récupération des offres par opérateur."""
     response = client.get(f"/operators/{operator}/offers")
 
@@ -236,7 +289,7 @@ def test_get_offers_by_operator(operator, expected_total):
     assert len(data["offers"]) == expected_total
 
 
-def test_get_unknown_operator():
+def test_get_unknown_operator(api_db_environment):
     """Vérifie l'erreur 404 pour un opérateur inconnu."""
     response = client.get("/operators/INCONNU/offers")
 
@@ -294,7 +347,7 @@ def test_get_offer_without_version_returns_404():
     )
 
 
-def test_compare_by_category():
+def test_compare_by_category(api_db_environment):
     """Vérifie la comparaison des offres filtrées par catégorie."""
 
     response = client.get(

@@ -37,6 +37,61 @@ def pytest_sessionstart(session):
             returncode=2,
         )
 
+@pytest.fixture
+def e2e_baseline_offers():
+    """Masque temporairement les offres créées manuellement."""
+
+    db = SessionLocal()
+
+    try:
+        manual_offers = (
+            db.query(Offer)
+            .filter(Offer.created_manually.is_(True))
+            .all()
+        )
+
+        previous_states = {
+            offer.id: offer.is_active
+            for offer in manual_offers
+        }
+
+        for offer in manual_offers:
+            offer.is_active = False
+
+        db.commit()
+
+        yield
+
+    finally:
+        try:
+            for offer in db.query(Offer).filter(
+                Offer.id.in_(previous_states.keys())
+            ).all():
+                offer.is_active = previous_states[offer.id]
+
+            db.commit()
+
+        except Exception:
+            db.rollback()
+            raise
+
+        finally:
+            db.close()
+
+@pytest.fixture
+def active_offer_count():
+    """Retourne le nombre réel d'offres actives en base."""
+
+    db = SessionLocal()
+
+    try:
+        return (
+            db.query(Offer)
+            .filter(Offer.is_active.is_(True))
+            .count()
+        )
+    finally:
+        db.close()
 
 @pytest.fixture
 def e2e_offer():

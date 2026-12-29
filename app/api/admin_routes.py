@@ -1,19 +1,25 @@
 """Routes protégées de correction et d'audit des offres."""
-
+import re
+import unicodedata
+from difflib import SequenceMatcher
 import math
 from typing import Any
+from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.orm import Session
 
 from app.api.admin_auth import require_admin
 from app.database.connection import get_db
 from app.database.models import (
     Offer,
+    OfferVersion,
+    OfferRight,
     OfferManualOverride,
     OfferManualOverrideHistory,
 )
+from app.database.import_offers import create_rights
 
 
 router = APIRouter(prefix="/admin", tags=["Administration"])
@@ -60,6 +66,31 @@ def is_valid_non_negative_number(value: Any) -> bool:
 class RestoreRequest(BaseModel):
     reason: str | None = Field(default=None, max_length=1000)
 
+class ManualOfferCreateRequest(BaseModel):
+    operator: str
+    name: str = Field(min_length=1, max_length=200)
+    confirm_similar_name: bool = False
+
+    @field_validator("name")
+    @classmethod
+    def validate_name(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("Le nom de l'offre ne peut pas être vide.")
+
+        return value.strip()
+    category: str
+    price_ariary: float = Field(ge=0)
+
+    description: str | None = None
+    validity: dict[str, Any] | None = None
+    internet_mb: float | None = Field(default=None, ge=0)
+    calls_minutes: float | None = Field(default=None, ge=0)
+    call_credit_ariary: float | None = Field(default=None, ge=0)
+    sms: dict[str, Any] | None = None
+    benefits: list[str] = Field(default_factory=list)
+    activation_code: str | None = None
+    channel: str | None = None
+    conditions: str | None = None
 
 def validate_override_values(values: dict[str, Any]) -> None:
     unknown = set(values) - ALLOWED_FIELDS
@@ -154,7 +185,7 @@ def validate_override_values(values: dict[str, Any]) -> None:
                 detail="La durée de validité doit être positive ou nulle.",
             )
 
-    if "sms" in values:
+    if "sms" in values and values["sms"] is not None:
         sms = values["sms"]
         allowed_sms = {
             "same_network", "other_networks", "all_networks", "unspecified"
@@ -323,4 +354,229 @@ def restore_scraped_offer(
     return {
         "message": "Correction retirée. Les données collectées sont de nouveau prioritaires.",
         "offer_id": offer_id,
+    }
+def normalize_offer_name(value: str) -> str:
+    """Normalise un nom pour détecter les doublons."""
+
+    normalized = unicodedata.normalize("NFKD", value)
+    normalized = normalized.encode("ascii", "ignore").decode("ascii")
+    normalized = normalized.lower()
+    normalized = normalized.replace("+", " plus ")
+    normalized = re.sub(r"[^a-z0-9]+", " ", normalized)
+
+    return normalized.strip()
+
+
+def find_similar_offer(db: Session, operator: str, name: str):
+    """Recherche une offre identique ou très proche chez le même opérateur."""
+
+    target = normalize_offer_name(name)
+
+    offers = (
+        db.query(Offer)
+        .filter(
+            Offer.operator == operator,
+            Offer.is_active.is_(True),
+        )
+        .all()
+    )
+
+    best_match = None
+    best_score = 0.0
+
+    for offer in offers:
+        if not offer.versions:
+            continue
+
+        latest_version = max(
+            offer.versions,
+            key=lambda version: version.version_number,
+        )
+
+        existing_name = normalize_offer_name(
+            latest_version.offer_name
+        )
+
+        if not existing_name:
+            continue
+
+        score = SequenceMatcher(
+            None,
+            target,
+            existing_name,
+        ).ratio()
+
+        if score > best_score:
+            best_score = score
+            best_match = (offer, latest_version)
+
+    if best_match is None:
+        return None
+
+    if best_score >= 0.90:
+        return {
+            "offer": best_match[0],
+            "version": best_match[1],
+            "score": best_score,
+            "exact": normalize_offer_name(
+                best_match[1].offer_name
+            ) == target,
+        }
+
+    return None
+
+@router.post("/offers", status_code=201)
+def create_manual_offer(
+    payload: ManualOfferCreateRequest,
+    db: Session = Depends(get_db),
+    admin: str = Depends(require_admin),
+):
+    """Crée une nouvelle offre directement depuis l'administration."""
+
+    operator = payload.operator.strip().upper()
+
+    if operator not in {"YAS", "AIRTEL", "ORANGE"}:
+        raise HTTPException(
+            status_code=422,
+            detail="Opérateur non autorisé.",
+        )
+
+    values = {
+        "name": payload.name.strip(),
+        "category": payload.category,
+        "price_ariary": payload.price_ariary,
+        "description": payload.description,
+        "validity": payload.validity,
+        "internet_mb": payload.internet_mb,
+        "calls_minutes": payload.calls_minutes,
+        "call_credit_ariary": payload.call_credit_ariary,
+        "sms": payload.sms,
+        "benefits": payload.benefits,
+        "activation_code": payload.activation_code,
+        "channel": payload.channel,
+        "conditions": payload.conditions,
+    }
+
+    validate_override_values(values)
+
+    # Vérification des offres identiques ou très proches.
+    similar_offer = find_similar_offer(
+        db,
+        operator,
+        payload.name,
+    )
+
+    if similar_offer:
+        matched_name = similar_offer["version"].offer_name
+        matched_id = similar_offer["offer"].id
+        similarity = round(similar_offer["score"] * 100, 1)
+
+        # Un nom identique ne peut jamais être créé une seconde fois.
+        if similar_offer["exact"]:
+            raise HTTPException(
+                status_code=409,
+                detail={
+                    "code": "EXACT_DUPLICATE",
+                    "message": (
+                        f"Une offre portant le même nom existe déjà "
+                        f"chez {operator} : {matched_name}."
+                    ),
+                    "offer_id": matched_id,
+                },
+            )
+
+        # Un nom proche nécessite une confirmation explicite.
+        if not payload.confirm_similar_name:
+            raise HTTPException(
+                status_code=409,
+                detail={
+                    "code": "SIMILAR_NAME_CONFIRMATION_REQUIRED",
+                    "message": (
+                        f"Une offre au nom proche existe déjà : "
+                        f"{matched_name}."
+                    ),
+                    "offer_id": matched_id,
+                    "similarity": similarity,
+                },
+            )
+
+    family = {
+        "internet": "data",
+        "appels": "voix_sms",
+        "sms": "voix_sms",
+        "mixte": "mixte",
+    }[payload.category]
+
+    # Génération d'une clé interne unique.
+    offer = Offer(
+        operator=operator,
+        offer_key=f"manual-{uuid4().hex}",
+        external_id=None,
+        created_manually=True,
+        category=payload.category,
+        family=family,
+        is_active=True,
+    )
+
+    try:
+        db.add(offer)
+        db.flush()
+
+        validity = payload.validity or {}
+        benefits = payload.benefits or []
+
+        version = OfferVersion(
+            offer_id=offer.id,
+            version_number=1,
+            observation_id=None,
+            offer_name=payload.name.strip(),
+            description=(
+                payload.description.strip()
+                if payload.description
+                else " | ".join(benefits) or None
+            ),
+            price=payload.price_ariary,
+            currency="Ar",
+            validity_value=validity.get("value"),
+            validity_unit=validity.get("unit"),
+            activation_code=payload.activation_code,
+            channel=payload.channel,
+        )
+
+        db.add(version)
+        db.flush()
+
+        offer_data = values.copy()
+        create_rights(version, offer_data)
+
+        # Les conditions sont conservées même si aucun droit n'est renseigné.
+        if payload.conditions:
+            if version.rights:
+                for right in version.rights:
+                    right.conditions = payload.conditions
+            else:
+                version.rights.append(
+                    OfferRight(
+                        right_type="other",
+                        quantity=None,
+                        unit=None,
+                        description=None,
+                        conditions=payload.conditions,
+                    )
+                )
+
+        db.commit()
+        db.refresh(offer)
+
+    except Exception:
+        db.rollback()
+        raise
+
+    return {
+        "message": "Offre créée avec succès.",
+        "offer_id": offer.id,
+        "operator": offer.operator,
+        "name": payload.name.strip(),
+        "created_manually": offer.created_manually,
+        "version_number": 1,
     }

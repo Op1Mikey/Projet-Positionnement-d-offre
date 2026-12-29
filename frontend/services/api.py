@@ -28,6 +28,15 @@ TIMEOUT = 10
 class APIError(Exception):
     """Erreur lors de la communication avec l'API."""
 
+    def __init__(
+        self,
+        message,
+        status_code=None,
+        detail=None,
+    ):
+        super().__init__(message)
+        self.status_code = status_code
+        self.detail = detail
 
 # ==================================================
 # CLIENT API
@@ -64,14 +73,22 @@ def api_request(method, endpoint, *, json=None, token=None):
 
     except requests.exceptions.HTTPError as exc:
         response = exc.response
+
         try:
             detail = response.json().get("detail", response.text)
         except ValueError:
             detail = response.text
-        raise APIError(
-            f"Erreur HTTP {response.status_code} : {detail}"
-        ) from exc
 
+        if isinstance(detail, dict):
+            message = detail.get("message", str(detail))
+        else:
+            message = str(detail)
+
+        raise APIError(
+            message,
+            status_code=response.status_code,
+            detail=detail,
+        ) from exc
     except requests.exceptions.RequestException as exc:
         raise APIError(f"Erreur de communication : {exc}") from exc
 
@@ -117,6 +134,13 @@ def admin_login(username, password):
         {"username": username, "password": password}
     )
 
+def create_manual_offer(payload, token):
+    """Crée une nouvelle offre depuis l'administration."""
+    return api_post(
+        "/admin/offers",
+        payload,
+        token
+    )
 
 def save_offer_override(offer_id, values, reason, token):
     """Enregistre les corrections manuelles d'une offre."""

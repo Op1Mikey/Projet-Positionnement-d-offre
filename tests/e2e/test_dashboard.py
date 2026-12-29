@@ -45,43 +45,62 @@ def test_dashboard_navigation(page: Page):
 def test_filter_offers_by_operator(page: Page):
     open_offers_page(page)
 
+    rows = get_offer_rows(page)
+    expect(rows.first).to_be_visible()
+
+    total = rows.count()
+
+    expected_yas = sum(
+        row.locator("td").nth(1).inner_text().strip() == "YAS"
+        for row in rows.all()
+    )
+
     operator_filter = page.get_by_label("Opérateur")
     operator_filter.click()
-
     page.get_by_role("option", name="YAS", exact=True).click()
 
     expect(
         page.get_by_text(
-            "27 offre(s) affichée(s) sur 71 offre(s) disponibles."
+            f"{expected_yas} offre(s) affichée(s) "
+            f"sur {total} offre(s) disponibles."
         )
     ).to_be_visible()
 
-    yas_cells = page.get_by_role("cell", name="YAS", exact=True)
+    expect(rows).to_have_count(expected_yas)
 
-    expect(yas_cells).to_have_count(27)
+    for row in rows.all():
+        assert row.locator("td").nth(1).inner_text().strip() == "YAS"
 
 
 def test_filter_offers_by_category(page: Page):
     open_offers_page(page)
 
+    rows = get_offer_rows(page)
+    expect(rows.first).to_be_visible()
+
+    total = rows.count()
+
+    expected_internet = sum(
+        row.locator("td").nth(3).inner_text().strip() == "internet"
+        for row in rows.all()
+    )
+
     category_filter = page.get_by_label("Catégorie")
     category_filter.click()
-
     page.get_by_role("option", name="internet", exact=True).click()
 
     expect(
         page.get_by_text(
-            "37 offre(s) affichée(s) sur 71 offre(s) disponibles."
+            f"{expected_internet} offre(s) affichée(s) "
+            f"sur {total} offre(s) disponibles."
         )
     ).to_be_visible()
 
-    internet_cells = page.get_by_role(
-        "cell",
-        name="internet",
-        exact=True
-    )
+    expect(rows).to_have_count(expected_internet)
 
-    expect(internet_cells).to_have_count(37)
+    for row in rows.all():
+        assert row.locator("td").nth(3).inner_text().strip() == "internet"
+
 
 def test_search_offers_by_name(page: Page):
     open_offers_page(page)
@@ -187,7 +206,7 @@ def test_dashboard_kpis_displayed(page: Page):
 
 
 
-def test_offers_csv_download(page: Page):
+def test_offers_csv_download(page: Page, active_offer_count):
     open_offers_page(page)
 
     download_button = page.get_by_role(
@@ -228,4 +247,4 @@ def test_offers_csv_download(page: Page):
     ]
 
     assert reader.fieldnames == expected_columns
-    assert len(rows) == 71
+    assert len(rows) == active_offer_count

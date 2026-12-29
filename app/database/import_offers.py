@@ -312,7 +312,10 @@ def find_existing_offer(session, offer_data, operator):
             )
         )
 
-        return session.scalar(statement)
+        existing_offer = session.scalar(statement)
+
+        if existing_offer is not None:
+            return existing_offer
 
     # 2. Normalisation des noms pour comparaison
     def normalize_name(value):
@@ -358,27 +361,28 @@ def find_existing_offer(session, offer_data, operator):
             continue
 
         if normalize_name(existing_name) == target_name:
+
+            # Deux identifiants officiels différents désignent
+            # deux offres distinctes, même si leurs noms sont identiques.
+            if (
+                external_id
+                and offer.external_id
+                and offer.external_id != external_id
+            ):
+                continue
+
             matching_offers.append(offer)
 
     # 4. Aucune correspondance
     if not matching_offers:
         return None
 
-    # 5. Priorité aux offres possédant un identifiant officiel
-    official_matches = [
-        offer
-        for offer in matching_offers
-        if offer.external_id
-    ]
-
-    if len(official_matches) == 1:
-        return official_matches[0]
-
-    # 6. Une seule correspondance sans ambiguïté
+    # 5. Une seule correspondance exacte est nécessaire.
+    # Plusieurs correspondances signifient une ambiguïté :
+    # aucune fusion automatique ne doit être effectuée.
     if len(matching_offers) == 1:
         return matching_offers[0]
 
-    # 7. Plusieurs correspondances officielles : ne pas choisir arbitrairement
     return None
 
 
@@ -989,6 +993,28 @@ def import_offers():
                         print(f"  + Nouvelle offre : {name}")
 
                     else:
+
+                        # Rattachement de l'identifiant officiel à une offre manuelle.
+                        external_id = extract_external_id(offer_data, operator)
+
+                        if (
+                            offer.created_manually
+                            and not offer.external_id
+                            and external_id
+                        ):
+                            conflicting_offer = session.scalar(
+                                select(Offer).where(
+                                    Offer.operator == operator,
+                                    Offer.external_id == external_id
+                                )
+                            )
+
+                            if conflicting_offer is None:
+                                offer.external_id = external_id
+                                print(
+                                    f"  * Offre manuelle reconnue : {name} "
+                                    f"(identifiant officiel associé)"
+                                )
 
                         # Comparaison avec la dernière version
                         latest_version = max(

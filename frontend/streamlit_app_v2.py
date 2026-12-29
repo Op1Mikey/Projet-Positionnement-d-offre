@@ -10,6 +10,7 @@ from frontend.services.api import (
     get_offers,
     get_categories,
     admin_login,
+    create_manual_offer,
     save_offer_override,
     get_offer_override_history,
     get_new_offers,
@@ -1301,6 +1302,15 @@ st.markdown(
 if "page" not in st.session_state:
     st.session_state.page = "Vue générale"
 
+if "manual_offer_success" not in st.session_state:
+    st.session_state.manual_offer_success = None
+
+if "manual_offer_pending_confirmation" not in st.session_state:
+    st.session_state.manual_offer_pending_confirmation = None
+
+if "manual_offer_pending_detail" not in st.session_state:
+    st.session_state.manual_offer_pending_detail = None
+
 if "refresh_count" not in st.session_state:
     st.session_state.refresh_count = 0
 
@@ -2422,6 +2432,300 @@ try:
                         st.session_state.admin_token = None
                         st.session_state.admin_username = None
                         st.rerun()
+
+                st.divider()
+                admin_section(
+                    "Ajouter une offre",
+                    "fa-circle-plus",
+                    "Enregistrez une nouvelle offre qui sera disponible "
+                    "dans les comparaisons et les graphiques."
+                )
+
+                if st.session_state.manual_offer_success:
+                    st.success(
+                        st.session_state.pop("manual_offer_success")
+                    )
+
+                with st.form("admin_manual_offer_form"):
+
+                    st.markdown("**Informations commerciales**")
+
+                    col1, col2 = st.columns(2)
+
+                    with col1:
+                        manual_operator = st.selectbox(
+                            "Opérateur",
+                            ["YAS", "AIRTEL", "ORANGE"],
+                            key="manual_offer_operator"
+                        )
+
+                        manual_name = st.text_input(
+                            "Nom de l'offre *",
+                            key="manual_offer_name"
+                        )
+
+                        manual_category = st.selectbox(
+                            "Catégorie",
+                            ["internet", "appels", "sms", "mixte"],
+                            key="manual_offer_category"
+                        )
+
+                    with col2:
+                        manual_price = st.number_input(
+                            "Prix (Ar) *",
+                            min_value=0.0,
+                            step=100.0,
+                            key="manual_offer_price"
+                        )
+
+                        manual_description = st.text_area(
+                            "Description",
+                            key="manual_offer_description"
+                        )
+
+                    st.markdown("**Validité**")
+
+                    col1, col2 = st.columns(2)
+
+                    with col1:
+                        manual_validity_value = st.number_input(
+                            "Durée de validité",
+                            min_value=0.0,
+                            value=None,
+                            step=1.0,
+                            key="manual_offer_validity"
+                        )
+
+                    with col2:
+                        manual_validity_unit = st.selectbox(
+                            "Unité de validité",
+                            ["jour", "jours", "heure", "heures", "semaine", "mois"],
+                            key="manual_offer_validity_unit"
+                        )
+
+                    st.markdown("**Droits inclus**")
+
+                    col1, col2 = st.columns(2)
+
+                    with col1:
+                        manual_internet = st.number_input(
+                            "Volume Internet (MB)",
+                            min_value=0.0,
+                            value=None,
+                            step=100.0,
+                            key="manual_offer_internet"
+                        )
+
+                        manual_calls = st.number_input(
+                            "Durée des appels (minutes)",
+                            min_value=0.0,
+                            value=None,
+                            step=1.0,
+                            key="manual_offer_calls"
+                        )
+
+                        manual_call_credit = st.number_input(
+                            "Crédit d'appel (Ar)",
+                            min_value=0.0,
+                            value=None,
+                            step=100.0,
+                            key="manual_offer_call_credit"
+                        )
+
+                    with col2:
+                        manual_sms_same = st.number_input(
+                            "SMS même réseau",
+                            min_value=0.0,
+                            value=None,
+                            step=1.0,
+                            key="manual_offer_sms_same"
+                        )
+
+                        manual_sms_other = st.number_input(
+                            "SMS autres réseaux",
+                            min_value=0.0,
+                            value=None,
+                            step=1.0,
+                            key="manual_offer_sms_other"
+                        )
+
+                        manual_sms_all = st.number_input(
+                            "SMS tous réseaux",
+                            min_value=0.0,
+                            value=None,
+                            step=1.0,
+                            key="manual_offer_sms_all"
+                        )
+
+                        manual_sms_unspecified = st.number_input(
+                            "SMS réseau non précisé",
+                            min_value=0.0,
+                            value=None,
+                            step=1.0,
+                            key="manual_offer_sms_unspecified"
+                        )
+
+                    st.markdown("**Informations complémentaires**")
+
+                    manual_benefits = st.text_area(
+                        "Avantages supplémentaires "
+                        "(un avantage par ligne)",
+                        key="manual_offer_benefits"
+                    )
+
+                    col1, col2 = st.columns(2)
+
+                    with col1:
+                        manual_activation_code = st.text_input(
+                            "Code d'activation",
+                            key="manual_offer_activation"
+                        )
+
+                    with col2:
+                        manual_channel = st.text_input(
+                            "Canal de souscription",
+                            key="manual_offer_channel"
+                        )
+
+                    manual_conditions = st.text_area(
+                        "Conditions particulières",
+                        key="manual_offer_conditions"
+                    )
+
+                    manual_offer_submitted = st.form_submit_button(
+                        "Créer l'offre",
+                        type="primary",
+                        use_container_width=True
+                    )
+
+                if manual_offer_submitted:
+
+                    if not manual_name.strip():
+                        st.error("Le nom de l'offre est obligatoire.")
+
+                    else:
+                        sms_values = {
+                            "same_network": manual_sms_same,
+                            "other_networks": manual_sms_other,
+                            "all_networks": manual_sms_all,
+                            "unspecified": manual_sms_unspecified
+                        }
+
+                        sms_values = {
+                            key: value
+                            for key, value in sms_values.items()
+                            if value is not None
+                        }
+
+                        validity_data = None
+
+                        if manual_validity_value is not None:
+                            validity_data = {
+                                "value": manual_validity_value,
+                                "unit": manual_validity_unit
+                            }
+
+                        benefits_data = [
+                            line.strip()
+                            for line in manual_benefits.splitlines()
+                            if line.strip()
+                        ]
+
+                        manual_payload = {
+                            "operator": manual_operator,
+                            "name": manual_name.strip(),
+                            "category": manual_category,
+                            "price_ariary": manual_price,
+                            "description": manual_description.strip() or None,
+                            "validity": validity_data,
+                            "internet_mb": manual_internet,
+                            "calls_minutes": manual_calls,
+                            "call_credit_ariary": manual_call_credit,
+                            "sms": sms_values or None,
+                            "benefits": benefits_data,
+                            "activation_code": (
+                                manual_activation_code.strip() or None
+                            ),
+                            "channel": manual_channel.strip() or None,
+                            "conditions": manual_conditions.strip() or None
+                        }
+
+                        try:
+                            result = create_manual_offer(
+                                manual_payload,
+                                st.session_state.admin_token
+                            )
+
+                            load_dashboard_data.clear()
+
+                            st.session_state.manual_offer_success = (
+                                f"Offre « {result['name']} » créée "
+                                "avec succès."
+                            )
+
+                            st.rerun()
+
+                        except APIError as error:
+                            detail = error.detail
+
+                            if (
+                                error.status_code == 409
+                                and isinstance(detail, dict)
+                                and detail.get("code")
+                                == "SIMILAR_NAME_CONFIRMATION_REQUIRED"
+                            ):
+                                st.session_state.manual_offer_pending_confirmation = (
+                                    manual_payload
+                                )
+                                st.session_state.manual_offer_pending_detail = (
+                                    detail
+                                )
+                                st.rerun()
+                            else:
+                                st.error(str(error))
+                if st.session_state.manual_offer_pending_confirmation:
+                    pending_detail = st.session_state.manual_offer_pending_detail or {}
+                    matched_name = pending_detail.get(
+                        "message",
+                        "Une offre similaire existe déjà."
+                    )
+
+                    st.warning(
+                        f"{matched_name} "
+                        "Vérifiez qu'il s'agit bien d'une offre différente "
+                        "avant de confirmer."
+                    )
+
+                    if st.button(
+                        "Confirmer la création",
+                        type="primary",
+                        key="confirm_similar_manual_offer"
+                    ):
+                        pending_payload = (
+                            st.session_state.manual_offer_pending_confirmation.copy()
+                        )
+                        pending_payload["confirm_similar_name"] = True
+
+                        try:
+                            result = create_manual_offer(
+                                pending_payload,
+                                st.session_state.admin_token
+                            )
+
+                            st.session_state.manual_offer_pending_confirmation = None
+                            st.session_state.manual_offer_pending_detail = None
+
+                            load_dashboard_data.clear()
+
+                            st.session_state.manual_offer_success = (
+                                f"Offre « {result['name']} » créée "
+                                "avec succès."
+                            )
+
+                            st.rerun()
+
+                        except APIError as error:
+                            st.error(str(error))
 
                 admin_section(
                     "Sélection de l'offre",

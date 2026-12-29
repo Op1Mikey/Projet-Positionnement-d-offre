@@ -144,6 +144,306 @@ def test_first_sync_creates_offer_and_version(sync_environment, monkeypatch):
     assert versions[0].version_number == 1
     assert float(versions[0].price) == 100.0
 
+def test_manual_offer_is_reconciled_with_official_collection(
+    sync_environment, monkeypatch
+):
+    """Une offre manuelle est reconnue sans créer de doublon."""
+
+    manual_name = "TEST F03 - Offre Manuelle Reconnue"
+
+    # 1. Créer une offre manuellement, sans identifiant officiel.
+    with SQLAlchemySession(
+        bind=sync_environment,
+        join_transaction_mode="create_savepoint",
+    ) as db:
+        offer = Offer(
+            operator="YAS",
+            offer_key="manual-test-reconciliation",
+            external_id=None,
+            created_manually=True,
+            category="internet",
+            family="data",
+            is_active=True,
+        )
+
+        db.add(offer)
+        db.flush()
+
+        db.add(
+            OfferVersion(
+                offer_id=offer.id,
+                version_number=1,
+                observation_id=None,
+                offer_name=manual_name,
+                price=1000,
+                currency="Ar",
+            )
+        )
+
+        db.commit()
+
+    # 2. La collecte officielle retrouve cette même offre.
+    official_offer = {
+        **TEST_OFFER,
+        "name": manual_name,
+        "price_ariary": 100,
+        "detail_url": (
+            "https://www.yas.mg/offre?offer_id=TEST-F03-MANUAL"
+        ),
+    }
+
+    run_sync(monkeypatch, [official_offer])
+
+    # 3. Vérifier qu'il n'existe toujours qu'une seule offre.
+    with SQLAlchemySession(
+        bind=sync_environment,
+        join_transaction_mode="create_savepoint",
+    ) as db:
+        offers = db.scalars(
+            select(Offer)
+            .options(selectinload(Offer.versions))
+            .where(
+                Offer.operator == "YAS",
+                Offer.offer_key == "manual-test-reconciliation",
+            )
+        ).all()
+
+        assert len(offers) == 1
+
+        offer = offers[0]
+
+        # L'identifiant officiel doit être rattaché.
+        assert offer.external_id == "TEST-F03-MANUAL"
+
+        # La provenance manuelle doit être conservée.
+        assert offer.created_manually is True
+
+        # L'ancienne version est conservée et la nouvelle est créée.
+        assert len(offer.versions) == 2
+
+        versions = sorted(
+            offer.versions,
+            key=lambda version: version.version_number,
+        )
+
+        assert versions[0].version_number == 1
+        assert float(versions[0].price) == 1000.0
+
+        assert versions[1].version_number == 2
+        assert float(versions[1].price) == 100.0
+
+        # Le suivi de collecte doit exister.
+        tracking = db.scalar(
+            select(OfferSourceTracking).where(
+                OfferSourceTracking.offer_id == offer.id
+            )
+        )
+
+        assert tracking is not None
+        assert tracking.last_seen_at is not None
+
+def test_ambiguous_manual_offers_are_not_reconciled(
+    sync_environment, monkeypatch
+):
+    """Deux offres manuelles homonymes ne doivent pas être fusionnées."""
+
+    manual_name = "TEST F03 - Offre Ambigue"
+
+    # 1. Créer deux offres manuelles portant le même nom.
+    with SQLAlchemySession(
+        bind=sync_environment,
+        join_transaction_mode="create_savepoint",
+    ) as db:
+        for index in range(2):
+            offer = Offer(
+                operator="YAS",
+                offer_key=f"manual-test-ambiguous-{index}",
+                external_id=None,
+                created_manually=True,
+                category="internet",
+                family="data",
+                is_active=True,
+            )
+
+            db.add(offer)
+            db.flush()
+
+            db.add(
+                OfferVersion(
+                    offer_id=offer.id,
+                    version_number=1,
+                    observation_id=None,
+                    offer_name=manual_name,
+                    price=1000,
+                    currency="Ar",
+                )
+            )
+
+        db.commit()
+
+    # 2. Lancer une collecte officielle avec ce même nom.
+    official_offer = {
+        **TEST_OFFER,
+        "name": manual_name,
+        "detail_url": (
+            "https://www.yas.mg/offre?offer_id=TEST-F03-AMBIGUOUS"
+        ),
+    }
+
+    run_sync(monkeypatch, [official_offer])
+
+    # 3. Vérifier qu'aucune offre manuelle n'a été choisie.
+    with SQLAlchemySession(
+        bind=sync_environment,
+        join_transaction_mode="create_savepoint",
+    ) as db:
+        manual_offers = db.scalars(
+            select(Offer)
+            .options(selectinload(Offer.versions))
+            .where(
+                Offer.operator == "YAS",
+                Offer.offer_key.in_([
+                    "manual-test-ambiguous-0",
+                    "manual-test-ambiguous-1",
+                ]),
+            )
+        ).all()
+
+        assert len(manual_offers) == 2
+
+        for offer in manual_offers:
+            assert offer.external_id is None
+            assert len(offer.versions) == 1
+            assert offer.created_manually is True
+
+        # La collecte ne doit pas rattacher l'identifiant
+        # à l'une des deux offres ambiguës.
+        assert all(
+            offer.external_id != "TEST-F03-AMBIGUOUS"
+            for offer in manual_offers
+        )
+
+def test_existing_official_id_does_not_merge_manual_offer(
+    sync_environment, monkeypatch
+):
+    """Un identifiant officiel existant ne doit pas être attribué à une offre manuelle."""
+
+    manual_name = "TEST F03 - Offre Collision"
+    official_id = "TEST-F03-COLLISION"
+
+    # 1. Créer une offre officielle possédant déjà cet identifiant.
+    with SQLAlchemySession(
+        bind=sync_environment,
+        join_transaction_mode="create_savepoint",
+    ) as db:
+        official_offer = Offer(
+            operator="YAS",
+            offer_key="official-test-collision",
+            external_id=official_id,
+            created_manually=False,
+            category="internet",
+            family="data",
+            is_active=True,
+        )
+
+        db.add(official_offer)
+        db.flush()
+
+        db.add(
+            OfferVersion(
+                offer_id=official_offer.id,
+                version_number=1,
+                observation_id=None,
+                offer_name="Ancienne offre officielle",
+                price=2000,
+                currency="Ar",
+            )
+        )
+
+        # 2. Créer une offre manuelle portant le nom
+        # que la collecte officielle va transmettre.
+        manual_offer = Offer(
+            operator="YAS",
+            offer_key="manual-test-collision",
+            external_id=None,
+            created_manually=True,
+            category="internet",
+            family="data",
+            is_active=True,
+        )
+
+        db.add(manual_offer)
+        db.flush()
+
+        db.add(
+            OfferVersion(
+                offer_id=manual_offer.id,
+                version_number=1,
+                observation_id=None,
+                offer_name=manual_name,
+                price=1000,
+                currency="Ar",
+            )
+        )
+
+        db.commit()
+
+    # 3. La collecte transmet le même identifiant officiel,
+    # mais avec le nom de l'offre manuelle.
+    incoming_offer = {
+        **TEST_OFFER,
+        "name": manual_name,
+        "price_ariary": 100,
+        "detail_url": (
+            f"https://www.yas.mg/offre?offer_id={official_id}"
+        ),
+    }
+
+    run_sync(monkeypatch, [incoming_offer])
+
+    # 4. Vérifier que les deux offres restent indépendantes.
+    with SQLAlchemySession(
+        bind=sync_environment,
+        join_transaction_mode="create_savepoint",
+    ) as db:
+        official = db.scalar(
+            select(Offer)
+            .options(selectinload(Offer.versions))
+            .where(Offer.offer_key == "official-test-collision")
+        )
+
+        manual = db.scalar(
+            select(Offer)
+            .options(selectinload(Offer.versions))
+            .where(Offer.offer_key == "manual-test-collision")
+        )
+
+        assert official is not None
+        assert manual is not None
+
+        # L'identifiant officiel reste sur l'offre officielle.
+        assert official.external_id == official_id
+
+        # L'offre manuelle reste indépendante.
+        assert manual.external_id is None
+        assert manual.created_manually is True
+
+        # L'offre officielle reçoit une nouvelle version.
+        assert len(official.versions) == 2
+
+        official_versions = sorted(
+            official.versions,
+            key=lambda version: version.version_number,
+        )
+
+        assert official_versions[0].offer_name == "Ancienne offre officielle"
+        assert official_versions[1].offer_name == manual_name
+        assert float(official_versions[1].price) == 100.0
+
+        # L'offre manuelle n'est ni modifiée ni fusionnée.
+        assert len(manual.versions) == 1
+        assert manual.versions[0].offer_name == manual_name
+        assert float(manual.versions[0].price) == 1000.0
 
 def test_identical_sync_does_not_create_new_version(
     sync_environment, monkeypatch
@@ -666,8 +966,8 @@ def test_find_existing_offer_matches_normalized_name():
     assert result is existing_offer
     session.scalars.assert_called_once()
 
-def test_find_existing_offer_prefers_unique_official_match():
-    """Une correspondance officielle unique doit être privilégiée."""
+def test_find_existing_offer_does_not_choose_ambiguous_match():
+    """Une correspondance ambiguë ne doit pas être sélectionnée."""
 
     official_offer = SimpleNamespace(
         external_id="4130",
@@ -701,7 +1001,7 @@ def test_find_existing_offer_prefers_unique_official_match():
         "YAS",
     )
 
-    assert result is official_offer
+    assert result is None
 
 
 def test_find_existing_offer_returns_none_for_multiple_unofficial_matches():

@@ -452,7 +452,29 @@ def compare_offers(
     if category and category.strip():
         offers = [o for o in offers if o.get("category") == category.strip().lower()]
     if family and family.strip():
-        offers = [o for o in offers if o.get("family") == family.strip().lower()]
+        requested_family = family.strip().lower()
+
+        if requested_family == "voix_sms":
+            offers = [
+                offer for offer in offers
+                if offer.get("family") in {"voix_sms", "mixte"}
+            ]
+        else:
+            offers = [
+                offer for offer in offers
+                if offer.get("family") == requested_family
+            ]
+    # Pour la comparaison du prix par SMS dans la famille Voix-SMS,
+    # ne retenir que les offres SMS dédiées.
+    if (
+        family
+        and family.strip().lower() == "voix_sms"
+        and metric == "price_per_sms_known_ariary"
+    ):
+        offers = [
+            offer for offer in offers
+            if offer.get("category") == "sms"
+        ]
 
     offers = [
         offer for offer in offers
