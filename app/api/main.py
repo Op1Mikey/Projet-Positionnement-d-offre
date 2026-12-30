@@ -104,6 +104,16 @@ def serialize_offer(offer):
             "value": json_number(version.validity_value),
             "unit": version.validity_unit
         },
+        "valid_from": (
+            getattr(version, "valid_from", None).isoformat()
+            if getattr(version, "valid_from", None)
+            else None
+        ),
+        "valid_until": (
+            getattr(version, "valid_until", None).isoformat()
+            if getattr(version, "valid_until", None)
+            else None
+        ),
         "activation_code": (
             version.activation_code
             or payload.get("activation_code")

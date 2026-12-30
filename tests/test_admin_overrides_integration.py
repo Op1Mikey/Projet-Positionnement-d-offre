@@ -1,5 +1,5 @@
 
-from datetime import datetime
+from datetime import datetime, timezone
 
 import pytest
 from fastapi.testclient import TestClient
@@ -11,6 +11,7 @@ from app.api.main import app
 from app.database.connection import engine, get_db
 from app.database.models import (
     Offer,
+    OfferVersion,
     OfferManualOverride,
     OfferManualOverrideHistory,
 )
@@ -341,3 +342,76 @@ def test_override_history_for_unknown_offer_returns_404(
 
     assert response.status_code == 404
     assert response.json()["detail"] == "Offre introuvable."
+
+
+def test_admin_can_read_commercial_version_history(admin_api_environment):
+    """Vérifie l'accès et les données de l'historique commercial."""
+
+    client = admin_api_environment["client"]
+    offer_id = admin_api_environment["offer_id"]
+    headers = admin_api_environment["headers"]
+    connection = admin_api_environment["connection"]
+
+    # Création de deux versions commerciales de test.
+    db = SQLAlchemySession(
+        bind=connection,
+        join_transaction_mode="create_savepoint",
+    )
+
+    db.add_all([
+        OfferVersion(
+            offer_id=offer_id,
+            version_number=1,
+            offer_name="Forfait Test",
+            price=1000,
+            currency="Ar",
+            valid_from=datetime(2027, 1, 1, tzinfo=timezone.utc),
+            valid_until=datetime(2027, 1, 31, tzinfo=timezone.utc),
+        ),
+        OfferVersion(
+            offer_id=offer_id,
+            version_number=2,
+            offer_name="Forfait Test",
+            price=1500,
+            currency="Ar",
+            valid_from=None,
+            valid_until=None,
+        ),
+    ])
+
+    db.commit()
+    db.close()
+
+    # Sans authentification : accès refusé.
+    unauthorized_response = client.get(
+        f"/admin/offers/{offer_id}/versions"
+    )
+
+    assert unauthorized_response.status_code in (401, 403)
+
+    # Avec authentification : accès autorisé.
+    response = client.get(
+        f"/admin/offers/{offer_id}/versions",
+        headers=headers,
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["offer_id"] == offer_id
+    assert data["total"] == 2
+
+    first_version = data["history"][0]
+    assert first_version["version_number"] == 1
+    assert first_version["offer_name"] == "Forfait Test"
+    assert first_version["price"] == 1000
+    assert first_version["valid_from"].startswith("2027-01-01")
+    assert first_version["valid_until"].startswith("2027-01-31")
+    assert first_version["recorded_at"] is not None
+
+    second_version = data["history"][1]
+    assert second_version["version_number"] == 2
+    assert second_version["price"] == 1500
+    assert second_version["valid_from"] is None
+    assert second_version["valid_until"] is None

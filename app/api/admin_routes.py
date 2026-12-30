@@ -323,6 +323,55 @@ def get_offer_override_history(
     }
 
 
+@router.get("/offers/{offer_id}/versions")
+def get_offer_version_history(
+    offer_id: int,
+    db: Session = Depends(get_db),
+    admin: str = Depends(require_admin),
+):
+    """Consulte l'historique des versions commerciales d'une offre."""
+
+    if db.query(Offer.id).filter(Offer.id == offer_id).first() is None:
+        raise HTTPException(status_code=404, detail="Offre introuvable.")
+
+    versions = (
+        db.query(OfferVersion)
+        .filter(OfferVersion.offer_id == offer_id)
+        .order_by(OfferVersion.version_number.asc())
+        .all()
+    )
+
+    return {
+        "offer_id": offer_id,
+        "total": len(versions),
+        "history": [
+            {
+                "version_number": version.version_number,
+                "offer_name": version.offer_name,
+                "price": version.price,
+                "currency": version.currency,
+                "validity_value": version.validity_value,
+                "validity_unit": version.validity_unit,
+                "channel": version.channel,
+                "activation_code": version.activation_code,
+                "valid_from": (
+                    version.valid_from.isoformat()
+                    if version.valid_from else None
+                ),
+                "valid_until": (
+                    version.valid_until.isoformat()
+                    if version.valid_until else None
+                ),
+                "recorded_at": (
+                    version.recorded_at.isoformat()
+                    if version.recorded_at else None
+                ),
+            }
+            for version in versions
+        ],
+    }
+
+
 @router.post("/offers/{offer_id}/override/restore")
 def restore_scraped_offer(
     offer_id: int,

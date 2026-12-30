@@ -13,6 +13,7 @@ from frontend.services.api import (
     create_manual_offer,
     save_offer_override,
     get_offer_override_history,
+    get_offer_version_history,
     get_new_offers,
     restore_offer,
     get_family_comparison
@@ -3139,6 +3140,88 @@ try:
                             st.rerun()
                         except APIError as error:
                             st.error(str(error))
+
+
+                st.divider()
+                admin_section(
+                    "Historique des versions commerciales",
+                    "fa-calendar-days",
+                    "Consulte les évolutions du prix, de la validité et des dates commerciales"
+                )
+
+                try:
+                    version_history = get_offer_version_history(
+                        selected_offer_id,
+                        st.session_state.admin_token
+                    )
+
+                    if version_history.get("history"):
+                        for version in version_history["history"]:
+                            version_number = version.get("version_number")
+                            offer_name = version.get("offer_name") or "Sans nom"
+
+                            with st.expander(
+                                f"Version {version_number} · {offer_name}"
+                            ):
+                                col1, col2 = st.columns(2)
+
+                                with col1:
+                                    price = version.get("price")
+                                    currency = version.get("currency") or "Ar"
+
+                                    st.write(
+                                        "**Prix :** "
+                                        + (
+                                            f"{price} {currency}"
+                                            if price is not None
+                                            else "Non renseigné"
+                                        )
+                                    )
+
+                                    validity_value = version.get("validity_value")
+                                    validity_unit = version.get("validity_unit") or ""
+
+                                    st.write(
+                                        "**Validité :** "
+                                        + (
+                                            f"{validity_value} {validity_unit}".strip()
+                                            if validity_value is not None
+                                            else "Non renseignée"
+                                        )
+                                    )
+
+                                    st.write(
+                                        "**Canal :** "
+                                        + (version.get("channel") or "Non renseigné")
+                                    )
+
+                                with col2:
+                                    st.write(
+                                        "**Début commercial :** "
+                                        + (version.get("valid_from") or "Non renseigné")
+                                    )
+
+                                    st.write(
+                                        "**Fin commerciale :** "
+                                        + (version.get("valid_until") or "Non renseigné")
+                                    )
+
+                                    st.write(
+                                        "**Enregistrée le :** "
+                                        + (version.get("recorded_at") or "Non renseigné")
+                                    )
+
+                                if version.get("activation_code"):
+                                    st.caption(
+                                        f'Code d’activation : {version["activation_code"]}'
+                                    )
+                    else:
+                        st.info(
+                            "Aucune version commerciale enregistrée pour cette offre."
+                        )
+
+                except APIError as error:
+                    st.error(str(error))
 
 
                 st.divider()

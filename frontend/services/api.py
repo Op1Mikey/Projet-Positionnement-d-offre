@@ -175,6 +175,12 @@ def get_offer_override_history(offer_id, token):
         token
     )
 
+def get_offer_version_history(offer_id, token):
+    """Récupère l'historique des versions commerciales d'une offre."""
+    return api_get(
+        f"/admin/offers/{offer_id}/versions",
+        token
+    )
 
 def restore_offer(offer_id, reason, token):
     """Retire les corrections manuelles d'une offre."""

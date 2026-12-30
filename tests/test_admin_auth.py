@@ -1,5 +1,6 @@
 import pytest
 from types import SimpleNamespace
+from datetime import datetime, timezone
 from fastapi.testclient import TestClient
 from fastapi import HTTPException
 from fastapi.security import HTTPAuthorizationCredentials
@@ -377,6 +378,8 @@ def test_serialize_offer_applies_manual_values_and_recalculates_metrics():
         price=1000,
         validity_value=7,
         validity_unit="jours",
+        valid_from=datetime(2027, 1, 1, tzinfo=timezone.utc),
+        valid_until=datetime(2027, 1, 31, tzinfo=timezone.utc),
         activation_code=None,
         description="Description collectée",
         rights=[],
@@ -404,6 +407,8 @@ def test_serialize_offer_applies_manual_values_and_recalculates_metrics():
     assert result["category"] == "mixte"
     assert result["price_ariary"] == 2000
     assert result["calculated_metrics"]["price_per_go_ariary"] == 2000
+    assert result["valid_from"] == "2027-01-01T00:00:00+00:00"
+    assert result["valid_until"] == "2027-01-31T00:00:00+00:00"
 
 def test_manual_offer_creation_succeeds(
     monkeypatch,
