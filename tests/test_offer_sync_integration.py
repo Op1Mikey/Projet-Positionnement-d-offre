@@ -1437,7 +1437,9 @@ def test_commercial_signature_handles_invalid_validity_and_empty_channel():
     assert signature[3] == "jours"
     assert signature[4] is None
     assert signature[5] == "*123#"
-    assert signature[6] == ()
+    assert signature[6] is None
+    assert signature[7] is None
+    assert signature[8] == ()
 
 def test_commercial_signature_from_version_uses_observation_activation_code():
     """Le code d'activation est récupéré depuis l'observation si nécessaire."""
@@ -1467,7 +1469,9 @@ def test_commercial_signature_from_version_uses_observation_activation_code():
     assert signature[3] == "jours"
     assert signature[4] == "USSD"
     assert signature[5] == "*123#"
-    assert signature[6] == ()
+    assert signature[6] is None
+    assert signature[7] is None
+    assert signature[8] == ()
 
 def test_commercial_signature_from_version_keeps_activation_code_without_observation():
     """Le code d'activation de la version est conservé sans observation."""

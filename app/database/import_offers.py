@@ -397,10 +397,28 @@ def create_offer_version(session, offer, observation, offer_data):
 
     next_version_number = latest_version_number + 1
 
-    # Validité
+    # Validité commerciale
     validity = offer_data.get("validity") or {}
     validity_value = validity.get("value")
     validity_unit = validity.get("unit")
+
+    # Dates commerciales
+    valid_from = parse_commercial_date(
+        offer_data.get("valid_from")
+    )
+    valid_until = parse_commercial_date(
+        offer_data.get("valid_until")
+    )
+
+    if (
+        valid_from is not None
+        and valid_until is not None
+        and valid_until < valid_from
+    ):
+        raise ValueError(
+            "La date de fin de validité ne peut pas précéder "
+            "la date de début."
+        )
 
     if not is_numeric(validity_value):
         validity_value = None
@@ -427,6 +445,8 @@ def create_offer_version(session, offer, observation, offer_data):
         currency="Ar",
         validity_value=validity_value,
         validity_unit=validity_unit,
+        valid_from=valid_from,
+        valid_until=valid_until,
         activation_code=offer_data.get("activation_code")
     )
 
@@ -777,6 +797,37 @@ def build_rights_signature_from_data(offer_data):
 
     return sort_rights_signature(rights)
 
+def parse_commercial_date(value):
+    """Convertit une date commerciale en datetime UTC."""
+
+    if value is None or value == "":
+        return None
+
+    if isinstance(value, str):
+        try:
+            value = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError:
+            raise ValueError(
+                f"Date commerciale invalide : {value}"
+            )
+
+    if not isinstance(value, datetime):
+        raise ValueError(
+            f"Type de date commerciale invalide : {type(value).__name__}"
+        )
+
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+
+    return value.astimezone(timezone.utc)
+
+
+def normalize_commercial_date(value):
+    """Normalise une date commerciale pour les signatures."""
+
+    parsed_date = parse_commercial_date(value)
+
+    return parsed_date.isoformat() if parsed_date is not None else None
 
 def commercial_signature_from_data(offer_data):
     """Construit la signature commerciale depuis une collecte."""
@@ -796,6 +847,8 @@ def commercial_signature_from_data(offer_data):
         validity.get("unit"),
         channel.strip() if isinstance(channel, str) and channel.strip() else None,
         offer_data.get("activation_code"),
+        normalize_commercial_date(offer_data.get("valid_from")),
+        normalize_commercial_date(offer_data.get("valid_until")),
         build_rights_signature_from_data(offer_data)
     )
 
@@ -827,6 +880,8 @@ def commercial_signature_from_version(version):
         version.validity_unit,
         version.channel,
         activation_code,
+        normalize_commercial_date(getattr(version, "valid_from", None)),
+        normalize_commercial_date(getattr(version, "valid_until", None)),
         sort_rights_signature(rights)
     )
 # ============================================================

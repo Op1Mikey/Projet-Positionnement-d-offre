@@ -147,6 +147,52 @@ def test_unchanged_offer_keeps_same_signature(base_offer):
 
     assert first_signature == second_signature
 
+def test_valid_from_change_is_detected(base_offer):
+    """Un changement de date de début modifie la signature."""
+    original_offer = deepcopy(base_offer)
+    original_offer["valid_from"] = "2026-12-01T00:00:00+03:00"
+
+    modified_offer = deepcopy(original_offer)
+    modified_offer["valid_from"] = "2026-12-02T00:00:00+03:00"
+
+    assert (
+        commercial_signature_from_data(original_offer)
+        != commercial_signature_from_data(modified_offer)
+    )
+
+
+def test_valid_until_change_is_detected(base_offer):
+    """Un changement de date de fin modifie la signature."""
+    original_offer = deepcopy(base_offer)
+    original_offer["valid_until"] = "2027-01-31T23:59:59+03:00"
+
+    modified_offer = deepcopy(original_offer)
+    modified_offer["valid_until"] = "2027-02-28T23:59:59+03:00"
+
+    assert (
+        commercial_signature_from_data(original_offer)
+        != commercial_signature_from_data(modified_offer)
+    )
+
+
+def test_identical_commercial_dates_keep_same_signature(base_offer):
+    """Des dates commerciales identiques conservent la même signature."""
+    offer = deepcopy(base_offer)
+    offer["valid_from"] = "2026-12-01T00:00:00+03:00"
+    offer["valid_until"] = "2027-01-31T23:59:59+03:00"
+
+    assert (
+        commercial_signature_from_data(offer)
+        == commercial_signature_from_data(deepcopy(offer))
+    )
+
+
+def test_missing_commercial_dates_keep_same_signature(base_offer):
+    """Les dates absentes ne modifient pas la signature."""
+    assert (
+        commercial_signature_from_data(base_offer)
+        == commercial_signature_from_data(deepcopy(base_offer))
+    )
 
 def test_visual_rebranding_does_not_change_signature(base_offer):
     """Un changement de nom seul ne doit pas créer une version tarifaire."""
@@ -232,6 +278,8 @@ def test_created_version_matches_commercial_signature(base_offer):
     offer_data = deepcopy(base_offer)
     offer_data.update({
         "calls_minutes": 30,
+        "valid_from": "2026-12-01T00:00:00+03:00",
+        "valid_until": "2027-01-31T23:59:59+03:00",
         "call_credit_ariary": 500,
         "sms": {
             "same_network": 20,
@@ -259,7 +307,29 @@ def test_created_version_matches_commercial_signature(base_offer):
     actual_signature = commercial_signature_from_version(version)
 
     assert actual_signature == expected_signature
+    assert version.valid_from.isoformat() == "2026-11-30T21:00:00+00:00"
+    assert version.valid_until.isoformat() == "2027-01-31T20:59:59+00:00"
 
+def test_invalid_commercial_dates_are_rejected(base_offer):
+    """Une date de fin antérieure à la date de début est rejetée."""
+
+    offer_data = deepcopy(base_offer)
+    offer_data.update({
+        "valid_from": "2027-02-01T00:00:00+03:00",
+        "valid_until": "2027-01-31T23:59:59+03:00",
+    })
+
+    offer = SimpleNamespace(id=1, versions=[])
+    observation = SimpleNamespace(id=10)
+    session = Mock()
+
+    with pytest.raises(ValueError, match="date de fin"):
+        create_offer_version(
+            session,
+            offer,
+            observation,
+            offer_data,
+        )
 
 
 def test_activation_code_fallback_from_observation(base_offer):
