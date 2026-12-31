@@ -80,6 +80,8 @@ def get_versions(connection, offer_name):
             OfferVersion.validity_value,
             OfferVersion.validity_unit,
             OfferVersion.channel,
+            OfferVersion.valid_from,
+            OfferVersion.valid_until,
         )
         .join(Offer, Offer.id == OfferVersion.offer_id)
         .where(
@@ -536,6 +538,8 @@ def test_same_offer_from_two_sources_is_not_duplicated(
         ("internet_mb", 2048),
         ("validity", {"value": 14, "unit": "days"}),
         ("channel", "Application"),
+        ("valid_from", "2026-12-01T00:00:00+03:00"),
+        ("valid_until", "2027-01-31T23:59:59+03:00"),
     ],
 )
 
@@ -568,6 +572,20 @@ def test_commercial_change_creates_new_version(
 
     elif field == "channel":
         assert versions[1].channel == "Application"
+
+    elif field == "valid_from":
+        assert versions[0].valid_from is None
+        assert (
+            versions[1].valid_from.isoformat()
+            == "2026-12-01T00:00:00+03:00"
+        )
+
+    elif field == "valid_until":
+        assert versions[0].valid_until is None
+        assert (
+            versions[1].valid_until.isoformat()
+            == "2027-01-31T23:59:59+03:00"
+        )
 
 def test_commercial_change_preserves_previous_version_rights(
     sync_environment, monkeypatch
