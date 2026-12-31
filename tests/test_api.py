@@ -162,6 +162,74 @@ def test_compare_offers(api_db_environment, params, expected_total):
     assert len(data["offers"]) == expected_total
 
 
+def test_compare_voix_sms_by_minute(api_db_environment):
+    """Vérifie les familles et le classement pour le prix par minute."""
+    response = client.get(
+        "/compare",
+        params={
+            "family": "voix_sms",
+            "metric": "price_per_minute_ariary"
+        }
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+    offers = data["offers"]
+
+    assert data["total"] == 10
+    assert len(offers) == 10
+
+    for offer in offers:
+        assert offer["family"] in {"voix_sms", "mixte"}
+        assert offer["calls_minutes"] > 0
+        assert (
+            offer["calculated_metrics"]["price_per_minute_ariary"]
+            is not None
+        )
+
+    prices = [
+        offer["calculated_metrics"]["price_per_minute_ariary"]
+        for offer in offers
+    ]
+
+    assert prices == sorted(prices)
+
+
+def test_compare_voix_sms_by_sms(api_db_environment):
+    """Vérifie que seules les offres SMS dédiées sont comparées."""
+    response = client.get(
+        "/compare",
+        params={
+            "family": "voix_sms",
+            "metric": "price_per_sms_known_ariary"
+        }
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+    offers = data["offers"]
+
+    assert data["total"] == 6
+    assert len(offers) == 6
+
+    for offer in offers:
+        assert offer["category"] == "sms"
+        assert offer["calculated_metrics"]["sms_count_known"] > 0
+        assert (
+            offer["calculated_metrics"]["price_per_sms_known_ariary"]
+            is not None
+        )
+
+    prices = [
+        offer["calculated_metrics"]["price_per_sms_known_ariary"]
+        for offer in offers
+    ]
+
+    assert prices == sorted(prices)
+
+
 def test_compare_without_category_or_family():
     """Vérifie qu'un filtre est obligatoire."""
     response = client.get("/compare")
